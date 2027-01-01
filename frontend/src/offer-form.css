@@ -1,0 +1,17 @@
+.hx-offer-wide{grid-column:1/-1}
+.hx-offer-row{display:flex;justify-content:space-between;gap:8px;font-size:13px;flex-wrap:wrap;overflow-wrap:anywhere}.hx-offer-row>:first-child{color:var(--muted-foreground);font-size:13px}
+a.hx-offer-row:hover{text-decoration:underline}
+.hx-offer-signing-key{display:flex;gap:8px;align-items:center;min-width:0}
+.hx-offer-signing-key>[data-slot=input-control]{flex:1;min-width:0}
+.hx-offer-signing-key>button{flex:none}
+.hx-offer-quote{padding-block:10px;border-block:1px solid var(--border)}
+[data-payment-link-form] .owner-check{align-items:baseline;display:flex;gap:8px;overflow-wrap:anywhere}
+[data-payment-link-form] .owner-check>input{width:auto;min-height:0}
+.hx-link-duration:not(:focus-within) small{display:none}
+.hx-link-duration small{line-height:1.45}
+[data-payment-link-form] #link-options{scroll-margin-block:6rem}
+.manual-screen [data-payment-link-form] [data-direct-fiat] .choice-select-trigger>.overview-fiat-mark{
+ display:block;width:20px;height:20px;min-width:20px;pointer-events:none;border:0;background:none;border-radius:50%;outline:1px solid color-mix(in srgb,var(--foreground) 10%,transparent);outline-offset:-1px
+}
+/* Keep the trigger compact and show the full ISO code during interaction. */
+.manual-screen [data-payment-link-form] [data-direct-fiat] .choice-select-trigger:is(:focus,:hover,[aria-expanded=true])>.overview-fiat-mark{display:none}

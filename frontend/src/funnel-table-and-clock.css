@@ -1,0 +1,37 @@
+/* The cabinet header carries the local offset. Small viewports use the footer. */
+@media(min-width:800px){.page-footer[data-mobile-zone]{display:none}}
+.snapshot-label,.mobile-snapshot,.order-detail-zone,.owner-wallet-total time,.page-footer[data-mobile-zone]{
+ font-variant-numeric:tabular-nums;
+}
+.op-table.funnel-table{
+ table-layout:fixed;
+ border-collapse:separate;
+ border-spacing:0;
+}
+.op-table.funnel-table tr>:is(td,th){
+ text-align:center;
+ padding:10px 8px;
+ vertical-align:middle;
+}
+.op-table.funnel-table tr>:first-child{
+ width:31%;
+ text-align:left;
+ padding-left:16px;
+}
+.op-table.funnel-table thead th{white-space:nowrap}
+.op-table.funnel-table thead th:first-child{border-radius:8px 0 0 8px}
+.op-table.funnel-table thead th:last-child{border-radius:0 8px 8px 0}
+@media(max-width:620px){
+ .op-table.funnel-table{table-layout:auto}
+ .op-table.funnel-table tr>:first-child{padding-left:9px;width:auto}
+ .op-table.funnel-table tr>:is(td,th){padding-inline:4px}
+ .op-table.funnel-table tr>:last-child{padding-right:9px}
+ .op-table.funnel-table tr>th{font-size:11px}
+ .op-table.funnel-table tr>td{font-size:13px}
+}
+@media(max-width:380px){
+ .op-table.funnel-table tr>th{font-size:10px}
+ .op-table.funnel-table tr>:is(th,td){padding-inline:2px}
+ .op-table.funnel-table tr>:first-child{padding-left:6px}
+ .op-table.funnel-table tr>:last-child{padding-right:6px}
+}

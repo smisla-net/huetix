@@ -1,0 +1,77 @@
+[data-slot=dialog-popup].operations-check{max-width:800px;max-height:min(90dvh,900px);font-size:14px}
+.operations-check .sheet-head{flex-shrink:0;overflow-wrap:anywhere}
+.operations-check .operations-check-body{overflow:auto;overscroll-behavior:contain;padding:16px 22px 22px;gap:14px;font-size:14px}
+.operations-period,.operations-download{display:flex;align-items:center;gap:6px 12px;justify-content:space-between;flex-wrap:wrap;font-size:13px}
+.operations-download{border-top:1px solid var(--border);padding-top:14px}
+.operations-download span{max-width:48ch;flex:1 1 240px}
+.operations-method,.operations-head{display:grid;gap:12px;align-items:center;grid-template-columns:1.35fr 1.75fr .72fr .92fr 1.15fr;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px}
+.operations-method strong,.operations-period strong{font-weight:550}
+.operations-head,.operations-period span,.operations-download span,.operations-method>span:nth-child(2){color:var(--muted-foreground)}
+.operations-head{font-size:12px}
+.operations-method>span:nth-child(n+3),.operations-head>span:nth-child(n+3){text-align:end}
+.operations-method>span>small{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:700px){
+ .operations-check .operations-check-body{padding:12px 16px 20px;gap:12px}
+ .operations-head{display:none}
+ .operations-method{gap:4px 8px;grid-template-columns:.8fr .9fr 1.2fr;align-items:start}
+ .operations-method strong,.operations-method>span:nth-child(2){grid-column:1/-1}
+ .operations-method>span:nth-child(n+3){display:flex;flex-direction:column;align-items:start;justify-content:space-between;height:100%;text-align:start}
+ .operations-method>span>small{font-size:11px;color:var(--muted-foreground);clip-path:none;position:static;overflow-wrap:anywhere;width:auto;height:auto;margin:0;overflow:visible;white-space:normal}
+ .operations-download button{width:100%}
+}
+.operations-tools{font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.operations-tools .op-muted,.operations-details p{font-size:13px;line-height:1.55;color:var(--muted-foreground)}
+.operations-tools code,.operations-copy code{font-size:12px;line-height:1.5;overflow-wrap:anywhere;user-select:all;font-weight:450}
+.operations-tools .op-row>strong{max-width:67%}
+.operations-release{border-radius:12px;background:var(--card);border:1px solid var(--border);padding:12px 16px;margin-block:0 16px}
+.op-work>.operations-release{margin:0}
+.operations-banner,.operations-banner strong,.operations-copy{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.operations-banner strong{font-size:14px;font-weight:560;margin-inline-end:auto}
+.operations-history .op-row{border-bottom:0;justify-content:start;align-items:baseline}
+.operations-history .op-row>strong{font-weight:450;text-align:start;font-size:13px;max-width:none}
+.operations-history .op-row>span{font-variant-numeric:tabular-nums;flex:none}
+.operations-copy{background:var(--muted);padding:12px;border-radius:9px}
+.operations-copy code{flex:1 1 240px}
+.operations-copy span{font-size:13px;color:var(--muted-foreground);width:100%}
+.operations-details h4{font-size:14px;font-weight:550}
+.operations-details>:not(h4){margin-top:12px}
+@media(max-width:550px){.operations-tools .op-row>strong{max-width:57%}.operations-banner strong{width:100%}.operations-banner button{height:auto;min-height:36px;white-space:normal}.operations-copy button{width:100%}}
+.operations-json{border-radius:10px;background:var(--muted);font-size:12px}
+.operations-lookup{grid-template-columns:minmax(0,1fr) minmax(160px,.48fr)}
+@media(max-width:760px){.operations-lookup{grid-template-columns:minmax(0,1fr)}}
+.operations-period>span{display:flex;flex-wrap:wrap;gap:4px 12px}
+.operations-period>span>span{white-space:nowrap}
+.operations-tools[data-backup-first]>.op-grid>.op-box:last-child{order:-1}
+@media(min-width:1100px){.operations-tools .op-grid .op-row:has(code)>strong{max-width:73%}}
+
+/* Compact project checks and update scheduling use the standard Huetix dialogs. */
+.maintenance-check-actions>button:last-child{margin-inline-start:auto}
+.maintenance-schedule{display:grid;gap:12px}
+.maintenance-schedule-popup .op-work,.maintenance-details-popup .op-work{margin-top:14px}
+.maintenance-details-popup .op-row>strong{min-width:0;overflow-wrap:anywhere}
+.maintenance-details-popup .operations-details>p{margin:8px 0}
+.maintenance-details-popup .operations-copy{margin-top:10px}
+.maintenance-sources{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:center;gap:4px}
+.maintenance-sources button{min-width:0;min-height:36px;padding-inline:5px}
+.op-updates>.op-grid{align-items:stretch}
+.op-updates>.op-grid .op-row:last-child{border-bottom:0}
+.operations-method strong{overflow-wrap:anywhere}
+@media(max-width:700px){
+ .maintenance-check-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .maintenance-check-actions button:last-child{width:100%}
+ .maintenance-check-actions button:last-child:nth-child(odd){grid-column:1/-1}
+ .maintenance-sources{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .maintenance-sources button{min-height:36px}
+}
+@media(max-width:560px){
+ .operations-release .operations-banner{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr) 34px;gap:6px 4px}
+ .operations-banner strong{grid-column:1/3;gap:6px}
+ .operations-banner .maintenance-mute{grid-column:3;grid-row:1;justify-self:end}
+ .operations-release .operations-banner button:nth-child(2){grid-column:1}
+ .operations-release .operations-banner button:nth-child(3){grid-column:2/-1}
+ .operations-release .operations-banner button:not(.maintenance-mute){font-size:13px;padding-inline:7px}
+ .operations-release .operations-banner strong{font-size:13px}
+ .operations-release{padding:8px 12px 12px}
+ .operations-tools[data-migration-step]>.op-tabs>button{flex:1 1 0;min-height:36px;font-size:13px;padding-inline:3px}
+ .operations-tools .operations-lookup input{font-family:ui-monospace,monospace;font-size:clamp(11px,3.35vw,14px)}
+}

@@ -1,0 +1,18 @@
+# Only a separately commissioned, public identity is passed to the gateway.
+services:
+  gateway:
+    environment:
+      HUETIX_M0_RELEASE_IDENTITY: ${HUETIX_FIRST_RELEASE_IDENTITY:?missing installed identity}
+    volumes:
+      - type: bind
+        source: ./private/releases/trusted
+        target: /run/huetix-release/trusted
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./private/releases/inbox
+        target: /run/huetix-release/inbox
+        read_only: true
+        bind:
+          create_host_path: false

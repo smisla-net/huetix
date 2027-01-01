@@ -1,0 +1,35 @@
+/* The approved theme, scoped to the buyer entry; no style attributes. */
+html:has(.checkout-page) {color-scheme:light}
+html.dark:has(.checkout-page) {color-scheme:dark}
+
+/* Same checkout.css rules for locally rendered QR SVG. */
+.checkout-qr > svg {display:block;width:100%;height:auto;aspect-ratio:1;image-rendering:pixelated}
+
+/* Clamp values by label length without inline styles. */
+.checkout-page .checkout-persistent .checkout-amount > .pricing-precise-amount[data-digits] {
+ font-size:clamp(9px, calc((100cqw - 85px) / ((var(--tens) + var(--ones)) * .62 + 2.1)), 26px);
+}
+.checkout-amount > [data-digits^="1"] {--tens:10}
+.checkout-amount > [data-digits^="2"] {--tens:20}
+.checkout-amount > [data-digits^="3"] {--tens:30}
+.checkout-amount > [data-digits^="4"] {--tens:40}
+.checkout-amount > [data-digits^="5"] {--tens:50}
+.checkout-amount > [data-digits^="6"] {--tens:60}
+.checkout-amount > [data-digits^="7"] {--tens:70}
+.checkout-amount > [data-digits^="8"] {--tens:80}
+.checkout-amount > [data-digits$="0"] {--ones:0}
+.checkout-amount > [data-digits$="1"] {--ones:1}
+.checkout-amount > [data-digits$="2"] {--ones:2}
+.checkout-amount > [data-digits$="3"] {--ones:3}
+.checkout-amount > [data-digits$="4"] {--ones:4}
+.checkout-amount > [data-digits$="5"] {--ones:5}
+.checkout-amount > [data-digits$="6"] {--ones:6}
+.checkout-amount > [data-digits$="7"] {--ones:7}
+.checkout-amount > [data-digits$="8"] {--ones:8}
+.checkout-amount > [data-digits$="9"] {--ones:9}
+
+.hx-receipt-code{width:calc(100% - 30px)}
+.hx-receipt-code svg{display:block;width:100%;height:auto}
+/* Stopped invoices show a masked fingerprint only. No wallet URI,
+   full address, copy action or address dialog is present in this branch. */
+.checkout-page .hx-closed-address{pointer-events:none;user-select:none}

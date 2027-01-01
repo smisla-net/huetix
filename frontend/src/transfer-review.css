@@ -1,0 +1,35 @@
+.hx-review-form-body { display: contents; }
+.hx-review-field-label { font-size: 12px; font-weight: 500; }
+
+.hx-review-hint { color: var(--hx-secondary); font-size: 12px; line-height: 1.4; }
+.payment-ui-review .review-form .hx-review-mode {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.hx-case-hash { display: flex; justify-content: end; align-items: center; gap: 4px; }
+.hx-case-hash code { min-width: 0; overflow-wrap: anywhere; }
+.review-evidence > button { justify-self: start; }
+.orders-heading .hx-order-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 799px) {
+
+  .orders-heading .hx-order-actions { width: 100%; }
+}
+.hx-case-filter { display: grid; gap: .35rem; margin-block: .65rem; }
+.hx-case-filter select { max-inline-size: 100%; justify-self: start; border: 1px solid var(--border); border-radius: .5rem; padding: .4rem; background: var(--background); color: var(--foreground); }
+.hx-case-view summary { cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: .65rem; padding: .65rem 0; }
+.hx-case-view summary > span:first-child { display: grid; gap: .2rem; min-inline-size: 0; overflow-wrap: anywhere; }
+.hx-case-view summary small { color: var(--muted-foreground); }
+.hx-case-view summary > span:last-child { border: 1px solid var(--border); border-radius: .5rem; padding: .35rem .65rem; }
+.hx-case-view[open] summary > span:last-child { background: var(--muted); }
+.payment-ui-review .review-hash > .hx-review-hash-controls { display:flex;align-items:stretch;flex-wrap:nowrap; }
+.payment-ui-review .hx-review-hash-controls > [data-slot=input-control] { flex:1;min-width:0; }
+.payment-ui-review .review-evidence .hx-review-actions { justify-content:end;flex-wrap:wrap; }
+.payment-ui-review .review-evidence .overview-linked-invoice {
+ display:inline-flex;align-items:center;gap:.25rem;max-inline-size:100%;flex-wrap:wrap;
+ border:0;background:transparent;padding:0;color:var(--foreground);
+ text-decoration:underline;text-underline-offset:.15em;
+}
+.payment-ui-review .transfer-pages { padding-inline:.25rem; }
+.payment-ui-review .review-results h2:focus { outline:none; }
+
+.owner-line .case-order-id {display:block;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.owner-line > span:has(.case-order-id){min-width:0}

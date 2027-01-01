@@ -1,0 +1,11 @@
+/* Native project controls that use custom project styles still need a muted state. */
+[data-project-brand][data-guest-project-lock] .owner-swatch:disabled {
+  filter: grayscale(1);
+  opacity: .65;
+  cursor: default;
+}
+
+[data-guest-project-lock] [data-rate-mode]:disabled {
+  color: var(--muted-foreground);
+  cursor: default;
+}

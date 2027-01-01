@@ -1,0 +1,192 @@
+/* Shared Huetix refinements. The accepted order detail keeps its own palette. */
+:root {
+  --hx-caption:color-mix(in srgb,var(--foreground) 64%,var(--card));
+  --hx-secondary:color-mix(in srgb,var(--foreground) 78%,var(--card));
+  --hx-rule:color-mix(in srgb,var(--border) 74%,transparent);
+  --hx-table-bar:color-mix(in srgb,var(--foreground) 4%,var(--card));
+  --hx-fast:130ms;
+  --hx-curve:cubic-bezier(.2,.65,.3,1);
+}
+.app-inset:not(:has(.order-detail-page)),.login-page,.checkout-page,.support-ui-workspace,[data-slot=dialog-popup]:not(.order-detail-sheet),
+[data-slot=popover-popup],.app-sidebar:not(:has(~ .app-inset .order-detail-page)) { --muted-foreground:var(--hx-caption) }
+.app-sidebar:not(:has(~ .app-inset .order-detail-page)) .app-nav-button:not([data-active=true]) { color:var(--hx-secondary) }
+.app-sidebar:not(:has(~ .app-inset .order-detail-page)) .app-nav-button:not([data-active=true]) svg { color:var(--hx-caption) }
+.app-sidebar:not(:has(~ .app-inset .order-detail-page)) .app-nav-button:is([data-active=true],:hover) {color:var(--foreground)}
+:where(.app-inset,.checkout-page,.support-ui-workspace) :is(h1,h2,h3),[data-slot=dialog-title] { text-wrap:balance }
+:where(.app-inset,.checkout-page,.support-ui-workspace) p { text-wrap:pretty }
+:where(.op-work,.integration-settings-page,.project-context-pane,.network-policy-network-page,.registry-summary,.tg-page,.orders-card,.manual-screen,.project-security-security,.rates-workspace) :is(input,td,time,dd,output,strong,.nr-count) { font-variant-numeric:tabular-nums }
+:where(button,a,summary,[tabindex="0"]):focus-visible { outline:2px solid var(--ring);outline-offset:3px }
+:where(.op-box,.rates-card,.tg-card,.installation-card,.manual-card,.integration-settings-card) :is(input,textarea)::placeholder { color:var(--hx-caption); opacity:1 }
+.value-unit { color:var(--muted-foreground); font-size:12px; font-weight:450 }
+.orders-card .section-heading,.projects-card .section-heading,.assets-card .section-heading { min-height:32px }
+.current-waiting:not(:has(button)) { align-items:center }
+.asset-preview-amount:has(small) small { color:var(--muted-foreground) }
+.registry-summary .registry-summary-footer { padding-top:0; border:none }
+.registry-summary-grid>div:first-child { border-bottom:0; padding-bottom:0 }
+.project-info-facts>div,.project-info-facts>div+div { border-color:transparent }
+.registry-summary-grid [data-registry-metric=total] strong { color:var(--foreground) }
+
+/* One row type for labels and values. Keep lines only at section boundaries. */
+.tg-system .integration-settings-facts>div,.op-box>.op-row,.payment-offer-facts:not(.payment-offer-offer-records dl)>div,
+.project-security-session-list .project-security-session-row dl>div { border:0 }
+.tg-system .integration-settings-facts>div { padding:6px 0; align-items:center; font-size:13px }
+.tg-system .integration-settings-facts>div:first-child {padding-top:0}
+.tg-system .integration-settings-facts>div:last-child {padding-bottom:0}
+.tg-system .integration-settings-facts dd { font-weight:500; line-height:1.45 }
+.tg-system .integration-settings-card,.tg-system .bot-summary { gap:16px }
+.tg-system .integration-settings-facts .telegram-identity { display:flex; gap:6px; align-items:center }
+.telegram-identity svg { color:#279fd9; width:16px;height:16px;flex:none }
+.tg-system .integration-settings-card .integration-settings-health { border:0; padding-block:10px }
+.tg-system .bot-summary h3 { font-size:15px }
+.tg-system .bot-summary>header>button { min-height:36px }
+.bot-editor.support-form-popup { padding:22px; width:min(480px,100%); max-height:calc(100dvh - 56px) }
+.bot-editor.support-form-popup [data-slot=dialog-title] { padding-right:28px }
+.bot-editor :is([data-slot=select-trigger],input,footer button) { min-height:40px }
+.bot-editor [data-slot=select-trigger] { width:100% }
+.op-box .op-row:last-of-type { padding-bottom:0 }
+.op-box .op-row>strong:not([class]) { font-weight:500 }
+.op-box .op-row:has(.op-switch)>span { color:var(--foreground) }
+.op-box>.op-row {padding:0}
+.op-box>.op-row+.op-row {padding:0}
+.support-setting-switch { min-height:32px }
+.support-setting-switch>button[role=switch] {margin-left:auto}
+.tg-page .tg-section .pricing-bot-identity { display:grid;grid-template-columns:44px minmax(0,1fr) auto; align-items:center; gap:12px;padding:14px;border:none }
+.tg-page .tg-section .pricing-bot-identity>button.pricing-copy { grid-column:3; min-width:36px; width:36px; height:36px; min-height:36px; margin:0 }
+.tg-page .tg-section .pricing-bot-identity>div { min-width:0 }
+.tg-page .tg-section .pricing-bot-identity>div>span { color:var(--hx-secondary); font-size:13px }
+.tg-page .tg-section .pricing-bot-identity>div>small { color:var(--muted-foreground); font-size:12px }
+
+/* Common controls. Switch geometry remains fixed while its thumb moves. */
+body button:is(.op-switch,.nr-switch)[role=switch][aria-checked] {
+  display:inline-flex; position:relative; align-items:center; justify-content:flex-start; flex:0 0 40px;
+  width:40px; min-width:40px; height:24px; min-height:24px; padding:3px; border:1px solid var(--input);
+  background:color-mix(in srgb,var(--foreground) 12%,var(--card)); border-radius:99px; box-shadow:none;
+}
+body button:is(.op-switch,.nr-switch)[role=switch][aria-checked]::before { content:none }
+body button:is(.op-switch,.nr-switch)[role=switch][aria-checked]::after {
+  content:''; position:absolute; inset:-8px -2px; min-width:0; min-height:0; width:auto; height:auto;
+}
+body button:is(.op-switch,.nr-switch)[role=switch][aria-checked]>span {
+  display:block; position:static; width:16px; height:16px; flex:none; border:none; border-radius:50%;
+  background:var(--hx-secondary); transform:translateX(0); box-shadow:0 1px 2px #0002;
+}
+body button:is(.op-switch,.nr-switch)[role=switch]>span::after { display:none; content:none }
+body button:is(.op-switch,.nr-switch)[role=switch][aria-checked=true] { background:var(--primary);border-color:var(--primary) }
+body button:is(.op-switch,.nr-switch)[role=switch][aria-checked=true]>span { transform:translateX(16px);background:var(--primary-foreground) }
+body button:is(.op-switch,.nr-switch)[role=switch]:disabled {opacity:.48;cursor:not-allowed}
+.network-source-network-section-head:has([role=switch]),.network-source-network-editor .network-source-network-method { min-height:40px }
+.network-source-network-editor .network-source-network-methods {gap:2px}
+.manual-screen .manual-link-copy { flex-direction:row; align-items:center; gap:8px }
+.manual-screen .manual-link-copy .pricing-copy { background:var(--muted); border:1px solid var(--input); width:40px;height:40px }
+.manual-link-copy [data-slot=input-control],.manual-link-copy input { min-width:0;height:40px }
+.manual-link-copy input {cursor:text}
+.manual-screen .manual-basics-grid .manual-amount-field { grid-template-columns:minmax(0,1fr) 92px }
+.pricing-copy[data-copy-state=copied] { color:var(--success-foreground) }
+.pricing-copy[data-copy-state=error] { color:var(--destructive-foreground) }
+.choice-select-popup[data-slot=popover-popup] { padding:0; min-width:min(248px,calc(100vw - 28px)); border-radius:var(--radius-xl); overflow:hidden }
+.choice-select-popup [data-slot=popover-viewport] { --viewport-inline-padding:8px; padding-block:8px; overflow-y:auto }
+.choice-select-popup .choice-select-search { position:relative; display:flex;align-items:center;gap:0 }
+.choice-select-search [data-slot=input-control] { width:100% }
+.choice-select-search>svg { top:auto; pointer-events:none; color:var(--muted-foreground); z-index:1 }
+.choice-select-search input {height:38px; padding-inline:34px}
+.choice-select-search button.choice-clear { position:absolute;right:4px }
+.choice-select-options { overscroll-behavior:contain; scroll-padding:4px; gap:2px }
+.choice-select-options>button {min-height:40px; padding:8px; line-height:1.32; transition:background-color .12s ease-out}
+.choice-select-options>button>span:not(.overview-fiat-mark) {overflow-wrap:anywhere}
+.choice-select-options>button>span.overview-fiat-mark { flex:0 0 32px; min-width:32px; text-align:center; font-variant-numeric:tabular-nums }
+.choice-select-options>button[aria-selected=true] svg {margin-inline-start:auto}
+.choice-select-options>button:focus-visible {outline-offset:-2px}
+.choice-select-options>button.focused { background:var(--muted) }
+.choice-select-options>button[aria-selected=true] {color:var(--foreground)}
+.choice-select-trigger>svg:last-child { color:var(--hx-caption); margin-left:auto }
+
+/* Network status stays visible. Configuration is always in the header. */
+.network-policy-network-grid .network-policy-network-card .nr-header { flex-wrap:nowrap; min-height:42px }
+.network-policy-network-card>.nr-header>div>p { white-space:normal;overflow-wrap:anywhere;line-height:1.4 }
+.network-policy-network-card .network-config { flex:none; width:40px; height:40px; border-radius:var(--radius-lg); padding:0 }
+.network-policy-network-card .network-config svg { width:17px; height:17px }
+.network-policy-network-card .network-policy-network-summary { min-height:0; grid-template-rows:auto; gap:14px; padding:12px 14px; border-radius:var(--radius-lg); background:var(--muted) }
+.network-policy-network-card .network-policy-net-fact { padding:0; border:0; gap:5px; background:transparent }
+.network-policy-network-card .network-policy-net-fact>span {color:color-mix(in srgb,var(--foreground) 69%,var(--card))}
+.network-policy-network-card .network-policy-net-fact>strong { font-weight:520 }
+.network-policy-network-card .payment-status,.nr-grid-card .payment-status { font-weight:475 }
+.network-policy-network-card .network-policy-method-group { gap:7px }
+.network-policy-network-card .network-policy-method-head {font-size:12px}
+.nr-grid-card .nr-count {white-space:normal; text-align:right; flex-shrink:0}
+.nr-grid-card .nr-header>div {min-width:0}
+.nr-grid-card .nr-header h3 {overflow-wrap:anywhere}
+.network-source-network-editor .payment-offer-facts>div { padding-block:6px }
+.network-source-network-section[open]>h3 {margin-bottom:8px}
+
+/* Tables use muted headers, tabular figures, and light row rules. */
+:is(.full-orders-table,.orders-card,.tg-page,.op-work,.an-card,.funnel-table,.rates-card) :is([data-slot=table-head],thead th,.tg-columns,.rates-table-head),
+.funnel-table thead th { font-size:12px; font-weight:500; color:var(--hx-secondary); background-color:var(--hx-table-bar); line-height:1.4; height:38px; border:0 }
+:is(.full-orders-table,.orders-card,.tg-page,.op-work,.an-card,.rates-card) :is(table,td,th,[role=cell],.tg-details dd),
+.funnel-table {font-variant-numeric:tabular-nums}
+:is(.full-orders-table,.orders-card,.tg-page,.op-work,.an-card,.rates-card) :is(tbody tr,tbody td,.tg-recipient,.rates-row[data-rate-pair]) { border-color:var(--hx-rule) }
+.rates-grid .rates-table-head {border-radius:var(--radius-md)}
+.rates-grid .rates-table-head+.rates-row {border-top:0}
+.rates-grid .rates-row[data-rate-pair] .rates-rule strong { font-weight:450; color:var(--hx-secondary) }
+.rates-grid .rates-row[data-rate-pair] .rates-price { color:var(--muted-foreground) }
+.rates-grid .rates-price strong {color:var(--foreground); font-weight:580}
+.rates-grid .rates-pair strong {font-weight:570}
+.rates-grid .rates-row[data-rate-pair]>button {color:var(--muted-foreground)}
+.rates-row .rates-pair small, .rates-row .rates-rule small {line-height:1.45}
+.rates-card .rates-tabs {border-radius:var(--radius-lg)}
+.rates-selection:empty {display:none}
+.op-table thead th:first-child {padding-left:8px}
+.op-table thead th:last-child {padding-right:8px}
+
+/* Restrained, interruptible feedback, with no motion on first paint. */
+@media(prefers-reduced-motion:no-preference) {
+ :where(.app-inset,.app-sidebar,.checkout-page,[data-slot=dialog-popup],.login-page) :where(button,[role=button],a:not(.skip-link)),
+ .app-nav-button,.pricing-copy {
+  transition-property:color,border-color,background-color,box-shadow,scale;
+  transition-duration:var(--hx-fast);transition-timing-function:var(--hx-curve)
+ }
+ [data-slot=button]:not(:disabled,:has(input),[role=switch],[aria-expanded=true]):active { scale:.98 }
+ button:is(.nr-switch,.op-switch)[role=switch]>span {transition:transform 165ms var(--hx-curve),background-color 140ms ease}
+ :is(.choice-select-trigger,.hx-date-trigger,[data-slot=select-trigger])>svg:last-child {transition:rotate 160ms var(--hx-curve)}
+ :is(.choice-select-trigger,[data-slot=select-trigger])[aria-expanded=true]>svg:last-child {rotate:180deg}
+ :is(.rates-row,.order-table-row,.tg-recipient,.project-recent-row,.manual-method,.network-policy-network-card,.nr-grid-card) {transition:background-color var(--hx-fast) ease,border-color var(--hx-fast) ease}
+ .pricing-copy[data-copy-state=copied] svg {animation:hx-confirm .18s var(--hx-curve)}
+ .project-track>span,.funnel-track>span { transition:width .24s var(--hx-curve) }
+ .choice-select-options>button svg:last-child {animation:hx-confirm .14s ease-out}
+}
+@keyframes hx-confirm {from{opacity:.4;scale:.8}to{opacity:1;scale:1}}
+@media (hover:hover) {
+ :is(.network-policy-network-card,.nr-grid-card):hover {border-color:color-mix(in srgb,var(--foreground) 18%,transparent)}
+ .tg-page .tg-recipient:has(button:not(:disabled)):hover,
+ .rates-card .rates-row[data-rate-pair]:hover,.orders-card .order-table-row:hover { background:var(--muted) }
+}
+@media(max-width:799px) {
+ .manual-screen .manual-link-copy .pricing-copy,.manual-link-copy [data-slot=input-control],.manual-link-copy input {height:44px}
+ .manual-screen .manual-link-copy .pricing-copy,.network-policy-network-card .network-config {width:44px;height:44px}
+ .choice-select-search input {font-size:16px;height:42px}
+ .choice-select-options>button {min-height:44px}
+ .choice-select-options {max-height:min(330px,45dvh)}
+ .network-policy-network-card .network-policy-network-summary { padding:11px 12px }
+ .support-tool-card.bot-summary>header>button {min-height:40px}
+ .bot-editor.support-form-popup {padding:18px}
+ .bot-editor footer button {flex:1}
+}
+@media(max-width:359px) {
+ .network-policy-network-card .network-policy-method-head {font-size:11px}
+ .tg-page .tg-section .pricing-bot-identity {grid-template-columns:36px minmax(0,1fr) auto; padding:10px; gap:8px}
+ .tg-page .tg-section .pricing-bot-identity .project-security-bot-avatar {width:36px;height:36px}
+ .nr-grid-card .nr-count {max-width:70px}
+}
+@media(prefers-reduced-motion:reduce) {
+ *,*::before,*::after {transition-duration:0s!important; animation-duration:.01ms!important; animation-iteration-count:1!important; scroll-behavior:auto!important}
+}
+
+.rates-row .rates-select-pair {display:grid; place-items:center; min-height:42px; width:100%; cursor:pointer}
+.rates-row .rates-select-pair input {cursor:pointer}
+
+.an-select-currency .pricing-field-label {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.an-select-currency .choice-select-trigger {width:80px; height:34px; min-height:34px; gap:4px; padding-inline:9px; font-size:12px}
+.an-select-currency .choice-select-trigger img {display:none}
+.an-select-currency .choice-select-trigger svg {width:14px}
+@media(min-width:360px) and (max-width:799px) {
+ .an-select-currency .choice-select-trigger {height:36px}
+}

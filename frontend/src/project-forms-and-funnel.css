@@ -1,0 +1,108 @@
+/* One flexible spacer above the action, never below it. */
+.network-policy-network-grid { grid-auto-rows:auto }
+.network-policy-network-card .project-configuration-source-config { margin-top:auto; min-height:40px }
+.network-policy-network-card .network-policy-net-footer { margin-top:0; padding-top:0 }
+.network-policy-network-card .network-policy-network-summary { height:auto; min-height:76px; grid-template-rows:auto }
+.network-policy-network-card .network-policy-net-fact { min-height:min-content }
+
+/* Project identity, access and branding use the same control dimensions. */
+.project-context-pane .project-form-card.project-about-form { max-width:none }
+.project-about-form + [data-project-brand] { margin-block:20px 0 }
+.owner-panel h2 svg { flex:none }
+.owner-panel h2 { line-height:1.35; overflow-wrap:anywhere }
+.owner-fields [data-slot=input-control],
+.owner-fields .choice-select-trigger,
+.offer-standalone [data-slot=input-control],
+.offer-standalone .choice-select-trigger { height:40px; min-height:40px; padding-block:0 }
+.owner-fields [data-slot=input], .offer-standalone [data-slot=input] { height:100% }
+.owner-fields .choice-select-trigger>span { display:flex; align-items:baseline; gap:8px; min-width:0 }
+.owner-fields .choice-select-trigger small { flex:none }
+.owner-fields .choice-select-trigger { min-width:0; max-width:100% }
+.owner-fields .choice-select { grid-template-columns:minmax(0,1fr) }
+.owner-fields .choice-select-trigger>svg { margin-inline-start:auto }
+.owner-fields .choice-select-trigger>span:has(small) { display:block; white-space:nowrap; text-overflow:ellipsis }
+.owner-fields .choice-select-trigger small { margin-inline-start:8px }
+.owner-fields .pricing-field-label, .owner-fields > label, .owner-field > span { font-size:13px; font-weight:500 }
+[data-staff] .owner-split { gap:14px }
+[data-staff] .owner-line { row-gap:12px }
+@media(max-width:640px) {
+  [data-staff] .owner-line:has([data-open-staff])>span { flex-basis:100% }
+  [data-staff] .owner-line button { flex:auto; min-height:40px }
+  .owner-fields [data-slot=input-control], .owner-fields .choice-select-trigger,
+  .offer-standalone [data-slot=input-control], .offer-standalone .choice-select-trigger { height:44px }
+  .owner-fields .choice-select-trigger>span { font-size:14px }
+  .owner-fields .choice-select-trigger small { display:none }
+  [data-factor] h2 { font-size:15px }
+}
+.tg-page .tg-bot .pricing-bot-identity { margin-top:0 }
+.tg-page .pricing-bot-identity>div { overflow-wrap:anywhere }
+.tg-page .pricing-bot-identity>div>span { font-size:14px }
+.tg-page .tg-bot:has(.tg-token) .pricing-bot-identity,
+.tg-page .tg-bot:has(.tg-token) .tg-token-actions { grid-column:1/-1 }
+@media(max-width:799px) {
+  .tg-page .tg-section.tg-bot { grid-template-columns:minmax(0,1fr) }
+  .tg-page .tg-bot .pricing-bot-identity { display:grid; grid-template-columns:44px minmax(0,1fr); gap:14px; padding:14px }
+  .tg-page .pricing-bot-identity>button { margin:0; grid-column:1/-1 }
+  .tg-page .tg-token-actions { display:flex; flex-wrap:wrap; gap:8px }
+  .tg-page .tg-token-actions button, .tg-page .pricing-bot-identity>button { flex:auto; min-height:40px; font-size:14px }
+}
+
+/* Give the details-view stage its own funnel colour. */
+.op-track[data-funnel-stage] { height:9px }
+.op-track[data-funnel-stage=issued]>span { background:#508be5 }
+.op-track[data-funnel-stage=shown]>span { background:#e6a344 }
+.op-track[data-funnel-stage=paid]>span { background:#22a879 }
+.op-track[data-funnel-stage=ack]>span { background:#9b79db }
+.funnel-method { display:flex; align-items:center; gap:10px }
+.funnel-method img { width:26px; height:26px; border-radius:6px }
+.funnel-method>span { display:grid; gap:2px }
+.funnel-method>span>span { color:var(--muted-foreground); font-size:12px }
+.funnel-table :is(td,th) { font-variant-numeric:tabular-nums; vertical-align:middle; text-align:right }
+.funnel-table :is(td,th):first-child { text-align:left }
+@media(max-width:560px) {
+ .funnel-table :is(td,th) { padding-inline:2px }
+ .funnel-table th { font-size:11px; white-space:nowrap }
+ .funnel-method { gap:6px }
+ .funnel-method img { width:20px; height:20px }
+}
+@media(max-width:380px) {
+ .funnel-method img { display:none }
+ .funnel-table th { font-size:10px }
+}
+
+/* The customer-facing invoice state has its own panel. */
+.offer-standalone { margin-top:20px; border-top:1px solid var(--border) }
+.offer-standalone .payment-offer-offer-form { gap:16px }
+.offer-standalone .payment-offer-offer-form>label { font-size:13px; font-weight:500; gap:8px }
+.offer-standalone .payment-offer-offer-form>button { min-height:44px; margin-top:4px }
+.offer-standalone .payment-offer-facts { font-size:14px }
+.offer-standalone .payment-offer-facts dd { min-width:0; text-align:right }
+.offer-standalone .payment-offer-facts dt { flex:none; max-width:48% }
+.offer-standalone .payment-offer-facts code { overflow-wrap:anywhere }
+.project-security-security>.owner-panel { margin-block:0 }
+.project-security-security .project-security-session-count { padding-inline:8px }
+.tg-page .tg-bot .tg-token-actions { margin-top:0 }
+[data-tools-view=geography] .op-track[data-asset=USDT]>span { background:#22a879 }
+[data-tools-view=geography] .op-track[data-asset=USDC]>span { background:#508be5 }
+@media(max-width:1099px) {
+ .project-security-security>.installation-card .installation-card-head,
+ .installation-pane>.installation-card .installation-card-head { display:none }
+}
+@media(max-width:620px) {
+ [data-tools-view]>.op-tabs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px }
+ [data-tools-view] .op-tabs>button { min-height:38px; font-size:14px; padding-inline:6px; white-space:normal }
+ [data-tools-view] .op-metrics .op-box { gap:8px; padding:12px }
+ [data-tools-view] .op-metrics .op-kpi-label { min-height:3em }
+ [data-tools-view] .op-bar-row .op-row { gap:8px }
+ .owner-panel[data-project-brand]>.owner-actions>button { flex:1 1 auto; min-height:40px }
+}
+.installation-theme-options { width:min(320px,100%); display:grid; grid-template-columns:repeat(2,minmax(0,1fr)) }
+.installation-theme-options button { min-width:0 }
+@media(max-width:540px) {
+ .support-tool-stack .support-tool-card>header:has(>.support-symbol) { display:grid; grid-template-columns:auto minmax(0,1fr); gap:12px }
+ .support-tool-stack .support-tool-card>header:has(>.support-symbol)>button { grid-column:1/-1; width:100%; min-height:40px; font-size:14px }
+ .support-tool-stack .support-tool-card>header:has(>h3)>button { min-height:38px; font-size:13px }
+}
+@media(max-width:375px) {
+ .support-tool-stack .support-tool-card>header:has(>h3)>button { flex-basis:100% }
+}

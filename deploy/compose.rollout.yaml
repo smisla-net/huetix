@@ -1,0 +1,30 @@
+# Optional isolated controller, separate Compose project on the same Docker host.
+services:
+  rollout:
+    image: ${HUETIX_RUNNER_IMAGE:?}
+    entrypoint: ["/usr/local/bin/huetix-rollout"]
+    user: "10001:10001"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    environment:
+      HUETIX_DEPLOY_API_ORIGIN: ${HUETIX_DEPLOY_API_ORIGIN:?}
+      HUETIX_DEPLOY_SERVICE_ID: ${HUETIX_DEPLOY_SERVICE_ID:?}
+      HUETIX_PROFILE_SHA256: ${HUETIX_PROFILE_SHA256:?}
+      HUETIX_RELEASE_REPOSITORY: ${HUETIX_RELEASE_REPOSITORY:?}
+      HUETIX_APPROVED_IMAGE: ${HUETIX_APPROVED_IMAGE:?}
+    volumes:
+      - maintenance:/run/huetix-maintenance
+      - install:/run/huetix-install:ro
+      - ${HUETIX_OPERATOR_DIR:?}:/run/huetix-operator:ro
+      - ${HUETIX_APPROVAL_DIR:?}:/run/huetix-approval
+      - ${HUETIX_TRUSTED_DIR:?}:/run/huetix-release/trusted:ro
+      - ${HUETIX_INBOX_DIR:?}:/run/huetix-release/inbox:ro
+volumes:
+  maintenance:
+    external: true
+    name: ${HUETIX_MAINTENANCE_VOLUME:?}
+  install:
+    external: true
+    name: ${HUETIX_INSTALL_VOLUME:?}

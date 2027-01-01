@@ -1,0 +1,15 @@
+/* One line: preserve both ends and clip only the flexible middle. No scroll. */
+.chain-reference{display:inline-flex;align-items:center;gap:6px;max-width:100%;min-width:0;vertical-align:middle;color:var(--foreground);font-family:var(--font-mono);font-weight:400;line-height:1.8;white-space:nowrap;overflow-wrap:normal;word-break:normal;padding-block:2px}
+.chain-value{display:inline-flex;align-items:baseline;max-width:100%;flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;font:inherit;color:inherit;text-align:left;cursor:pointer;line-height:inherit}
+.chain-edge,.chain-middle{font-weight:400;white-space:nowrap}
+.chain-edge{flex:none;color:var(--reference-edge)}
+.chain-middle{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;color:var(--foreground)}
+.chain-explorer{display:inline-flex;align-items:center;flex:none;color:var(--muted-foreground);padding:2px;text-decoration:none!important;border-radius:3px}
+.chain-value:hover .chain-edge,.chain-value:hover .chain-middle,.chain-value:focus-visible .chain-edge,.chain-value:focus-visible .chain-middle{text-decoration:underline;text-decoration-color:var(--reference-edge);text-underline-offset:3px}
+.chain-value:focus-visible,.chain-explorer:focus-visible{outline:2px solid var(--ring);outline-offset:2px;border-radius:3px}
+.chain-full-body{padding:0 24px;min-width:0}
+.chain-full-value{display:block;padding:14px;background:var(--muted);border:1px solid var(--border);border-radius:var(--radius-lg);font-family:var(--font-mono);font-size:13px;line-height:1.8;white-space:normal;overflow-wrap:anywhere;word-break:break-all;user-select:all}
+.chain-full-value .chain-edge,.chain-full-value .chain-middle{white-space:normal;overflow:visible}
+.chain-full-feedback{display:block;min-height:20px;font-size:11px;color:var(--muted-foreground);margin-top:5px}
+.chain-full-actions [data-slot=button]{min-height:40px}
+@media(max-width:480px){.chain-full-body{padding-inline:20px}.chain-full-actions [data-slot=button]{min-height:44px}}

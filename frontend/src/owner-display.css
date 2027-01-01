@@ -1,0 +1,34 @@
+.inbox-display .installation-card-head,.inbox-preview,.inbox-seconds{display:flex;align-items:center;gap:10px}
+.inbox-display .installation-card-head,.inbox-seconds{justify-content:space-between}
+.inbox-preview{font-size:15px;font-weight:550;line-height:1.5;flex-wrap:wrap;gap:4px 9px;font-variant-numeric:tabular-nums}
+.inbox-preview span{font-size:13px;font-weight:450;color:var(--hx-secondary)}
+.inbox-preview svg{color:var(--muted-foreground)}
+.inbox-display-grid{display:grid;gap:20px 18px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+.inbox-display-grid>*{min-width:0}
+.inbox-display .choice-select,.inbox-option{display:grid;gap:8px;min-width:0}
+.inbox-display .pricing-field-label,.inbox-option>span,.inbox-seconds{font-size:13px;line-height:1.4;font-weight:500}
+.inbox-display .choice-select .choice-select-trigger,.inbox-option>[role=group],.inbox-seconds{height:44px;min-height:44px;max-height:44px}
+.inbox-display .choice-select-trigger>span{display:flex;align-items:center;gap:8px;min-width:0}
+.inbox-display .choice-select-trigger small{font-size:12px;color:var(--hx-secondary);white-space:nowrap}
+.inbox-option>[role=group]{background:var(--muted);border:1px solid var(--border);border-radius:var(--radius-lg);padding:3px;display:flex;align-items:stretch;gap:3px}
+.inbox-option button{flex:1 1 0;min-width:0;min-height:36px}
+.inbox-option [data-owner-separator] button{font-size:18px}
+.inbox-option button[aria-pressed=true]{background:var(--background);box-shadow:0 1px 3px #0002}
+@media(max-width:680px){
+ .inbox-display-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+ .inbox-display .installation-card-head h2{display:none}
+ .inbox-display .installation-card-head{padding:8px 10px 0;border:0;justify-content:flex-end}
+ .inbox-display .installation-body{padding-top:6px}
+ .inbox-preview{font-size:14px}
+ .inbox-display .choice-select-trigger>span{font-size:14px}
+}
+.inbox-display .inbox-reset{display:none}
+@media(max-width:1099px){
+ .inbox-display .inbox-reset{display:inline-flex;justify-self:center;min-height:40px}
+ .inbox-display .installation-body{padding-block:16px;gap:12px}
+}
+@media(max-width:355px){
+ .inbox-preview{column-gap:6px;font-size:13px}
+ .inbox-preview svg{display:none}
+ .inbox-preview span{font-size:12px}
+}

@@ -1,0 +1,83 @@
+@reference "./theme.css";
+
+.hx-ops-select {
+ appearance: auto;
+ width: 100%;
+ min-height: 2.25rem;
+ border: 1px solid var(--input);
+ border-radius: .5rem;
+ background: var(--background);
+ padding: .375rem .625rem;
+ color: var(--foreground);
+}
+.hx-ops-check {
+ display: flex;
+ align-items: flex-start;
+ gap: .625rem;
+ margin-block: .625rem;
+ min-width: 0;
+}
+.hx-ops-check input {
+ flex: 0 0 auto;
+ margin-top: .2rem;
+}
+[data-migration-step] code, [data-integration-tools] code {
+ overflow-wrap: anywhere;
+}
+[data-integration-tools] .op-code code {
+ overflow-wrap: normal;
+}
+[data-integration-tools] a, .hx-backup-links a {
+ text-decoration: underline;
+ text-underline-offset: .2em;
+}
+.hx-backup-steps {
+ list-style: decimal;
+ display: grid;
+ gap: .5rem;
+ margin-inline-start: 1.25rem;
+}
+
+/* The standalone SDK route shares spacing with the connection panel. */
+[data-workspace="sdk"] [data-integration-tools] {
+ --op-space:24px;
+ gap:var(--op-space);
+ scroll-margin-top:20px;
+}
+@media(max-width:1000px) {
+ [data-workspace="sdk"] [data-integration-tools] { --op-space:18px; }
+}
+[data-workspace="sdk"] .op-row strong { min-width:0; overflow-wrap:anywhere; }
+
+[data-workspace="sdk"] .op-grid .op-row > span { flex:none; max-width:45%; overflow-wrap:normal; }
+
+
+/* Keep the integration card height independent of the credential identifier.
+   Full values remain selectable and expand when the owner focuses the field. */
+[data-live-connection] .pricing-key-card .project-credential-id {
+ display: block;
+ overflow: hidden;
+ text-overflow: ellipsis;
+ white-space: nowrap;
+ user-select: all;
+}
+[data-live-connection] .pricing-key-card .project-credential-id:focus {
+ overflow: visible;
+ white-space: normal;
+}
+
+@media (max-width: 620px) {
+ [data-integration-tools] .op-row > strong:has(.sdk-project-id) {
+  max-width: 46vw;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  user-select: all;
+ }
+ [data-integration-tools] .op-row > strong:has(.sdk-project-id:focus) {
+  overflow: visible;
+  white-space: normal;
+  overflow-wrap: anywhere;
+ }
+}

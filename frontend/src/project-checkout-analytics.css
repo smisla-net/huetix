@@ -1,0 +1,26 @@
+.hx-checkout-funnel{min-width:0;display:grid;gap:16px;grid-template-columns:minmax(0,1fr);font-variant-numeric:tabular-nums}
+.hx-checkout-funnel>[data-analytics-back]{justify-self:start;max-width:100%;overflow:hidden}
+.hx-checkout-funnel>.page-heading{margin:0}
+.hx-checkout-funnel [data-slot=card]{display:grid;padding:18px;gap:14px;min-width:0}
+.hx-checkout-funnel .hx-funnel-controls,.hx-funnel-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.hx-funnel-controls>div,.hx-funnel-controls>label{display:grid;gap:8px;align-content:start}
+.hx-funnel-controls select,.hx-funnel-controls [data-slot=button]{border:1px solid var(--border);background:var(--background);border-radius:8px;width:100%;min-height:40px;padding:6px 12px}
+.hx-funnel-controls span,.hx-funnel-note,.hx-funnel-metrics span,.hx-funnel-stages span,.hx-funnel-stages p{color:var(--hx-secondary);font-size:13px}
+.hx-checkout-funnel h2{font-weight:600;font-size:16px;margin:0}
+.hx-funnel-metrics strong{font-size:24px;line-height:1.15}
+.hx-funnel-stages>div>div{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.hx-funnel-stages progress{width:100%;height:9px;display:block;margin-top:8px;appearance:none;background:var(--muted);border:0;border-radius:99px;overflow:hidden;--step:#5589db}
+.hx-funnel-stages>div:nth-of-type(n+3) progress{--step:#16a784}
+.hx-funnel-stages progress::-webkit-progress-bar{background:var(--muted)}
+.hx-funnel-stages progress::-webkit-progress-value{background:var(--step)}
+.hx-funnel-stages progress::-moz-progress-bar{background:var(--step)}
+@media(max-width:700px){
+ .hx-checkout-funnel{gap:12px}
+ .hx-checkout-funnel .hx-funnel-controls{grid-template-columns:minmax(0,1fr)}
+ .hx-checkout-funnel [data-slot=card]{padding:12px;gap:10px}
+ .hx-funnel-metrics span{min-height:36px}
+}
+
+.hx-funnel-export{display:flex;justify-content:flex-end}
+
+.project-context-page[data-project-view=analytics] .hx-funnel-breakdown[data-slot=card]{padding:clamp(14px,2.4vw,22px)}

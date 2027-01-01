@@ -1,0 +1,31 @@
+/* Keep the settings navigation reachable beside a long form or a network list. */
+@media(min-width:1100px) and (min-height:610px) {
+ .installation-screen .installation-nav {position:sticky;top:82px}
+}
+.network-source-network-editor .network-source-network-actions > .nr-feedback {grid-column:1/-1;margin:0;line-height:1.4;overflow-wrap:anywhere}
+.network-source-network-editor .network-source-network-section .nr-error {margin:0;font-size:13px;line-height:1.4}
+.installation-screen .op-updates .op-row>span {overflow-wrap:normal}
+.migration-count {font-size:13px;line-height:1.45;color:var(--hx-secondary)}
+.migration-archive {scroll-margin-block:84px}
+[data-migration-step] .op-step:focus {outline:0}
+.owner-panel .factor-cancel {justify-self:start;min-height:38px}
+.owner-revoke [data-slot=dialog-description] {overflow-wrap:anywhere}
+@media(max-width:799px){
+ .owner-panel .factor-cancel {justify-self:stretch;min-height:44px}
+}
+@media(max-width:620px){
+ .installation-screen .tg-system :is(.support-channel-channel,.bot-summary)>header {display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:8px}
+ .installation-screen .tg-system :is(.support-channel-channel,.bot-summary)>header>button {width:44px;height:44px;flex:none;padding:0}
+ .installation-screen .tg-system :is(.support-channel-channel,.bot-summary)>header>button span {display:none}
+ .installation-screen .tg-system :is(.support-channel-channel,.bot-summary)>header>button svg {width:17px;height:17px}
+ .installation-screen [data-factor] .owner-line:has(button+button)>button {flex:1 0 100%;min-height:44px}
+ .installation-screen [data-staff] .owner-line:has([data-open-staff])>button {flex:1;min-height:44px}
+}
+@media(max-width:440px){
+ .installation-screen .op-updates>.op-grid .op-actions:has(button+button) {display:grid;grid-template-columns:minmax(0,1fr) auto}
+ .installation-screen .op-updates>.op-grid .op-actions:has(button+button)>button {padding-inline:9px;font-size:13px}
+}
+@media(max-width:359px){
+ .installation-screen .op-updates>.op-grid .op-actions:has(button+button) {grid-template-columns:minmax(0,1fr)}
+ .installation-screen [data-installation-section=diagnostics] .op-actions:has([type=button]+button) {display:grid;grid-template-columns:minmax(0,1fr)}
+}

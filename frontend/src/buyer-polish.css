@@ -1,0 +1,218 @@
+/* Checkout shares a single hierarchy between the method chooser, invoice and open amount. */
+.checkout-page .payment-offer-merchant-logo {
+ display:block; width:44px; height:44px; border-radius:var(--radius-lg);
+ object-fit:contain; margin:0 auto 10px;
+}
+.checkout-page .checkout-merchant,
+.checkout-page .methods-invoice { overflow-wrap:anywhere; min-width:0; text-wrap:balance }
+.checkout-page .methods-invoice .invoice-unit {
+ font-size:.63em; font-weight:530; letter-spacing:0; white-space:nowrap;
+}
+.checkout-page .methods-invoice strong { max-width:100%; font-variant-numeric:tabular-nums }
+.checkout-page .checkout-persistent .checkout-amount-symbol,
+.checkout-page .methods-invoice .invoice-unit,
+.checkout-page .checkout-network .checkout-standard {
+ color:color-mix(in srgb,var(--foreground) 36%,var(--muted-foreground));
+}
+.checkout-page .checkout-card .method-continue { padding-top:4px; border:0 }
+.checkout-page .method-continue>[data-slot=button] { font-size:14px }
+.checkout-page .checkout-record-list dd { font-variant-numeric:tabular-nums; color:var(--foreground) }
+.checkout-page .checkout-copy-feedback { color:var(--destructive-foreground); font-size:13px }
+.checkout-page .checkout-card .compact-copy:enabled { color:color-mix(in srgb,var(--foreground) 32%,var(--muted-foreground)) }
+.checkout-page .checkout-card .compact-copy:enabled:hover { color:var(--foreground) }
+.checkout-page [data-copy] .lucide-check { color:var(--success-foreground) }
+.checkout-page .network-confirmations {
+ display:flex; align-items:center; justify-content:space-between; gap:8px;
+ margin-top:10px; font-size:13px; font-variant-numeric:tabular-nums;
+}
+.checkout-page .network-confirmations strong { font-weight:400; color:var(--muted-foreground) }
+.checkout-page .network-confirmations span { font-weight:550; white-space:nowrap }
+.checkout-page .checkout-report-checkout-links [data-return-link] { min-height:40px; font-size:14px }
+.checkout-page .checkout-report-checkout-links [data-support-link] { text-underline-offset:4px }
+.checkout-page .offer-standalone .payment-offer-offer-records { gap:12px; margin-top:4px; padding-top:18px }
+.checkout-page .offer-standalone .payment-offer-offer-records h3 { font-size:15px; font-weight:600 }
+.checkout-page .offer-standalone .payment-offer-offer-records>button { min-height:42px }
+.checkout-page .offer-standalone .payment-offer-facts>div { padding-block:2px; min-height:34px; border:0 }
+.checkout-page .offer-standalone .payment-offer-facts dd strong { font-weight:620; min-width:0; overflow-wrap:anywhere }
+.checkout-page .offer-standalone .payment-offer-facts dd strong span { color:var(--muted-foreground); font-weight:500 }
+.checkout-page .offer-standalone .payment-offer-facts dt { font-size:13px }
+.checkout-page .offer-standalone .payment-offer-facts dd code { font-size:13px }
+.checkout-page .offer-standalone .payment-offer-facts dd { min-width:0; overflow-wrap:anywhere }
+.checkout-page .offer-standalone .payment-offer-facts .pricing-copy { width:36px; height:36px }
+.checkout-page .offer-standalone .payment-offer-future-qr { margin-top:4px; border-radius:var(--radius-lg) }
+
+/* Inbox. Keep the same two control heights and type weights on both sides of the conversation. */
+.support-inbox .support-list-search { gap:8px; padding-inline:12px; --search-height:40px }
+.support-list-search .ticket-query { display:flex; align-items:center; min-width:0; flex:1; position:relative }
+.support-list-search .ticket-query>svg { position:absolute; left:11px; z-index:1; color:var(--muted-foreground); pointer-events:none }
+.support-list-search .ticket-query [data-slot=input-control] { height:var(--search-height) }
+.support-list-search .ticket-query [data-slot=input] { height:100%; padding-inline:34px 10px }
+.support-list-search .ticket-query:has(>button) [data-slot=input] { padding-inline-end:36px }
+.support-list-search .ticket-query>button { position:absolute; right:3px; width:32px; height:32px }
+.support-list-search>.waiting-tickets {
+ position:relative; inset:auto; height:var(--search-height); min-width:var(--search-height);
+ padding-inline:10px; gap:6px; font-variant-numeric:tabular-nums; flex:none;
+}
+.support-inbox .support-ticket { padding-inline:16px; cursor:pointer }
+.support-inbox .support-ticket-id strong { font-size:14px; font-weight:550 }
+.support-inbox .support-ticket-id time { font-variant-numeric:tabular-nums }
+.support-inbox .support-ticket .support-preview { font-size:13px; color:color-mix(in srgb,var(--foreground) 24%,var(--muted-foreground)) }
+.support-inbox .support-ticket+.support-ticket { border:0 }
+.support-inbox .support-ticket[data-active=true] { background:var(--muted) }
+.support-inbox .support-ticket[data-active=true]::before {
+ content:''; position:absolute; inset-inline-start:0; inset-block:15px; border-radius:0 4px 4px 0;
+ width:3px; background:var(--foreground);
+}
+.support-inbox .support-ticket-state.answered { color:var(--muted-foreground) }
+.support-conversation .support-bubble-row { gap:4px; flex:none }
+.support-conversation .support-bubble { padding:9px 12px; line-height:1.45; font-size:14px; max-width:min(88%,55ch); border-end-start-radius:4px }
+.support-conversation .support-bubble-row.own .support-bubble { border-end-start-radius:var(--radius-lg); border-end-end-radius:4px }
+.support-conversation .support-bubble-row time { display:flex; align-items:center; font-variant-numeric:tabular-nums; padding-inline:2px }
+.support-conversation .support-day { font-size:12px; margin-bottom:8px }
+.support-conversation .support-compose { border-top:0 }
+.support-conversation .support-channel-drafts { margin:0; gap:8px; max-height:96px; overflow:auto }
+.support-conversation .support-channel-drafts li { gap:6px; font-size:13px; padding-inline-start:10px; background-color:var(--muted); border:0; border-radius:var(--radius-md) }
+.support-conversation .support-channel-drafts :is(svg,button,small) { flex:none }
+.support-conversation .support-channel-drafts small { color:var(--muted-foreground); font-size:12px; font-variant-numeric:tabular-nums }
+.support-conversation .support-channel-attachment:first-child { margin-top:0 }
+.support-conversation .support-channel-attachment a[download] { min-height:28px; font-size:13px }
+@media(max-width:799px) {
+ .support-inbox .support-list-search { --search-height:44px }
+ .support-inbox .support-ticket { padding-inline-end:32px }
+ .checkout-page .offer-standalone .payment-offer-facts .pricing-copy { width:40px; height:40px }
+}
+@media(prefers-reduced-motion:no-preference){
+ .support-inbox .support-ticket { transition:background-color 140ms ease-out }
+ .support-conversation .support-bubble-row:last-child .support-bubble,
+ .support-conversation .support-channel-drafts li:last-child,
+ .checkout-page .payment-offer-offer-records,
+ .checkout-page .payment-offer-future-qr { animation:buyer-appear 150ms ease-out }
+ .support-conversation .support-channel-receipt.is-read svg,
+ .checkout-page [data-copy] .lucide-check { animation:buyer-checked 160ms ease-out }
+ .checkout-page .checkout-state { transition:background-color 150ms ease-out,border-color 150ms ease-out,color 150ms ease-out }
+}
+@keyframes buyer-appear { from { opacity:.25; translate:0 3px } }
+@keyframes buyer-checked { from { opacity:.5; scale:.8 } }
+/* A selected network can have a second line. Reserve it before selection too. */
+.checkout-page .pricing-method-selects .choice-select-trigger { min-height:60px; padding-block:6px }
+.checkout-page .pricing-method-selects .choice-select-trigger>span { line-height:1.25 }
+.checkout-page .offer-standalone .payment-offer-future-qr { scroll-margin-block:16px }
+.support-list-search>.waiting-tickets[aria-pressed=false][data-waiting=true] svg { color:var(--warning-foreground); opacity:1 }
+@media(max-width:799px) {
+ .support-inbox .support-ticket-list { max-height:clamp(262px,calc(100dvh - 326px),600px) }
+}
+
+/* Keep the message field in view as attachments or a second line appear. */
+.support-inbox .support-ticket-list,.support-conversation .support-channel-drafts { overflow-x:hidden }
+.support-conversation .support-channel-drafts { padding:2px; margin:-2px }
+.support-conversation .support-channel-drafts button { width:36px;height:36px;flex:none }
+.support-conversation .support-compose-row { align-items:flex-end }
+.support-conversation .support-compose { flex:none }
+.support-conversation .support-transcript { overflow-anchor:none }
+.support-chat-popup .support-conversation:has(.support-transcript) {
+ height:clamp(328px,60dvh,560px);max-height:calc(100dvh - 68px);overflow-y:auto;
+}
+.support-chat-popup .support-conversation .support-transcript { height:auto;flex:1;min-height:min(88px,15dvh) }
+.support-conversation .support-channel-attachment a[download] { gap:8px; min-height:32px; line-height:1.4 }
+.support-conversation .support-channel-attachment a[download] span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.support-conversation .support-channel-attachment img { max-width:100%; width:auto; height:auto; max-height:204px }
+.support-conversation .support-channel-attachment { width:100%;max-width:260px }
+.support-conversation .support-channel-attachment > div {min-width:0}
+.support-conversation .support-channel-attachment .chat-photo-trigger {
+ display:grid;place-items:center;cursor:zoom-in; border-radius:var(--radius-md); overflow:hidden; width:100%;
+ background:color-mix(in srgb,currentColor 7%,transparent);
+}
+.support-conversation .chat-photo-trigger:focus-visible { outline-color:currentColor;outline-offset:2px }
+/* Nested Huetix dialogs share the parent backdrop. The side chat on desktop
+   is non-modal, so only its image viewer needs a separate scrim. */
+@media(min-width:80rem) {
+ .chat-photo-layer:not(:has([data-slot=dialog-backdrop])) [data-slot=dialog-viewport] {
+   background:rgb(0 0 0 / .32); backdrop-filter:blur(8px);
+ }
+}
+.chat-photo-layer [data-slot=dialog-viewport] { grid-template-rows:1fr auto 1fr; justify-items:center; pointer-events:auto; padding:14px }
+.chat-photo-layer .chat-photo {
+ width:fit-content; max-width:min(920px,100%); max-height:calc(100dvh - 28px);
+ min-width:min(365px,100%); overflow:hidden; background:var(--popover);
+ border-radius:var(--radius-xl); padding:0; gap:0;
+}
+.chat-photo-layer .chat-photo header { display:flex; align-items:center; padding:8px 54px 8px 16px; gap:4px; min-width:0 }
+.chat-photo-layer .chat-photo [data-slot=dialog-title] {
+ min-width:0; flex:1; width:0; line-height:1.45; font-size:14px; font-weight:550;
+ white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.chat-photo-layer .chat-photo :is(header a,button) {width:40px;height:40px}
+.chat-photo-layer .chat-photo>button {top:8px; right:10px}
+.chat-photo-layer .chat-photo-image {
+ display:block; align-self:center; max-width:100%; max-height:calc(100dvh - 86px);
+ object-fit:contain; margin:0 auto;
+}
+.offer-standalone .payment-offer-variant-tabs button {flex:1;min-height:38px;padding-inline:6px}
+@media(max-width:799px){
+ .support-inbox .support-conversation:has(.support-transcript) {
+   height:clamp(314px,calc(100dvh - 326px),570px); overflow-y:auto;
+ }
+ .support-inbox .support-conversation .support-transcript { flex:1; height:auto; min-height:72px }
+ .support-inbox .support-conversation .support-compose-row textarea { max-height:88px }
+ .support-conversation .support-channel-drafts button {width:42px;height:42px}
+ .support-conversation .support-channel-attachment a[download] {min-height:38px}
+ .support-conversation .support-uncertain button { min-height:40px }
+ .support-list-search .ticket-query>button {width:40px;height:40px;padding:0}
+ .support-list-search .ticket-query:has(>button) [data-slot=input] {padding-inline-end:43px}
+ .support-inbox .support-thread-head {padding-block:8px}
+ .support-inbox .support-thread-head button { flex:none }
+ .support-chat-popup .support-thread-head { min-height:64px }
+ .support-chat-popup > button {width:44px;height:44px;top:10px;right:8px}
+ .offer-standalone .payment-offer-variant-tabs button {min-height:44px}
+}
+@media(max-height:650px) {
+ .support-conversation .support-channel-drafts {max-height:52px}
+ .support-conversation .support-compose-row textarea {max-height:72px}
+}
+
+.payment-offer-offer-records .choice-select .pricing-field-label {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+.support-chat-popup:has(.support-transcript) {overflow:hidden}
+.support-chat-popup .support-conversation .support-transcript { overscroll-behavior:contain }
+
+/* A Telegram topic opens separately so the two reply fields never compete. */
+.support-conversation .chat-topic-trigger {
+ flex:none; align-self:flex-start; margin-inline:12px; min-height:38px; gap:7px;
+}
+.chat-topic .support-topic-info { justify-content:space-between; font-size:14px }
+.chat-topic .support-topic-info code { color:var(--muted-foreground); font-size:13px }
+.chat-topic .support-actions { display:grid; grid-template-columns:1fr 1fr; gap:8px }
+.chat-topic :is(.support-actions button,form button,[data-slot=input-control]) { min-height:40px }
+.chat-topic .support-actions code { opacity:.7; font-size:12px }
+.chat-topic [role=status] { font-size:13px; color:var(--success-foreground) }
+@media(max-width:440px) {
+ .chat-topic .support-bridge-compose .support-actions { grid-auto-flow:row; grid-template-columns:minmax(0,1fr) }
+ .chat-topic :is(.support-actions button,form button,[data-slot=input-control]) { min-height:44px }
+}
+
+/* Keep decision-specific guidance next to the action it affects. */
+.checkout-page .method-choice-note {
+ font-size:13px; line-height:1.45; color:var(--hx-secondary);
+ text-wrap:pretty; margin:0;
+}
+.checkout-page .method-choice-note[role=alert] { color:var(--destructive-foreground) }
+.checkout-page .checkout-record-list .checkout-id {
+ display:flex; align-items:center; justify-content:flex-end; gap:5px;
+}
+.checkout-page .checkout-id code { min-width:0; overflow-wrap:anywhere }
+.checkout-page .checkout-id .pricing-copy { min-width:26px; width:26px; height:26px; min-height:26px; flex:none; margin-block:-4px }
+.checkout-state .checkout-guide {display:flex; flex:none; align-items:center; margin:-8px -6px -8px 0}
+.checkout-state .checkout-guide .payment-help { min-width:34px; min-height:34px; color:inherit }
+.checkout-state .checkout-time-left { font-size:13px; font-weight:500; font-variant-numeric:tabular-nums; white-space:nowrap }
+.checkout-shell .support-buyer-support [data-chat-unread] {
+ display:flex; align-items:center; justify-content:center; position:absolute; inset:-5px -3px auto auto;
+ min-width:21px; height:21px; padding:0 4px; border-radius:11px; border:2px solid var(--background);
+ background:var(--success-foreground); color:var(--background); font-weight:650; font-size:11px;
+}
+.offer-standalone .current-offer { min-height:40px; width:100% }
+.offer-standalone .payment-offer-facts dt { overflow-wrap:anywhere }
+@media(max-width:799px){
+ .checkout-state .checkout-guide .payment-help { min-width:40px; min-height:40px }
+ .checkout-state:has(.checkout-guide) {min-height:48px}
+ .checkout-state .checkout-guide { margin:-9px -7px -9px 0 }
+ .offer-standalone .current-offer {min-height:44px}
+}

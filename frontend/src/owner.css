@@ -1,0 +1,139 @@
+/* Owner workspace. Buyer screens retain their original units and local language. */
+.mobile-nav{grid-template-columns:repeat(5,minmax(0,1fr))}
+.mobile-nav .mobile-nav-button{position:relative;min-width:0;padding-inline:1px}
+.app-nav-button>.inbox-unread-count{margin-inline-start:auto}
+.mobile-nav-button .inbox-unread-count{position:absolute;top:1px;left:calc(50% + 5px);padding-inline:4px;min-width:16px;height:16px;font-size:10px;box-shadow:0 0 0 2px var(--background)}
+@media(max-width:365px){.mobile-nav .mobile-nav-button{font-size:9px}.mobile-nav{padding-inline:2px}}
+.owner-inbox-callout .webhook-callout-title{color:var(--foreground);align-items:center}
+.owner-inbox-callout .webhook-callout-title h3{display:flex;gap:7px;align-items:center}
+.owner-inbox-callout .webhook-callout-title>svg{flex:none}
+button.owner-project-inbox{justify-content:flex-start;width:100%;height:46px}
+.owner-project-inbox>svg:last-child{margin-inline-start:auto}
+.network-source-network-section h3,.rate-targets h3,.hx-pending h3,.op-box section h3{cursor:default;font-weight:550;font-size:14px;list-style:none}
+.owner-wallets[data-slot=card]{padding:18px 22px;gap:12px;min-width:0;container-type:inline-size}
+.owner-wallet-heading,.owner-wallet-total,.owner-wallet-list button,.owner-token,.owner-balance-controls,.owner-balance-scroll header,.owner-address,.owner-order-head,.owner-mobile-info{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.owner-wallet-heading h2{font-size:16px;font-weight:600;letter-spacing:-.2px}
+.owner-wallet-heading button{padding-inline:6px}
+.owner-wallet-total{flex-wrap:wrap;gap:4px 10px}
+.owner-wallet-total>strong{font-weight:600;font-size:20px;letter-spacing:-.45px;line-height:1.25;overflow-wrap:anywhere}
+.owner-wallet-total>span,.owner-muted,.owner-address small,.owner-balance-scroll header small,.owner-source-amount,.owner-mobile-estimate,.owner-inline-estimate{color:var(--hx-secondary);font-size:12px;font-weight:400}
+.owner-wallet-total>span{display:flex;gap:6px;align-items:center}
+.owner-wallets [data-stale=true],.owner-balances-popup [data-stale=true]{color:var(--warning-foreground)}
+.owner-wallet-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.owner-wallet-list button{background:var(--muted);border-radius:var(--radius-lg);padding:12px;cursor:pointer;font-size:14px;gap:6px;transition:background-color .15s}
+.owner-wallet-list button:hover{background:color-mix(in srgb,var(--muted),var(--foreground) 6%)}
+.owner-wallet-list strong,.owner-balance-scroll strong{font-weight:550;overflow-wrap:anywhere;min-width:0}
+.owner-token{gap:7px;font-weight:500;justify-content:flex-start}
+.owner-token img{width:21px;height:21px;flex:none}
+.owner-wallets,.owner-balance-scroll,.owner-estimate-col,.owner-source-amount,.owner-mobile-estimate{font-variant-numeric:tabular-nums}
+@container (max-width:790px){.owner-wallet-list{grid-template-columns:1fr 1fr}}
+@container (max-width:470px){.owner-wallet-list button{flex-direction:column;align-items:start;padding:10px}.owner-wallet-heading h2{font-size:15px}.owner-wallet-heading button{font-size:12px;gap:4px}.owner-wallet-list strong{font-size:15px}}
+.owner-balances-popup[data-slot=dialog-popup]{display:flex;flex-direction:column;width:min(540px,calc(100vw - 24px));max-height:min(760px,90dvh);padding:0;overflow:hidden;gap:0}
+.owner-balances-popup .sheet-head{padding:20px 46px 12px 20px;border:0}
+.owner-balance-controls{padding:0 20px 14px;border-bottom:1px solid var(--border)}
+.owner-balance-scroll{overflow:auto;overscroll-behavior:contain;padding:0 20px 12px;min-height:0;font-size:14px}
+.owner-balance-scroll section{padding-block:16px}
+.owner-balance-scroll section+section{border-top:1px solid var(--border)}
+.owner-balance-scroll header{font-size:16px}
+.owner-address{margin-top:10px;font-size:13px}
+.owner-address>span{min-width:0;overflow-wrap:anywhere}
+.owner-balance-scroll :is(header,.owner-address)>span:last-child{text-align:right}
+.owner-balance-scroll small{display:block}
+.owner-balance-scroll>p{padding-block:22px}
+.owner-modes{display:inline-flex;gap:2px;border-radius:var(--radius-lg);background:var(--muted);padding:3px;max-width:100%}
+.owner-modes button{cursor:pointer;padding:5px 9px;font-size:12px;line-height:18px;color:var(--hx-secondary);border-radius:var(--radius-md);font-weight:500;white-space:nowrap}
+.owner-modes button:hover{color:var(--foreground)}
+.owner-modes button[aria-pressed=true]{background:var(--background);color:var(--foreground);box-shadow:0 1px 3px #0002}
+.owner-order-head{flex-wrap:wrap;gap:6px}
+.owner-mobile-info{flex-wrap:wrap;gap:3px 6px}
+.owner-mobile-estimate{margin-left:auto;max-width:100%;text-align:right}
+.hx-compact-order-id>.inbox-unread-count{margin-right:5px}
+.order-id-button>.inbox-unread-count{margin-left:4px}
+.owner-inline-estimate{display:none;font-variant-numeric:tabular-nums}
+:is(.owner-inline-estimate,.owner-mobile-estimate){white-space:normal;overflow-wrap:anywhere}
+.owner-estimate-source{display:block;color:var(--hx-secondary);font-size:11px;line-height:1.4}
+.orders-screen .full-orders-table .owner-estimate-col{font-size:13px;line-height:1.3;text-align:right;white-space:normal;overflow-wrap:anywhere}
+@media(min-width:1320px){
+.orders-screen .full-orders-table .col-order{width:13%}
+.orders-screen .full-orders-table .col-project{width:14%}
+.orders-screen .full-orders-table .col-amount{width:15%}
+.orders-screen .full-orders-table .col-estimate{width:11%}
+.orders-screen .full-orders-table .col-invoice{width:11%}
+.orders-screen .full-orders-table .col-payment{width:11%}
+.orders-screen .full-orders-table .col-webhook{width:12%}
+.orders-screen .full-orders-table .col-created{width:13%}
+.orders-screen .full-orders-table :is(th,td){padding-inline:9px}
+}
+@media(max-width:1319px){
+.orders-screen .full-orders-table :is(.col-estimate,.owner-estimate-col){display:none}
+.orders-screen .full-orders-table .owner-inline-estimate{display:block}
+}
+@media(max-width:799px){
+.owner-wallets[data-slot=card]{padding:14px 16px;gap:10px}
+.owner-wallet-heading h2{line-height:1.25}
+.owner-wallet-total>strong{font-size:19px}
+.owner-modes button{min-height:32px;padding-inline:8px}
+.owner-source-amount{font-size:11px}
+.owner-balance-controls,.owner-balance-scroll{padding-inline:14px}
+.owner-balances-popup .sheet-head{padding-left:14px}
+}
+@media(max-width:359px){.owner-modes button{padding-inline:5px}.owner-wallet-heading{gap:4px}}
+@media(prefers-reduced-motion:reduce){.owner-wallet-list button{transition:none}}
+.owner-wallets[data-wallets=all]{margin-bottom:20px}
+.project-home-main .owner-wallets,.project-home-main .owner-project-inbox{order:1}
+.current-card .owner-inbox-callout{background:var(--muted);border-color:var(--border);position:relative;padding:0}
+.current-card .owner-inbox-callout .webhook-callout-title{padding:14px 37px 14px 13px;min-height:52px;gap:8px}
+.current-card .owner-inbox-callout [data-open-inbox]{position:absolute;inset:0;justify-content:flex-end;padding:0 12px;background:transparent;border:none;box-shadow:none;height:100%;width:100%;font-size:0;gap:0}
+.current-card .owner-inbox-callout [data-open-inbox]:hover{background:color-mix(in srgb,var(--foreground),transparent 96%)}
+.receipt-total[data-long=true] strong{font-size:clamp(21px,4vw,32px);overflow-wrap:anywhere}
+.receipt-total[data-long=true]{flex-wrap:wrap}
+@media(min-width:800px) and (max-width:1119px){.orders-card [data-slot=table-head]:nth-child(4),.orders-card [data-slot=table-cell]:nth-child(4){display:table-cell}}
+.inbox-unread-count:has(svg){gap:3px;padding-inline:5px;vertical-align:middle;flex-shrink:0}
+.inbox-unread-count svg{width:12px;height:12px}
+.full-orders-table .order-id-button{flex-direction:row;gap:5px;flex-wrap:wrap}
+.full-orders-table .order-id-button>.inbox-unread-count{margin:0}
+.hx-external-label button:before{inset:-8px 0}
+.owner-balance-scroll .owner-address>span:last-child{flex-shrink:0;max-width:45%}
+.project-home-main .owner-wallets{order:2}
+@media(min-width:1100px){.project-home-main .project-recent-card{order:3}}
+
+/* Keep a ticket open across order inspection without creating another layout box. */
+.owner-inbox-host:not([hidden]){display:contents}
+.owner-inbox-host[hidden]{display:none}
+
+.owner-balances-popup .wallet-scope{padding:0 20px 12px}
+.owner-balances-popup .wallet-scope .project-picker-trigger{width:100%;max-width:100%}
+.wallet-address-link{display:block;color:var(--hx-secondary);font-size:12px;line-height:22px;cursor:pointer;text-align:left;border-radius:4px}
+.wallet-address-link:is(:focus-visible,:hover,[aria-expanded=true]){color:var(--foreground);text-decoration:underline;text-underline-offset:3px}
+.wallet-full-address{display:flex;align-items:center;gap:6px;padding:6px 6px 6px 10px;border-radius:8px;background:var(--muted);margin-top:4px;font-size:12px;flex-wrap:wrap}
+.wallet-full-address code{flex:1;min-width:0;overflow-wrap:anywhere;user-select:all}
+.wallet-full-address [role=alert]{width:100%}
+@media(max-width:600px){
+ .owner-balances-popup .wallet-scope{padding-inline:14px}
+ .wallet-address-link{min-height:28px}
+ .invoice-summary-amount-body:has([data-owner-value]:not([data-owner-value=original])){gap:6px}
+ .invoice-summary-money[data-owner-value]:not([data-owner-value=original]){gap:5px}
+ .invoice-summary-money[data-owner-value]:not([data-owner-value=original]) strong{font-size:clamp(20px,6.5vw,30px)}
+ .invoice-summary-money[data-owner-value]:not([data-owner-value=original])>span{font-size:14px}
+ .invoice-summary-money[data-owner-value]:not([data-owner-value=original]) .order-coin{width:22px;height:22px}
+}
+.wallet-empty{padding:24px 0;display:grid;justify-items:center;gap:10px;text-align:center}
+.owner-order-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.owner-order-actions [data-open-unread]{min-height:36px}
+.ticket-short-title{display:none}
+@media(max-width:600px){
+ .ticket-full-title{display:none}
+ .ticket-short-title{display:inline}
+ .owner-order-actions:has([data-open-unread]){width:100%;flex-wrap:nowrap}
+ .owner-order-actions:has([data-open-unread]) [data-slot=button]{flex:auto;min-height:38px;font-size:14px;padding-inline:8px}
+}
+@media(max-width:355px){
+ .owner-order-actions:has([data-open-unread]) [data-slot=button]{font-size:13px;padding-inline:6px}
+}
+@media(max-width:359px){
+ .order-detail-order:not([data-long-amount]) .invoice-summary-amount-body{gap:6px}
+ .order-detail-order:not([data-long-amount]) [data-owner-value=original]{gap:5px}
+ .order-detail-order:not([data-long-amount]) [data-owner-value=original]>strong{font-size:23px}
+ .order-detail-order:not([data-long-amount]) [data-owner-value=original]>span{font-size:14px}
+ .order-detail-order:not([data-long-amount]) [data-owner-value=original] .order-coin{width:22px;height:22px}
+}

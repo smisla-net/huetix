@@ -1,0 +1,22 @@
+.hx-date-only{display:none}
+.app-topbar .snapshot-label{white-space:nowrap}
+@media(max-width:799px){
+ .app-topbar .snapshot-label:not([hidden]){display:inline-flex;color:var(--hx-secondary);margin-right:8px;font-size:12px}
+ .app-topbar .hx-full-stamp{display:none}
+ .app-topbar .hx-date-only{display:inline-flex;align-items:center;gap:5px;min-height:40px;cursor:pointer;font-variant-numeric:tabular-nums}
+ .app-topbar .hx-date-only:is(:hover,[data-popup-open]){color:var(--foreground)}
+}
+@media(max-width:359px){
+ .app-topbar .snapshot-label:not([hidden]){font-size:11px;margin-right:2px}
+ .app-topbar{gap:6px}
+ .app-topbar .topbar-actions{gap:2px}
+}
+.hx-day-totals .hx-financial-row[aria-current=true]{background:var(--muted);border-radius:8px}
+.hx-day-totals :is(.hx-financial-head,.hx-financial-row){padding-inline:10px}
+.hx-day-totals .hx-financial-row small{display:block}
+
+@media(max-width:1099px){[data-installation-section=privacy] .op-cardhead{display:none}}
+.support-channel-channel-fields .op-field{gap:7px}
+.support-channel-channel-fields [data-slot=select-trigger]{height:38px;min-height:38px;font-weight:400}
+@media(max-width:419px){.support-channel-channel-fields:last-of-type{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:10px}}
+.support-channel-channel-dialog .support-channel-channel-fields .op-field>span:not([data-slot]){font:inherit;color:var(--foreground)}

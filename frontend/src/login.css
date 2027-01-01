@@ -1,0 +1,43 @@
+/* Quiet, focused self-hosted admin entry. Existing Huetix palette and primitives. */
+.login-page{min-height:100dvh;background:var(--background);color:var(--foreground);display:flex;flex-direction:column;padding:0 24px;box-sizing:border-box}
+.login-header{height:70px;display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:1336px;width:100%;margin:0 auto;flex:none}
+.login-demo-label{display:inline-flex;align-items:center;gap:6px;color:var(--muted-foreground);font-size:12px}
+.login-demo-dot{width:6px;height:6px;border-radius:50%;background:var(--muted-foreground)}
+.login-controls{display:flex;gap:4px}.login-controls button{width:40px;height:40px}
+.login-center{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:20px;padding:24px 0 82px;min-width:0}
+.login-brand.brand{font-size:25px;gap:10px}.login-brand .brand-mark{width:32px;height:32px}
+.login-card{width:100%;max-width:380px;min-width:0;padding:26px;gap:22px}
+.login-card h1{font-size:24px;font-weight:620;line-height:1.3;letter-spacing:-.5px}
+.login-form{display:flex;flex-direction:column;gap:18px;min-width:0}
+.login-field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.login-field label{font-size:13px;font-weight:500}
+.login-field [data-slot=input-control]{width:100%;min-width:0}
+.login-field input{height:42px;font-size:14px;line-height:42px}
+.login-password-row{position:relative;min-width:0}
+.login-password-row input{padding-right:48px}
+.login-password-row .login-reveal{position:absolute;right:2px;top:1px;width:40px;height:40px;color:var(--muted-foreground)}
+.login-submit{width:100%;height:44px;margin-top:2px}
+.login-field-error{color:var(--destructive-foreground);font-size:12px;line-height:1.4}
+.login-notice{display:flex;align-items:flex-start;gap:8px;padding:10px 11px;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--muted);font-size:12px;line-height:1.5}
+.login-notice svg{flex:none;margin-top:1px;color:var(--muted-foreground)}
+.login-error-notice{border-color:color-mix(in srgb,var(--destructive) 24%,var(--border))}
+.login-error-notice svg{color:var(--destructive-foreground)}
+@media(max-width:799px){
+ .login-page{padding-inline:20px}
+ .login-header{height:64px}
+ .login-controls button{width:44px;height:44px}
+ .login-center{padding:24px 0 72px;gap:18px}
+ .login-card{padding:22px;gap:20px}
+ .login-card h1{font-size:23px}
+ .login-field input{height:46px;line-height:46px;font-size:16px}
+ .login-password-row .login-reveal{width:44px;height:44px}
+ .login-password-row input{padding-right:50px}
+ .login-submit{height:46px}
+}
+@media(max-width:359px){.login-page{padding-inline:14px}.login-card{padding:18px}.login-center{padding-bottom:56px}}
+@media(max-height:540px){.login-center{justify-content:flex-start;padding-bottom:24px}}
+.compose-login,.compose-recovery{font-size:13px;line-height:1.55;overflow-wrap:anywhere}
+.compose-login{color:var(--muted-foreground);margin:-6px 0 0}
+.compose-login bdi{color:var(--foreground)}
+.compose-recovery ol{display:grid;gap:10px;list-style:decimal;padding-inline-start:1.25em}
+.compose-recovery code{font-size:12px;color:var(--muted-foreground)}

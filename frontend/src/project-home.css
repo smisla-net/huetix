@@ -1,0 +1,166 @@
+.project-context-page{max-width:1150px;min-width:0}
+.project-context-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.project-context-back{display:inline-flex;align-items:center;gap:9px;min-height:38px;padding:5px 0;font-size:14px;font-weight:500;max-width:100%;text-align:left}
+.project-context-back svg{flex:none;color:var(--muted-foreground)}.project-context-back span{overflow-wrap:anywhere}
+.project-context-back:hover{text-decoration:underline;text-underline-offset:4px}.project-context-back:focus-visible{outline:2px solid var(--ring);outline-offset:3px;border-radius:4px}
+.project-context-identity{display:flex;align-items:center;gap:14px;margin-bottom:24px;min-width:0}.project-context-identity h1{font-size:25px;font-weight:620;line-height:1.3;letter-spacing:-.5px;overflow-wrap:anywhere}.project-context-identity code{font-size:12px;color:var(--muted-foreground);display:block;margin-top:5px}
+.project-view-title{font-size:22px;font-weight:600;line-height:1.35;letter-spacing:-.35px}
+.project-context-pane{min-width:0}.project-context-pane>.project-view-title{margin-bottom:20px}
+.project-home{min-width:0;display:flex;flex-direction:column;gap:18px}
+.project-home-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.project-home-toolbar [data-slot=button]{font-size:13px;min-height:36px}
+.project-home-primary{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:stretch;min-width:0}
+.project-summary-card,.project-info-card,.project-recent-card{padding:0;gap:0;min-width:0;overflow:hidden}
+.project-dash-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;padding:18px 20px;flex-wrap:wrap}.project-dash-card-head h3{font-size:15px;font-weight:570}.project-dash-card-head>span{font-size:12px;color:var(--muted-foreground)}
+.project-paid-amount{padding:0 20px 22px}.project-paid-amount p{font-size:13px;margin-bottom:7px}.project-paid-amount>div{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.project-paid-amount strong{font-size:35px;line-height:1.15;font-weight:600;letter-spacing:-1.2px;font-variant-numeric:tabular-nums}.project-paid-amount>div>span{font-size:15px;color:var(--muted-foreground);font-weight:500}
+.project-metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:15px 0}.project-metrics>div{display:flex;flex-direction:column;gap:5px;padding:0 12px;min-width:0}.project-metrics>div+div{border-left:1px solid var(--border)}.project-metrics strong{font-size:22px;font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums}.project-metrics span{font-size:12px;color:var(--muted-foreground);overflow-wrap:anywhere}.project-manual-count{padding:10px 20px 0;font-size:12px;color:var(--muted-foreground)}
+.project-summary-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px 12px 20px;margin-top:auto;flex-wrap:wrap}.project-summary-footer>span{font-size:12px;color:var(--muted-foreground)}
+.project-info-facts{display:flex;flex-direction:column;padding:0 20px 12px;flex:1;justify-content:space-between}.project-info-facts>div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--border);font-size:13px;min-width:0}.project-info-facts dt{color:var(--muted-foreground);min-width:0}.project-info-facts dd{font-weight:500;text-align:right;min-width:0;overflow-wrap:anywhere}.project-home-state{display:inline-flex;align-items:center;gap:6px;color:var(--muted-foreground)}.project-home-state.known{color:var(--success-foreground)}.project-home-state i,.project-recent-status i{width:6px;height:6px;background:currentColor;border-radius:50%;flex:none}.project-home-networks{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px 9px}
+.project-recent-list{min-width:0}.project-recent-columns,.project-recent-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.15fr) minmax(0,.8fr) minmax(0,.85fr) 18px;align-items:center;gap:10px;padding:13px 20px;text-align:left;min-width:0}.project-recent-columns{font-size:12px;font-weight:500;background:var(--muted)}.project-recent-row{width:100%;border-top:1px solid var(--border);min-height:62px;cursor:pointer}.project-recent-row:hover{background:var(--accent)}.project-recent-row:focus-visible{outline:2px solid var(--ring);outline-offset:-3px}.project-recent-id,.project-recent-amount{display:flex;flex-direction:column;gap:4px;min-width:0}.project-recent-id strong,.project-recent-amount strong{font-size:13px;font-weight:550;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.project-recent-id>span,.project-recent-amount>span,.project-recent-row time{font-size:12px;color:var(--muted-foreground);overflow-wrap:anywhere}.project-recent-status{display:flex;align-items:center;gap:6px;color:var(--muted-foreground);font-size:12px;min-width:0;overflow-wrap:anywhere}.project-recent-status.paid{color:var(--success-foreground)}.project-recent-status.waiting{color:var(--warning-foreground)}.project-recent-arrow{color:var(--muted-foreground)}
+.project-no-orders{padding:27px 18px 32px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;border-top:1px solid var(--border)}.project-no-orders>svg{color:var(--muted-foreground)}.project-no-orders strong{font-size:14px;font-weight:500}
+.project-settings-menu{max-width:760px;display:flex;flex-direction:column;gap:18px;min-width:0}.project-setting-list{padding:0;gap:0;overflow:hidden;min-width:0}.project-setting-row{display:grid;grid-template-columns:22px minmax(0,1fr) auto 18px;align-items:center;gap:13px;min-height:64px;padding:16px 20px;text-align:left;width:100%;font-size:15px;font-weight:500;cursor:pointer}.project-setting-row+.project-setting-row{border-top:1px solid var(--border)}.project-setting-row>svg:first-child{color:var(--muted-foreground)}.project-setting-chevron{grid-column:4;color:var(--muted-foreground)}.project-setting-row:hover{background:var(--accent)}.project-setting-row:focus-visible{outline:2px solid var(--ring);outline-offset:-3px}.project-setting-row>span{min-width:0;overflow-wrap:anywhere}
+.project-context-pane .project-form-card{max-width:780px}.project-context-pane .project-network-grid{max-width:1100px}
+.project-context-pane .audit-network-heading>[data-slot=button]{display:none}
+@media(max-width:1099px){.project-home-primary{grid-template-columns:1fr}.project-context-page{max-width:860px}.project-metrics>div{padding-inline:15px}}
+@media(max-width:799px){
+ .project-context-header{margin-bottom:19px}.project-context-back{min-height:44px;font-size:14px}.project-context-identity{margin-bottom:21px;gap:12px}.project-context-identity .project-avatar-large{width:52px;height:52px;font-size:18px}.project-context-identity h1{font-size:22px}.project-context-identity code{font-size:12px}
+ .project-view-title{font-size:21px;line-height:1.3}.project-context-pane>.project-view-title{margin-bottom:22px}.project-home{gap:22px}.project-home-primary{gap:22px}
+ .project-home-toolbar [data-slot=button]{min-height:44px}.project-dash-card-head{padding:16px 17px}.project-dash-card-head h3{font-size:15px}.project-dash-card-head button{min-height:44px;font-size:12px}
+ .project-paid-amount{padding:2px 17px 20px}.project-paid-amount strong{font-size:31px}.project-metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 0;padding:15px 0}.project-metrics>div{padding-inline:13px}.project-metrics>div:nth-child(4){border-left:none}.project-metrics>div:nth-child(n+4){border-top:1px solid var(--border);padding-top:12px}.project-metrics>div:nth-child(5){grid-column:2/4}.project-metrics strong{font-size:21px}.project-metrics span{font-size:12px}
+ .project-summary-footer{padding:10px 14px 10px 17px}.project-summary-footer button{min-height:44px;font-size:12px}.project-info-facts{padding:0 17px 10px}.project-info-facts>div{padding:13px 0;font-size:13px}
+ .project-recent-columns{display:none}.project-recent-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 15px;gap:8px 10px;padding:13px 17px;min-height:76px}.project-recent-id{grid-column:1;grid-row:1}.project-recent-id>span{display:none}.project-recent-amount{grid-column:2;grid-row:1;text-align:right}.project-recent-status{grid-column:1;grid-row:2}.project-recent-row time{grid-column:2;grid-row:2;text-align:right}.project-recent-arrow{grid-column:3;grid-row:1/3}
+ .project-setting-row{min-height:70px;padding:17px 18px}.project-settings-menu{gap:22px}
+}
+@media(max-width:359px){.project-paid-amount strong{font-size:28px}.project-dash-card-head{padding-inline:14px}.project-info-facts{padding-inline:14px}.project-recent-row{padding-inline:12px}.project-metrics>div{padding-inline:9px}}
+
+.project-context-pane .project-pane-head h2.project-view-title{font-size:22px;font-weight:600}
+.project-context-pane .audit-connection-panel>header{display:none}
+.project-context-pane .audit-connection-panel>.audit-section:first-of-type{border-top:0;padding-top:0}
+.project-context-pane .project-pane-head{margin-bottom:20px}
+@media(max-width:799px){.project-context-pane .project-pane-head h2.project-view-title{font-size:21px}.project-context-pane .project-pane-head{margin-bottom:18px}}
+
+/* Final composition: identity + action in one header; total belongs to the table heading. */
+.project-context-name{flex:1;min-width:0}
+.project-context-identity>[data-slot=button]{margin-left:auto;flex:none;min-height:36px;font-size:13px}
+.project-summary-title{display:flex;align-items:baseline;gap:10px}
+.project-summary-title>span{display:inline-flex;align-items:center;justify-content:center;background:var(--muted);border-radius:var(--radius-md);padding:2px 7px;font-size:12px;font-weight:500}
+.project-summary-title>span strong{font-weight:550}
+.project-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+.project-paid-amount{flex:1;display:flex;flex-direction:column;justify-content:center}
+.project-summary-footer{margin-top:0}
+@media(max-width:799px){
+ .project-context-identity{gap:10px;margin-bottom:22px}
+ .project-context-identity .project-avatar-large{width:44px;height:44px;font-size:16px}
+ .project-context-identity h1{font-size:20px}
+ .project-context-identity>[data-slot=button]{min-height:44px;font-size:12px;gap:5px}
+ .project-home-primary{display:contents}
+ .project-summary-card{order:1}.project-recent-card{order:2}.project-info-card{order:3}
+ .project-metrics{grid-template-columns:repeat(2,minmax(0,1fr));padding:0;gap:0}
+ .project-metrics>div{padding:14px 17px;min-height:70px}
+ .project-metrics>div:nth-child(odd){border-left:none}
+ .project-metrics>div:nth-child(even){border-left:1px solid var(--border)}
+ .project-metrics>div:nth-child(n+3){border-top:1px solid var(--border)}
+ .project-metrics>div:nth-child(5){grid-column:auto}
+}
+@media(max-width:359px){.project-context-identity h1{font-size:17px}.project-context-identity>[data-slot=button]{padding-inline:8px}.project-context-identity .project-avatar-large{width:38px;height:38px}.project-context-name code{font-size:11px}}
+
+/* Project overview owns the persistent right rail on wide screens.
+   Below 1100 px the same settings rows live in the side sheet; no intermediate page. */
+.project-home{display:grid;grid-template-columns:minmax(0,1fr) 284px;gap:18px;align-items:start}
+.project-home-main,.project-home-rail{display:flex;flex-direction:column;gap:18px;min-width:0}
+.project-home-rail .project-info-facts{padding-inline:16px}
+.project-home-rail .project-info-facts>div{gap:8px}
+.project-home-rail .project-info-facts dt{font-size:12px}
+.project-home-rail .project-info-facts dd{font-size:12px}
+.project-home-rail .project-dash-card-head{padding:16px}
+.project-home-rail .project-dash-card-head h3{font-size:14px}
+.project-settings-rail{padding:0;gap:0;overflow:hidden;min-width:0}
+.project-settings-rail .project-dash-card-head{border-bottom:1px solid var(--border)}
+.project-settings-rail .project-dash-card-head h3{display:flex;align-items:center;gap:8px}
+.project-settings-rail .project-dash-card-head h3 svg{color:var(--muted-foreground)}
+.project-setting-rows{padding:6px}
+.project-setting-rows .project-setting-row{display:grid;grid-template-columns:18px minmax(0,1fr) auto 15px;gap:9px;min-height:43px;padding:10px 10px;border:0;border-radius:var(--radius-md);font-size:13px;font-weight:500;line-height:1.4}
+.project-setting-rows .project-setting-row>span{overflow-wrap:normal;word-break:normal}
+.project-setting-rows .project-setting-row:focus-visible{outline-offset:-2px}
+.project-settings-drawer{width:min(290px,calc(100vw - 42px))!important;max-width:290px!important}
+.project-drawer-heading{padding:25px 19px 17px;border-bottom:1px solid var(--border);padding-right:45px}
+.project-drawer-heading [data-slot=sheet-title]{font-size:17px;font-weight:600;line-height:1.35}
+.project-drawer-body{overflow-y:auto;min-height:0;padding:8px}
+.project-drawer-body .project-setting-rows{padding:0}
+.project-drawer-body .project-setting-row{min-height:46px;font-size:13px;padding:10px 11px}
+.project-settings-drawer [data-slot=sheet-close],.project-settings-drawer button[aria-label="Закрыть"]{min-height:44px;min-width:44px}
+.project-summary-visual{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:22px;padding:0 20px 19px;min-width:0}
+.project-summary-visual .project-paid-amount{padding:0;min-width:0}
+.project-summary-visual .project-paid-amount strong{font-size:32px;letter-spacing:-.8px;overflow-wrap:anywhere}
+.project-invoice-chart{display:flex;flex-direction:column;gap:6px;min-width:0;padding-left:14px;border-left:1px solid var(--border)}
+.project-chart-head{display:flex;justify-content:space-between;gap:8px;align-items:start}
+.project-chart-head h4{font-size:12px;font-weight:500;line-height:1.4}
+.project-chart-head>span,.project-chart-value,.project-chart-foot{font-size:11px;color:var(--muted-foreground);font-variant-numeric:tabular-nums}
+.project-chart-value{height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+.project-chart-value>span{font-weight:500}
+.project-chart-plot{height:85px;position:relative;min-width:0}
+.project-chart-foot{display:flex;justify-content:space-between;gap:8px}
+.project-summary-card [data-project-range]{min-width:0;max-width:100%}
+.project-summary-card .period-trigger{min-height:32px;max-width:100%;font-size:12px}
+.project-summary-card .period-trigger>span{white-space:normal;overflow-wrap:anywhere}
+@media(min-width:1100px) and (max-width:1279px){
+ .project-home{grid-template-columns:minmax(0,1fr) 244px;gap:14px}
+ .project-home-main,.project-home-rail{gap:14px}
+ .project-summary-visual{grid-template-columns:1fr;gap:16px}
+ .project-invoice-chart{padding:0;border:0}
+ .project-recent-columns,.project-recent-row{gap:8px;padding-inline:14px}
+ .project-home-rail .project-info-facts{padding-inline:12px}
+ .project-setting-rows .project-setting-row{padding-inline:7px;gap:7px;font-size:12px}
+}
+@media(max-width:1099px){
+ .project-home{display:flex;flex-direction:column;gap:18px;align-items:stretch}
+ .project-home-main,.project-home-rail{display:contents}
+ .project-summary-card{order:1}.project-info-card{order:2}.project-recent-card{order:3}
+ .project-home-rail .project-info-facts{padding:0 20px 12px}
+ .project-home-rail .project-info-facts dt,.project-home-rail .project-info-facts dd{font-size:13px}
+ .project-home-rail .project-dash-card-head{padding:18px 20px}
+ .project-home-rail .project-dash-card-head h3{font-size:15px}
+}
+@media(max-width:799px){
+ .project-home{gap:22px}
+ .project-summary-visual{display:block;padding:2px 17px 20px}
+ .project-invoice-chart{display:none}
+ .project-summary-visual .project-paid-amount strong{font-size:31px}
+ .project-summary-card .period-trigger{min-height:40px;font-size:12px}
+ .project-home-rail .project-dash-card-head{padding:16px 17px}
+ .project-home-rail .project-info-facts{padding:0 17px 10px}
+}
+@media(max-width:359px){
+ .project-summary-visual{padding-inline:14px}
+ .project-summary-visual .project-paid-amount strong{font-size:28px}
+ .project-summary-card .period-trigger{font-size:11px;padding-inline:7px}
+ .project-home-rail .project-info-facts{padding-inline:14px}
+}
+
+/* Use the Overview area-chart treatment; no artificial trend points. */
+.project-area-chart{display:block;width:100%;height:100%;overflow:visible;position:absolute;inset:0}
+.project-area-chart .chart-area{opacity:.10}
+.project-area-chart .chart-line{stroke-width:1.8}
+.project-area-point{z-index:1;width:6px;height:6px}
+.project-chart-targets{position:absolute;inset:0;display:grid;grid-template-columns:repeat(var(--bar-count),minmax(0,1fr));align-items:stretch;z-index:2}
+.project-chart-target{width:100%;height:100%;min-width:0;cursor:default}
+.project-chart-target:focus-visible{outline:2px solid var(--ring);outline-offset:-2px;border-radius:3px}
+.project-acceptance-card{padding:0;gap:0;min-width:0;overflow:hidden}
+.project-acceptance-card .project-dash-card-head{gap:8px}
+.project-acceptance-card .project-dash-card-head>span{font-size:12px;white-space:nowrap}
+.project-acceptance-facts{display:flex;flex-direction:column;padding:0 16px 12px;flex:1}
+.project-acceptance-facts>div{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0;border-top:1px solid var(--border);min-width:0;font-size:13px;flex:1}
+.project-acceptance-facts dt{min-width:0;overflow-wrap:anywhere}
+.project-acceptance-facts dd{font-variant-numeric:tabular-nums;font-weight:550;flex:none}
+/* Align populated columns by sharing only small differences between useful rows.
+   Empty / short lists keep intrinsic heights, rather than stretching placeholders. */
+@media(min-width:1100px){
+ .project-home[data-balance-columns=true]{align-items:stretch}
+ .project-home[data-balance-columns=true] .project-recent-card{flex:1}
+ .project-home[data-balance-columns=true] .project-recent-list{display:flex;flex-direction:column;flex:1}
+ .project-home[data-balance-columns=true] .project-recent-row{flex:1}
+ .project-home[data-balance-columns=true] .project-info-card,.project-home[data-balance-columns=true] .project-acceptance-card{flex:1 0 auto}
+ .project-home[data-balance-columns=true] .project-info-facts>div{flex:1;align-items:center}
+ .project-home[data-balance-columns=true] .project-info-facts{justify-content:initial}
+}
+@media(min-width:1100px) and (max-width:1279px){.project-acceptance-facts{padding-inline:12px}.project-acceptance-card .project-dash-card-head{padding-inline:12px}}

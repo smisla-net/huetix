@@ -1,0 +1,16 @@
+{
+  "name": "@huetix/merchant-sdk",
+  "version": "0.0.1",
+  "private": true,
+  "repository": { "type": "git", "url": "git+https://github.com/smisla-net/huetix.git", "directory": "sdk/typescript" },
+  "license": "SEE LICENSE IN LICENSE",
+  "description": "Server-side Huetix Merchant API and fixed-fiat v2 SDK for JavaScript and TypeScript",
+  "type": "module",
+  "engines": { "node": ">=22.13.0" },
+  "types": "./index.d.ts",
+  "exports": {
+    ".": { "types": "./index.d.ts", "default": "./index.js" }
+  },
+  "files": ["NOTICE.md", "index.js", "index.d.ts", "examples/create-read.mjs", "examples/manual-fiat-smoke.mjs"],
+  "scripts": { "test": "node --test ./test/merchant.test.js ./test/paid-v1.test.js" }
+}

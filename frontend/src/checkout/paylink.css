@@ -1,0 +1,9 @@
+.paylink-fields{display:grid;gap:12px;min-width:0;padding:24px}
+.checkout-page .payment-offer-future-qr > svg{display:block;width:148px;height:148px}
+.checkout-page .payment-offer-offer-records,.checkout-page .payment-offer-facts{grid-template-columns:minmax(0,1fr)}
+.checkout-page .payment-offer-facts,.checkout-page .payment-offer-facts>div,.checkout-page .payment-offer-facts [data-issued-address]{min-width:0}
+.checkout-page .payment-offer-facts [data-issued-address] .chain-edge{color:inherit;font-weight:400}
+.checkout-page .open-amount-heading{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.checkout-page .open-amount-heading>span:first-child{margin-right:auto}
+.checkout-page .open-amount-deadline{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:500;color:var(--muted-foreground)}
+.checkout-page .offer-standalone .open-amount-heading .payment-help{height:22px;width:22px;min-height:22px;min-width:22px}

@@ -1,0 +1,113 @@
+/* Project-level dialogs share a stable header, fields and actions. */
+.project-key-dialog[data-slot=dialog-popup],.support-form-popup.project-tg-popup {
+ width:min(456px,100%); max-height:calc(100dvh - 56px);
+ gap:18px; padding:22px; overflow-y:auto; overscroll-behavior:contain;
+}
+.project-key-dialog [data-slot=dialog-title],.project-tg-popup [data-slot=dialog-title] {
+ font-size:17px; line-height:1.35; padding-inline-end:28px;
+}
+.project-key-form,.project-revoke-title,.project-key-result,.project-key-id {
+ display:grid; min-width:0; gap:16px; font-size:14px;
+}
+.project-key-dialog [data-slot=dialog-description] { color:var(--muted-foreground); line-height:1.5; font-size:13px }
+.project-revoke-title { gap:8px }
+.project-key-id,.project-key-result>code {
+ padding:12px 14px; background:var(--muted); border-radius:var(--radius-lg); gap:4px; overflow-wrap:anywhere;
+}
+.project-key-result code {font-size:13px; line-height:1.55}
+.project-key-id>code {color:var(--muted-foreground)}
+.project-key-form>.integration-settings-field {display:grid;gap:6px;font-size:13px}
+.project-key-form legend {font-weight:550; margin-bottom:6px; font-size:13px}
+.project-key-form .integration-settings-scope-options,.support-form-popup.project-tg-popup fieldset { gap:2px }
+.project-key-form .integration-settings-scope-options label,.project-tg-popup .support-check {
+ min-height:32px; cursor:pointer; align-items:center; font-size:14px;
+}
+.project-tg-popup .support-check input {margin:0}
+.project-key-dialog .integration-settings-actions { justify-content:flex-end }
+.project-key-dialog .integration-settings-actions button,.project-tg-popup form>footer button { min-height:38px }
+.pricing-webhook-card .project-signing-label { display:flex;align-items:center;justify-content:space-between;gap:6px; margin-block-end:-4px }
+.pricing-webhook-card .integration-settings-form label.integration-settings-scope-options>span {display:flex;align-items:center;gap:8px;min-height:32px}
+.pricing-webhook-card .integration-settings-form :is([data-slot=input-control],input:not([type=checkbox])),.project-key-form :is([data-slot=input-control],input:not([type=checkbox])) {min-height:40px}
+.pricing-webhook-card .integration-settings-form .integration-settings-actions { margin-block-start:0 }
+.project-key-dialog .nr-error,.pricing-webhook-card .integration-settings-form .nr-error,.legacy-order-enrollment p.enrollment-note {
+ color:var(--destructive-foreground); font-size:13px; margin:0; text-wrap:pretty;
+}
+.legacy-order-enrollment .legacy-order-section-head {flex-wrap:nowrap;gap:6px}
+.legacy-order-enrollment .legacy-order-section-head>div:first-child {min-width:0;overflow-wrap:anywhere}
+.legacy-order-enrollment .legacy-order-section-head .payment-inline-actions {flex:none}
+.legacy-order-enrollment .legacy-order-editor :is([data-slot=input-control],input:not([type=checkbox])) {min-height:40px}
+.legacy-order-enrollment .legacy-order-editor .legacy-order-check {align-items:start;line-height:1.45}
+.legacy-order-enrollment .legacy-order-editor .legacy-order-check small {display:block;overflow-wrap:anywhere}
+.legacy-order-enrollment .legacy-order-editor .legacy-order-check input {flex-shrink:0;margin-block-start:2px}
+.legacy-order-enrollment .legacy-order-editor .nr-actions button {min-height:38px}
+
+/* Avoid obscuring long names or payment options when a picker is opened inside a dialog. */
+.project-tg-popup .support-command-options {
+ display:grid; grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:1fr;
+ padding:3px; border-radius:var(--radius-lg); background:var(--muted); gap:3px;
+}
+.project-tg-popup .support-command-options button {font-size:13px;min-height:34px;line-height:1.2;padding-inline:4px;border-color:transparent;box-shadow:none;background:transparent}
+.project-tg-popup .support-command-options button[aria-pressed=true] { color:var(--foreground);background:var(--background);box-shadow:0 1px 3px #0001 }
+.project-tg-popup .support-command-options button:hover { background:color-mix(in srgb,var(--foreground) 6%,var(--card)) }
+.project-tg-popup .support-command-result .support-field-grid {grid-template-columns:minmax(0,1fr) 108px;gap:10px}
+.project-tg-popup .support-field-grid label,.project-tg-popup .choice-select .pricing-field-label,.project-tg-popup .op-field>span {
+ font-size:13px; font-weight:500; color:var(--foreground); line-height:1.4; margin:0;
+}
+.project-tg-popup :is(.op-field,.choice-select,.support-field-grid label) {display:grid; gap:6px}
+.project-tg-popup :is([data-slot=select-trigger],.choice-select-trigger,[data-slot=input-control],input:not([type=checkbox])) {
+ height:40px; min-height:40px; padding-block:0;
+}
+.project-tg-popup .choice-select-trigger {gap:7px; padding-inline:10px; font-size:14px}
+.project-tg-popup .choice-select-trigger img {width:20px;height:20px}
+.project-tg-popup .support-command-result>button,.project-tg-popup .support-command-result .support-actions button {min-height:36px}
+.project-tg-popup .support-command-result .support-actions { justify-content:flex-end }
+.tg-page .tg-mobile-mode [data-slot=select-trigger],.tg-recipient-dialog [data-slot=select-trigger] {width:100%; min-height:40px}
+.tg-page .tg-mobile-mode [data-slot=select-trigger] svg {position:static;transform:none}
+.tg-recipient-dialog .tg-editor .tg-error {text-wrap:pretty;line-height:1.4}
+.tg-recipient-dialog .tg-editor .tg-checkboxes {gap:2px}
+.tg-recipient-dialog .tg-editor {padding-bottom:16px}
+.tg-recipient-dialog .tg-editor-actions {margin:0; flex:none; padding:14px 24px}
+.tg-recipient-dialog .tg-dialog-head [data-slot=dialog-title] {overflow-wrap:anywhere}
+.tg-recipient-dialog .tg-detail-verify .tg-verify { min-width:0 }
+.tg-page .support-tool-card .support-group-field>button {min-height:40px}
+
+@media (max-width:799px){
+ .project-key-dialog[data-slot=dialog-popup],.support-form-popup.project-tg-popup {padding:18px;gap:14px}
+ .project-key-dialog .integration-settings-actions,.pricing-webhook-card .integration-settings-form .integration-settings-actions,.project-tg-popup .support-actions,.tg-recipient-dialog .tg-editor-actions .tg-actions {display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;flex:1}
+ .project-key-dialog .integration-settings-actions button,.pricing-webhook-card .integration-settings-form .integration-settings-actions button,.project-tg-popup .support-actions button,.project-tg-popup .support-command-result>button,.project-tg-popup form>footer button,.tg-recipient-dialog .tg-editor-actions button {min-height:44px; height:auto; padding-inline:8px; white-space:normal}
+ .project-tg-popup form>footer button {flex:1}
+ .project-tg-popup .support-check,.project-key-form .integration-settings-scope-options label {min-height:38px}
+ .project-tg-popup .support-command-options button {min-height:38px;font-size:12px}
+ .pricing-webhook-card .integration-settings-form :is([data-slot=input-control],input:not([type=checkbox])),
+ .legacy-order-enrollment .legacy-order-editor :is([data-slot=input-control],input:not([type=checkbox])),
+ .project-key-form :is([data-slot=input-control],input:not([type=checkbox])),
+ .project-tg-popup :is([data-slot=select-trigger],.choice-select-trigger,[data-slot=input-control],input:not([type=checkbox])),
+ .tg-page .tg-mobile-mode [data-slot=select-trigger],.tg-recipient-dialog [data-slot=select-trigger] {min-height:44px;font-size:16px}
+ .project-tg-popup .choice-select-trigger {font-size:14px}
+ .legacy-order-enrollment .legacy-order-section-head .payment-inline-actions button {width:40px;min-width:40px;min-height:40px}
+ .legacy-order-enrollment>[data-enroll-edit],.legacy-order-enrollment .legacy-order-editor .nr-actions button {width:100%;min-height:44px}
+ .tg-recipient-dialog .tg-editor .tg-checkboxes label {min-height:38px}
+ .tg-recipient-dialog .tg-editor-actions {padding-inline:20px}
+ .tg-recipient-dialog .tg-editor-actions .tg-actions {min-width:160px}
+ .tg-recipient-dialog .tg-editor-actions .tg-remove {padding-inline:6px}
+ .tg-page .support-tool-card .support-group-field:has(.op-field) {display:grid;grid-template-columns:minmax(0,1fr) auto}
+ .tg-page .support-tool-card .support-group-field:has(.op-field) :is(button,[data-slot=select-trigger]) {min-height:44px}
+}
+@media (min-width:360px) and (max-width:799px) {
+ .tg-page .support-tool-card .support-group-field:has(.op-field)>button {width:44px;padding:0}
+ .tg-page .support-tool-card .support-group-field:has(.op-field)>button span {display:none}
+}
+@media(max-width:639px){
+ .support-form-popup.project-tg-popup,.project-key-dialog[data-slot=dialog-popup] {width:100%; max-width:none}
+}
+@media(max-width:359px){
+ .tg-recipient-dialog .tg-editor-actions {padding-inline:16px}
+ .tg-page .support-tool-card .support-group-field:has(.op-field) {grid-template-columns:minmax(0,1fr)}
+ .project-tg-popup .support-command-result {padding:10px}
+ .project-tg-popup .support-command-result .support-actions,.project-tg-popup form>footer {align-items:stretch}
+ .project-tg-popup .support-command-result .support-actions button,.project-tg-popup form>footer button {font-size:13px;padding-inline:5px;line-height:1.25}
+ .project-tg-popup .support-command-result .support-field-grid {grid-template-columns:minmax(0,1fr) 88px}
+ .project-tg-popup .support-command-options button {font-size:11px}
+}
+
+[data-integration-tools] .op-row:has(~ .op-example)>span {flex:none;max-width:45%;overflow-wrap:normal}

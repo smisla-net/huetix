@@ -1,0 +1,374 @@
+{
+  "shared": {
+    "project": "prj_a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+    "trade": "SynthCallback00001",
+    "external": "Récépissé &订单=一<2>",
+    "key_ref": "project-callback",
+    "key_version": "7",
+    "destination": "https://shop-a.example/paid",
+    "secret": "fixture-only-callback-key-A-Zero-2026"
+  },
+  "cases": [
+    {
+      "id": "bsc-usdt-unicode",
+      "profile": "paid-v1-bsc-usdt",
+      "inputs": {
+        "method": "usdt.bep20",
+        "saved_price": "12.30",
+        "saved_actual": "12.3100",
+        "raw": "12310000000000000000",
+        "recipient": "0x3131313131313131313131313131313131313131",
+        "txid": "0x5151515151515151515151515151515151515151515151515151515151515151",
+        "secret": "fixture-only-callback-key-A-Zero-2026"
+      },
+      "delivery": {
+        "destination": "https://shop-a.example/paid",
+        "key_version": "7",
+        "project": "prj_a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "trade": "SynthCallback00001",
+        "key_ref": "project-callback"
+      },
+      "wire": "{\"actual_amount\":\"12.31\",\"amount\":12.3,\"block_transaction_id\":\"0x5151515151515151515151515151515151515151515151515151515151515151\",\"order_id\":\"Récépissé \\u0026订单=一\\u003c2\\u003e\",\"signature\":\"b5c2302e61bcbec85bc009e3e1435ac4\",\"status\":2,\"token\":\"0x3131313131313131313131313131313131313131\",\"trade_id\":\"SynthCallback00001\"}"
+    },
+    {
+      "id": "bsc-usdt-large-price",
+      "profile": "paid-v1-bsc-usdt",
+      "inputs": {
+        "method": "usdt.bep20",
+        "saved_price": "9007199254740993.01",
+        "saved_actual": "0.000000000000000001",
+        "raw": "1",
+        "recipient": "0x3131313131313131313131313131313131313131",
+        "txid": "0x5252525252525252525252525252525252525252525252525252525252525252",
+        "secret": "fixture-only-callback-key-A-Zero-2026"
+      },
+      "delivery": {
+        "destination": "https://shop-a.example/paid",
+        "key_version": "7",
+        "project": "prj_a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "trade": "SynthCallback00001",
+        "key_ref": "project-callback"
+      },
+      "wire": "{\"actual_amount\":\"0.000000000000000001\",\"amount\":9007199254740993.01,\"block_transaction_id\":\"0x5252525252525252525252525252525252525252525252525252525252525252\",\"order_id\":\"Récépissé \\u0026订单=一\\u003c2\\u003e\",\"signature\":\"3a0acec4afcaf6725b3711484e2aebae\",\"status\":2,\"token\":\"0x3131313131313131313131313131313131313131\",\"trade_id\":\"SynthCallback00001\"}"
+    },
+    {
+      "id": "ton.gram",
+      "profile": "epusdt-ton-memo-v1",
+      "inputs": {
+        "method": "ton.gram",
+        "saved_price": "12.30",
+        "saved_actual": "2.000000001",
+        "raw": "2000000001",
+        "recipient": "UQAxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMew2",
+        "txid": "5555555555555555555555555555555555555555555555555555555555555555",
+        "secret": "fixture-only-callback-key-A-Zero-2026",
+        "memo": "15002001"
+      },
+      "delivery": {
+        "destination": "https://shop-a.example/paid",
+        "key_version": "7",
+        "project": "prj_a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "trade": "SynthCallback00001",
+        "key_ref": "project-callback"
+      },
+      "wire": "{\"actual_amount\":\"2.000000001\",\"actual_amount_raw\":\"2000000001\",\"amount\":12.3,\"block_transaction_id\":\"5555555555555555555555555555555555555555555555555555555555555555\",\"decimals\":9,\"memo\":\"15002001\",\"network\":\"ton-mainnet\",\"order_id\":\"Récépissé \\u0026订单=一\\u003c2\\u003e\",\"signature\":\"8dc506c368926eb041f74743a314ac9b\",\"status\":2,\"token\":\"UQAxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMew2\",\"trade_id\":\"SynthCallback00001\",\"trade_type\":\"ton.gram\"}"
+    },
+    {
+      "id": "usdt.ton",
+      "profile": "epusdt-ton-memo-v1",
+      "inputs": {
+        "method": "usdt.ton",
+        "saved_price": "12.30",
+        "saved_actual": "3.333334",
+        "raw": "3333334",
+        "recipient": "UQAxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMew2",
+        "txid": "5656565656565656565656565656565656565656565656565656565656565656",
+        "secret": "fixture-only-callback-key-A-Zero-2026",
+        "memo": "15002001"
+      },
+      "delivery": {
+        "destination": "https://shop-a.example/paid",
+        "key_version": "7",
+        "project": "prj_a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "trade": "SynthCallback00001",
+        "key_ref": "project-callback"
+      },
+      "wire": "{\"actual_amount\":\"3.333334\",\"actual_amount_raw\":\"3333334\",\"amount\":12.3,\"block_transaction_id\":\"5656565656565656565656565656565656565656565656565656565656565656\",\"decimals\":6,\"memo\":\"15002001\",\"network\":\"ton-mainnet\",\"order_id\":\"Récépissé \\u0026订单=一\\u003c2\\u003e\",\"signature\":\"46c48c357edc8b425c01f8e198349e2a\",\"status\":2,\"token\":\"UQAxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMew2\",\"trade_id\":\"SynthCallback00001\",\"trade_type\":\"usdt.ton\"}"
+    },
+    {
+      "id": "usdt.trc20",
+      "profile": "epusdt-tron-amount-v1",
+      "inputs": {
+        "method": "usdt.trc20",
+        "saved_price": "12.30",
+        "saved_actual": "3.210000",
+        "raw": "3210000",
+        "recipient": "TETK3PZ6nXV39WT7PwfviU9beWm95cwKRo",
+        "txid": "5757575757575757575757575757575757575757575757575757575757575757",
+        "secret": "fixture-only-callback-key-A-Zero-2026",
+        "contract": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
+        "index": 2147483647
+      },
+      "delivery": {
+        "destination": "https://shop-a.example/paid",
+        "key_version": "7",
+        "project": "prj_a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "trade": "SynthCallback00001",
+        "key_ref": "project-callback"
+      },
+      "wire": "{\"actual_amount\":\"3.210000\",\"actual_amount_raw\":\"3210000\",\"amount\":12.3,\"block_transaction_id\":\"5757575757575757575757575757575757575757575757575757575757575757\",\"decimals\":6,\"event_index\":\"2147483647\",\"event_kind\":\"trc20_log\",\"network\":\"tron-mainnet\",\"order_id\":\"Récépissé \\u0026订单=一\\u003c2\\u003e\",\"signature\":\"ab239fe1fa2411be7bb2356f1d65cca5\",\"status\":2,\"token\":\"TETK3PZ6nXV39WT7PwfviU9beWm95cwKRo\",\"token_contract\":\"TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t\",\"trade_id\":\"SynthCallback00001\",\"trade_type\":\"usdt.trc20\"}"
+    },
+    {
+      "id": "tron.trx",
+      "profile": "epusdt-tron-amount-v1",
+      "inputs": {
+        "method": "tron.trx",
+        "saved_price": "12.30",
+        "saved_actual": "0.000001",
+        "raw": "1",
+        "recipient": "TETK3PZ6nXV39WT7PwfviU9beWm95cwKRo",
+        "txid": "5858585858585858585858585858585858585858585858585858585858585858",
+        "secret": "fixture-only-callback-key-A-Zero-2026",
+        "contract": "",
+        "index": 0
+      },
+      "delivery": {
+        "destination": "https://shop-a.example/paid",
+        "key_version": "7",
+        "project": "prj_a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "trade": "SynthCallback00001",
+        "key_ref": "project-callback"
+      },
+      "wire": "{\"actual_amount\":\"0.000001\",\"actual_amount_raw\":\"1\",\"amount\":12.3,\"block_transaction_id\":\"5858585858585858585858585858585858585858585858585858585858585858\",\"decimals\":6,\"event_index\":\"0\",\"event_kind\":\"native_transfer\",\"network\":\"tron-mainnet\",\"order_id\":\"Récépissé \\u0026订单=一\\u003c2\\u003e\",\"signature\":\"feaf8c8db2a0188b0bf0ec620ef414a4\",\"status\":2,\"token\":\"TETK3PZ6nXV39WT7PwfviU9beWm95cwKRo\",\"token_contract\":\"\",\"trade_id\":\"SynthCallback00001\",\"trade_type\":\"tron.trx\"}"
+    },
+    {
+      "id": "usdt.erc20",
+      "profile": "epusdt-ethereum-v1",
+      "inputs": {
+        "method": "usdt.erc20",
+        "saved_price": "12.30",
+        "saved_actual": "12.300000",
+        "raw": "12300000",
+        "recipient": "0x3131313131313131313131313131313131313131",
+        "txid": "0x5959595959595959595959595959595959595959595959595959595959595959",
+        "secret": "fixture-only-callback-key-A-Zero-2026",
+        "contract": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+        "index": 0
+      },
+      "delivery": {
+        "destination": "https://shop-a.example/paid",
+        "key_version": "7",
+        "project": "prj_a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "trade": "SynthCallback00001",
+        "key_ref": "project-callback"
+      },
+      "wire": "{\"actual_amount\":\"12.300000\",\"actual_amount_raw\":\"12300000\",\"amount\":12.3,\"block_transaction_id\":\"0x5959595959595959595959595959595959595959595959595959595959595959\",\"chain_id\":1,\"crypto\":\"USDT\",\"decimals\":6,\"event_id\":\"ethereum-mainnet:0x5959595959595959595959595959595959595959595959595959595959595959:erc20_log:0\",\"event_index\":\"0\",\"event_kind\":\"erc20_log\",\"network\":\"ethereum-mainnet\",\"order_id\":\"Récépissé \\u0026订单=一\\u003c2\\u003e\",\"project_id\":\"prj_a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"signature\":\"3616c0c2db757633131d3a058e370a78\",\"status\":2,\"token\":\"0x3131313131313131313131313131313131313131\",\"token_contract\":\"0xdac17f958d2ee523a2206206994597c13d831ec7\",\"trade_id\":\"SynthCallback00001\",\"trade_type\":\"usdt.erc20\",\"tx_hash\":\"0x5959595959595959595959595959595959595959595959595959595959595959\"}"
+    },
+    {
+      "id": "usdc.erc20",
+      "profile": "epusdt-ethereum-v1",
+      "inputs": {
+        "method": "usdc.erc20",
+        "saved_price": "12.30",
+        "saved_actual": "12.300001",
+        "raw": "12300001",
+        "recipient": "0x3131313131313131313131313131313131313131",
+        "txid": "0x6060606060606060606060606060606060606060606060606060606060606060",
+        "secret": "fixture-only-callback-key-A-Zero-2026",
+        "contract": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "index": 5
+      },
+      "delivery": {
+        "destination": "https://shop-a.example/paid",
+        "key_version": "7",
+        "project": "prj_a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "trade": "SynthCallback00001",
+        "key_ref": "project-callback"
+      },
+      "wire": "{\"actual_amount\":\"12.300001\",\"actual_amount_raw\":\"12300001\",\"amount\":12.3,\"block_transaction_id\":\"0x6060606060606060606060606060606060606060606060606060606060606060\",\"chain_id\":1,\"crypto\":\"USDC\",\"decimals\":6,\"event_id\":\"ethereum-mainnet:0x6060606060606060606060606060606060606060606060606060606060606060:erc20_log:5\",\"event_index\":\"5\",\"event_kind\":\"erc20_log\",\"network\":\"ethereum-mainnet\",\"order_id\":\"Récépissé \\u0026订单=一\\u003c2\\u003e\",\"project_id\":\"prj_a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"signature\":\"cacf74652c8801f1d0acfe178fd31ffa\",\"status\":2,\"token\":\"0x3131313131313131313131313131313131313131\",\"token_contract\":\"0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48\",\"trade_id\":\"SynthCallback00001\",\"trade_type\":\"usdc.erc20\",\"tx_hash\":\"0x6060606060606060606060606060606060606060606060606060606060606060\"}"
+    },
+    {
+      "id": "ethereum.eth",
+      "profile": "epusdt-ethereum-v1",
+      "inputs": {
+        "method": "ethereum.eth",
+        "saved_price": "12.30",
+        "saved_actual": "0.000000000000000001",
+        "raw": "1",
+        "recipient": "0x3131313131313131313131313131313131313131",
+        "txid": "0x6161616161616161616161616161616161616161616161616161616161616161",
+        "secret": "fixture-only-callback-key-A-Zero-2026",
+        "contract": null,
+        "index": null
+      },
+      "delivery": {
+        "destination": "https://shop-a.example/paid",
+        "key_version": "7",
+        "project": "prj_a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "trade": "SynthCallback00001",
+        "key_ref": "project-callback"
+      },
+      "wire": "{\"actual_amount\":\"0.000000000000000001\",\"actual_amount_raw\":\"1\",\"amount\":12.3,\"block_transaction_id\":\"0x6161616161616161616161616161616161616161616161616161616161616161\",\"chain_id\":1,\"crypto\":\"ETH\",\"decimals\":18,\"event_id\":\"ethereum-mainnet:0x6161616161616161616161616161616161616161616161616161616161616161:native_transfer\",\"event_kind\":\"native_transfer\",\"network\":\"ethereum-mainnet\",\"order_id\":\"Récépissé \\u0026订单=一\\u003c2\\u003e\",\"project_id\":\"prj_a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"signature\":\"884f7a5e84099e0fae83f6397200185e\",\"status\":2,\"token\":\"0x3131313131313131313131313131313131313131\",\"token_contract\":null,\"trade_id\":\"SynthCallback00001\",\"trade_type\":\"ethereum.eth\",\"tx_hash\":\"0x6161616161616161616161616161616161616161616161616161616161616161\"}"
+    },
+    {
+      "id": "bitcoin:main",
+      "profile": "paid-utxo",
+      "inputs": {
+        "method": "bitcoin.btc",
+        "saved_price": "12.30",
+        "saved_actual": "0.00000001",
+        "raw": "1",
+        "recipient": "bc1qxycnzvf3xycnzvf3xycnzvf3xycnzvf36suk2s",
+        "txid": "6262626262626262626262626262626262626262626262626262626262626262",
+        "secret": "fixture-only-callback-key-A-Zero-2026",
+        "network": "bitcoin:main",
+        "index": 0
+      },
+      "delivery": {
+        "destination": "https://shop-a.example/paid",
+        "key_version": "7",
+        "project": "prj_a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "trade": "SynthCallback00001",
+        "key_ref": "project-callback"
+      },
+      "wire": "{\"actual_amount\":\"0.00000001\",\"actual_amount_raw\":\"1\",\"amount\":12.3,\"block_transaction_id\":\"6262626262626262626262626262626262626262626262626262626262626262\",\"crypto\":\"BTC\",\"decimals\":8,\"event_id\":\"bitcoin:main:6262626262626262626262626262626262626262626262626262626262626262:0\",\"network\":\"bitcoin:main\",\"order_id\":\"Récépissé \\u0026订单=一\\u003c2\\u003e\",\"project_id\":\"prj_a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"signature\":\"fc9dda74eb3ade5ab141b1213496b928\",\"status\":2,\"token\":\"bc1qxycnzvf3xycnzvf3xycnzvf3xycnzvf36suk2s\",\"trade_id\":\"SynthCallback00001\",\"trade_type\":\"bitcoin.btc\",\"tx_hash\":\"6262626262626262626262626262626262626262626262626262626262626262\",\"vout\":\"0\"}"
+    },
+    {
+      "id": "litecoin:main",
+      "profile": "paid-utxo",
+      "inputs": {
+        "method": "litecoin.ltc",
+        "saved_price": "12.30",
+        "saved_actual": "84000000",
+        "raw": "8400000000000000",
+        "recipient": "ltc1qxycnzvf3xycnzvf3xycnzvf3xycnzvf37vxjjq",
+        "txid": "6363636363636363636363636363636363636363636363636363636363636363",
+        "secret": "fixture-only-callback-key-A-Zero-2026",
+        "network": "litecoin:main",
+        "index": 4294967295
+      },
+      "delivery": {
+        "destination": "https://shop-a.example/paid",
+        "key_version": "7",
+        "project": "prj_a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "trade": "SynthCallback00001",
+        "key_ref": "project-callback"
+      },
+      "wire": "{\"actual_amount\":\"84000000\",\"actual_amount_raw\":\"8400000000000000\",\"amount\":12.3,\"block_transaction_id\":\"6363636363636363636363636363636363636363636363636363636363636363\",\"crypto\":\"LTC\",\"decimals\":8,\"event_id\":\"litecoin:main:6363636363636363636363636363636363636363636363636363636363636363:4294967295\",\"network\":\"litecoin:main\",\"order_id\":\"Récépissé \\u0026订单=一\\u003c2\\u003e\",\"project_id\":\"prj_a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"signature\":\"8bbe8bada7400986be4f38615905c8a3\",\"status\":2,\"token\":\"ltc1qxycnzvf3xycnzvf3xycnzvf3xycnzvf37vxjjq\",\"trade_id\":\"SynthCallback00001\",\"trade_type\":\"litecoin.ltc\",\"tx_hash\":\"6363636363636363636363636363636363636363636363636363636363636363\",\"vout\":\"4294967295\"}"
+    },
+    {
+      "id": "bitcoin:regtest",
+      "profile": "paid-utxo",
+      "inputs": {
+        "method": "bitcoin.btc",
+        "saved_price": "12.30",
+        "saved_actual": "0.00000001",
+        "raw": "1",
+        "recipient": "bcrt1qxycnzvf3xycnzvf3xycnzvf3xycnzvf3jl7gx2",
+        "txid": "6464646464646464646464646464646464646464646464646464646464646464",
+        "secret": "fixture-only-callback-key-A-Zero-2026",
+        "network": "bitcoin:regtest",
+        "index": 1
+      },
+      "delivery": {
+        "destination": "https://shop-a.example/paid",
+        "key_version": "7",
+        "project": "prj_a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "trade": "SynthCallback00001",
+        "key_ref": "project-callback"
+      },
+      "wire": "{\"actual_amount\":\"0.00000001\",\"actual_amount_raw\":\"1\",\"amount\":12.3,\"block_transaction_id\":\"6464646464646464646464646464646464646464646464646464646464646464\",\"crypto\":\"BTC\",\"decimals\":8,\"event_id\":\"bitcoin:regtest:6464646464646464646464646464646464646464646464646464646464646464:1\",\"network\":\"bitcoin:regtest\",\"order_id\":\"Récépissé \\u0026订单=一\\u003c2\\u003e\",\"project_id\":\"prj_a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"signature\":\"29954a600b22862e109417e9e1306a36\",\"status\":2,\"token\":\"bcrt1qxycnzvf3xycnzvf3xycnzvf3xycnzvf3jl7gx2\",\"trade_id\":\"SynthCallback00001\",\"trade_type\":\"bitcoin.btc\",\"tx_hash\":\"6464646464646464646464646464646464646464646464646464646464646464\",\"vout\":\"1\"}"
+    },
+    {
+      "id": "litecoin:regtest",
+      "profile": "paid-utxo",
+      "inputs": {
+        "method": "litecoin.ltc",
+        "saved_price": "12.30",
+        "saved_actual": "0.00000001",
+        "raw": "1",
+        "recipient": "rltc1qxycnzvf3xycnzvf3xycnzvf3xycnzvf3vjyp35",
+        "txid": "6565656565656565656565656565656565656565656565656565656565656565",
+        "secret": "fixture-only-callback-key-A-Zero-2026",
+        "network": "litecoin:regtest",
+        "index": 1
+      },
+      "delivery": {
+        "destination": "https://shop-a.example/paid",
+        "key_version": "7",
+        "project": "prj_a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "trade": "SynthCallback00001",
+        "key_ref": "project-callback"
+      },
+      "wire": "{\"actual_amount\":\"0.00000001\",\"actual_amount_raw\":\"1\",\"amount\":12.3,\"block_transaction_id\":\"6565656565656565656565656565656565656565656565656565656565656565\",\"crypto\":\"LTC\",\"decimals\":8,\"event_id\":\"litecoin:regtest:6565656565656565656565656565656565656565656565656565656565656565:1\",\"network\":\"litecoin:regtest\",\"order_id\":\"Récépissé \\u0026订单=一\\u003c2\\u003e\",\"project_id\":\"prj_a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"signature\":\"40eb861cee308943c99b7017f14c336d\",\"status\":2,\"token\":\"rltc1qxycnzvf3xycnzvf3xycnzvf3xycnzvf3vjyp35\",\"trade_id\":\"SynthCallback00001\",\"trade_type\":\"litecoin.ltc\",\"tx_hash\":\"6565656565656565656565656565656565656565656565656565656565656565\",\"vout\":\"1\"}"
+    },
+    {
+      "id": "paylink-reference-explicit",
+      "profile": "huetix-paylink-v2",
+      "inputs": {
+        "method": "usdt.bep20",
+        "external": "paylink2:e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1",
+        "reference": "Récépissé &订单=一<2>",
+        "saved_price": "12.30",
+        "raw": "12300000000000000000",
+        "txid": "0x6969696969696969696969696969696969696969696969696969696969696969",
+        "quote": {
+          "currency": "USD",
+          "amount": "12.30",
+          "minor": "1230",
+          "rate": "1",
+          "method": "",
+          "usd": "12.30",
+          "usd_price": "1",
+          "source": "identity",
+          "observed": "",
+          "scale": 2
+        },
+        "hook_mode": "inherit",
+        "event_id": "53bc384a598983b1c4bf9b502036d8799c7f17124d57acc7c79ea4c44d091464"
+      },
+      "delivery": {
+        "destination": "https://shop-a.example/paid",
+        "key_version": "7",
+        "project": "prj_a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "trade": "SynthCallback00001",
+        "key_ref": "huetix-paylink-v2"
+      },
+      "wire": "{\"payload\":{\"version\":\"huetix-paylink-v2\",\"event_id\":\"53bc384a598983b1c4bf9b502036d8799c7f17124d57acc7c79ea4c44d091464\",\"project_id\":\"prj_a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"trade_id\":\"SynthCallback00001\",\"external_order_id\":\"paylink2:e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1\",\"reference\":\"Récépissé \\u0026订单=一\\u003c2\\u003e\",\"status\":\"paid\",\"method\":\"usdt.bep20\",\"actual_amount\":\"12.3\",\"actual_amount_raw\":\"12300000000000000000\",\"decimals\":18,\"txid\":\"0x6969696969696969696969696969696969696969696969696969696969696969\",\"quote\":{\"currency\":\"USD\",\"amount\":\"12.30\",\"minor\":\"1230\",\"rate\":\"1\",\"method\":\"\",\"usd\":\"12.30\",\"usd_price\":\"1\",\"source\":\"identity\",\"observed\":\"\",\"scale\":2}},\"signature\":\"f440dc61b048adb79666a12d0f88d5956d438aa92b368aba0a1455fe5f658163\"}"
+    },
+    {
+      "id": "paylink-reference-default",
+      "profile": "huetix-paylink-v2",
+      "inputs": {
+        "method": "usdt.bep20",
+        "external": "paylink2:e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1",
+        "reference": null,
+        "saved_price": "12.30",
+        "raw": "12300000000000000000",
+        "txid": "0x7070707070707070707070707070707070707070707070707070707070707070",
+        "quote": {
+          "currency": "USD",
+          "amount": "12.30",
+          "minor": "1230",
+          "rate": "1",
+          "method": "",
+          "usd": "12.30",
+          "usd_price": "1",
+          "source": "identity",
+          "observed": "",
+          "scale": 2
+        },
+        "hook_mode": "inherit",
+        "event_id": "5e4edeb475334159141855ce2e329413c138c59eff2343dd318ccfa88808f56a"
+      },
+      "delivery": {
+        "destination": "https://shop-a.example/paid",
+        "key_version": "7",
+        "project": "prj_a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "trade": "SynthCallback00001",
+        "key_ref": "huetix-paylink-v2"
+      },
+      "wire": "{\"payload\":{\"version\":\"huetix-paylink-v2\",\"event_id\":\"5e4edeb475334159141855ce2e329413c138c59eff2343dd318ccfa88808f56a\",\"project_id\":\"prj_a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"trade_id\":\"SynthCallback00001\",\"external_order_id\":\"paylink2:e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1\",\"reference\":\"paylink2:e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1\",\"status\":\"paid\",\"method\":\"usdt.bep20\",\"actual_amount\":\"12.3\",\"actual_amount_raw\":\"12300000000000000000\",\"decimals\":18,\"txid\":\"0x7070707070707070707070707070707070707070707070707070707070707070\",\"quote\":{\"currency\":\"USD\",\"amount\":\"12.30\",\"minor\":\"1230\",\"rate\":\"1\",\"method\":\"\",\"usd\":\"12.30\",\"usd_price\":\"1\",\"source\":\"identity\",\"observed\":\"\",\"scale\":2}},\"signature\":\"a4e3168fc5f94b99b90e0f1822a2eab0da3f7e2878332598a5211e9936c9b099\"}"
+    }
+  ]
+}

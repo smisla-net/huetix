@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Как установить Huetix на своём сервере, принимать оплату на свой кошелёк и подключить магазин через API и вебхуки.">
+  <meta property="og:title" content="Huetix · Документация">
+  <meta property="og:description" content="Справка по установке, приёму платежей и интеграции с Huetix.">
+  <meta property="og:type" content="website">
+  <title>Huetix · Документация</title>
+  <link rel="icon" href="./mark.svg">
+  <link rel="stylesheet" href="./guide.css">
+  <script defer src="./guide.js"></script>
+</head>
+<body>
+  <button id="skip" type="button" class="skip">К статье</button>
+  <aside class="sidebar">
+    <div class="brand-header">
+      <a class="brand" id="brand" href="#ru/start">
+        <img src="./mark.svg" alt="" width="29" height="29">
+        <span>Huetix</span>
+      </a>
+    </div>
+    <nav id="topics" aria-label="Содержание"></nav>
+    <div class="sidebar-footer">
+      <a id="sidebar-demo" class="demo-link" href="https://demo.huetix.smisla.net/" rel="noreferrer">
+        <span id="sidebar-demo-label">Гостевое демо</span>
+      </a>
+    </div>
+  </aside>
+
+  <div class="app-inset">
+    <header class="topbar">
+      <div class="context">
+        <span id="brand-label">Документация</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        <span id="context-label"></span>
+      </div>
+      <a class="brand mobile-brand" id="mobile-brand" href="#ru/start">
+        <img src="./mark.svg" alt="" width="26" height="26">
+        <span>Huetix</span>
+      </a>
+      <div class="tools">
+        <button id="search" type="button" class="search" aria-haspopup="dialog" aria-label="Поиск по документации">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <span id="search-label">Поиск</span><kbd aria-hidden="true">/</kbd>
+        </button>
+        <button id="theme" type="button" class="icon-button" aria-label="Тёмная тема" aria-pressed="false">
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6.5 6.5 0 0 0 8.268 8.267c.344-.215.825-.004.803.402"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        </button>
+        <div class="locale-control">
+          <button id="locale" type="button" class="icon-button" aria-label="Язык" aria-haspopup="menu" aria-expanded="false" aria-controls="locale-menu">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1m14 20-5-10-5 10m2-4h6"/></svg>
+          </button>
+          <div id="locale-menu" class="locale-menu" role="menu" aria-labelledby="locale" hidden></div>
+        </div>
+        <button id="toggle" class="icon-button" type="button" aria-label="Содержание" aria-controls="topics sidebar-demo" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
+        </button>
+      </div>
+    </header>
+    <div class="content">
+      <main id="article" tabindex="-1">
+        <noscript>Для просмотра справки включите JavaScript. Enable JavaScript to view this guide. 请启用 JavaScript。</noscript>
+      </main>
+      <aside class="outline" id="outline" aria-label="На этой странице"></aside>
+    </div>
+  </div>
+
+  <dialog id="search-dialog" aria-labelledby="search-title">
+    <h2 class="sr-only" id="search-title">Поиск по документации</h2>
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="search" id="find" autocomplete="off" maxlength="80" aria-controls="results" autofocus>
+      <button id="close-search" class="icon-button" type="button" aria-label="Закрыть поиск">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <p id="empty" role="status" hidden></p>
+    <ul id="results"></ul>
+  </dialog>
+  <div class="sr-only" id="feedback" role="status"></div>
+</body>
+</html>

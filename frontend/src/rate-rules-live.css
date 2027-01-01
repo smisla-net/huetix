@@ -1,0 +1,23 @@
+@media (max-width: 1099px) {
+  .installation-pane .rates-workspace { display: flex; flex-direction: column; }
+  .installation-pane .rates-workspace .rates-heading { display: flex; justify-content: flex-end; order: 1; }
+  .installation-pane .rates-workspace .rates-heading h2 { display: none; }
+}
+
+.rates-workspace .rates-price,
+.rate-comparison .payment-offer-compare-summary strong span,
+.rates-edit .pricing-live-quote > strong { overflow-wrap: anywhere; }
+.rates-edit .pricing-rate-dates .rate-time-field { display:grid; gap:6px; min-width:0; font-size:13px; font-weight:540; }
+.rates-edit .payment-details-rate-grid[data-manual-pair=true] .pricing-rate-dates .rate-time-field { font-weight:400; }
+@media(max-width:760px) {
+ .rates-edit .payment-details-rate-grid[data-manual-pair=true] > .pricing-rate-editor {order:-1}
+}
+.rates-edit .hx-rate-history small { color: var(--muted-foreground); }
+
+.rate-comparison .payment-offer-compare-row .choice-select-trigger img.overview-fiat-mark {
+  width: 20px; min-width: 20px; height: 20px; border-radius: 50%; background: none;
+}
+.rates-batch .rates-batch-fields { min-inline-size: 0; overflow-y: auto; }
+.rate-options { display:grid; gap:12px; width:min(340px, calc(100vw - 32px)); }
+.rate-options .rates-check {display:flex; align-items:center; gap:8px; font-size:14px}
+.rates-batch .detail-group-heading [data-slot=popover-trigger]{min-height:0;height:auto;padding-block:0;font-size:12px;line-height:1.4}

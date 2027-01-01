@@ -1,0 +1,70 @@
+.current-card[data-current-empty]{align-self:start;min-height:0}
+.current-card[data-current-empty] .section-heading{margin-bottom:0}
+.payment-details-current-empty{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:14px;row-gap:16px;padding-top:20px;align-items:center}
+.payment-details-current-empty-icon{grid-row:1/3;width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--border);border-radius:10px;color:var(--muted-foreground)}
+.payment-details-current-empty>strong{font-size:15px;line-height:1.5;font-weight:550}
+.payment-details-current-empty>button{grid-column:2;justify-self:start}
+.payment-details-select-wrap{position:relative;display:block;width:100%;min-width:0}
+.review-fields .payment-details-select-wrap select{appearance:none;width:100%;padding:9px 40px 9px 12px}
+.payment-details-select-wrap>svg{position:absolute;right:13px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--muted-foreground)}
+.payment-review-results .review-evidence>header>.payment-status{padding:0;margin:0;min-height:0;background:transparent;text-indent:0;align-self:flex-start;text-align:left;justify-content:flex-start;width:100%;display:block}
+.payment-review-results .payment-result-hash dd{display:flex;align-items:center;gap:8px;min-width:0}
+.payment-review-results .payment-result-hash .chain-reference{flex:1;min-width:0;font-size:12px}
+.pricing-connection-grid>.pricing-webhook-card{padding:0;gap:0}
+.pricing-connection-grid>.pricing-webhook-card>header{padding:20px 22px;border-bottom:1px solid var(--border);flex-wrap:nowrap}
+.pricing-webhook-card>header>h3{font-size:16px!important}
+.payment-details-webhook-body{display:grid;gap:18px;padding:22px}
+.payment-details-webhook-destination{display:grid;gap:10px;min-width:0;padding:15px 16px;background:var(--muted);border:1px solid var(--border);border-radius:8px}
+.payment-details-webhook-destination>span{font-size:13px;color:var(--muted-foreground)}
+.payment-details-webhook-destination>code{font-family:var(--font-mono);font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+.payment-details-webhook-facts{display:grid;gap:14px;margin:0}
+.payment-details-webhook-facts>div{display:flex;align-items:center;justify-content:space-between;gap:18px;min-width:0}
+.payment-details-webhook-facts dt{font-size:13px;color:var(--muted-foreground)}
+.payment-details-webhook-facts dd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0;font-size:13px;text-align:right}
+.payment-details-signing-version{display:inline-flex;align-items:center;justify-content:center;min-width:28px;border:1px solid var(--border);border-radius:5px;padding:2px 5px;font-family:var(--font-mono);font-size:11px}
+.pricing-webhook-card>[data-edit-callback]{align-self:stretch;margin:0 22px 22px}
+.pricing-webhook-card>.integration-settings-form{padding:22px}
+.pricing-webhook-card>.integration-settings-form .integration-settings-actions{margin-top:8px}
+.payment-details-rate-grid{grid-template-columns:minmax(0,1.4fr) minmax(300px,.9fr);gap:24px}
+.payment-details-rate-sidebar{display:flex;flex-direction:column;gap:20px;min-width:0}
+.payment-details-rate-pair{width:100%;max-width:none;padding:22px;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr));margin:0}
+.payment-details-rate-pair .choice-select{min-width:0}
+.payment-details-rate-sidebar>.pricing-rate-preview{width:100%}
+.checkout-report-funnel .checkout-report-table td>.payment-details-funnel-method{display:grid;grid-template-columns:28px minmax(0,1fr);align-items:center;gap:12px;max-width:200px;margin-inline:auto;text-align:left}
+.payment-details-funnel-method>img{width:28px;height:28px;flex:none;border-radius:7px}
+.payment-details-funnel-method>span{display:grid;gap:4px;text-align:left}
+.payment-details-funnel-method strong{font-size:13px;font-weight:600}
+.payment-details-funnel-method>span>span{font-size:12px;color:var(--muted-foreground)}
+.network-policy-network-card>.nr-header{display:flex;align-items:center;gap:10px}
+.network-policy-network-card>.nr-header>div{flex:1;min-width:0}
+.network-policy-network-card .payment-details-key-check{flex:none;margin-left:auto;font-size:12px;padding:6px 10px;height:32px;white-space:nowrap}
+.payment-details-chain-reference{width:100%;gap:8px}
+.payment-details-chain-reference>.chain-value{flex:1;min-width:0}
+.payment-details-chain-view{display:grid;place-items:center;flex:none;width:28px;height:28px;padding:0;border-radius:6px;color:var(--muted-foreground)}
+.payment-details-chain-view:hover{background:var(--muted);color:var(--foreground)}
+.payment-details-chain-view:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.payment-details-chain-full-dialog .chain-full-value{white-space:nowrap;overflow-x:auto;overflow-y:hidden;overflow-wrap:normal;word-break:normal;max-width:100%;scrollbar-width:thin}
+.payment-details-chain-full-dialog .chain-full-value .chain-edge,.payment-details-chain-full-dialog .chain-full-value .chain-middle{white-space:nowrap}
+.checkout-persistent .payment-details-checkout-address{min-width:0;flex:1;display:block}
+.checkout-persistent .payment-details-checkout-address .chain-reference{font-size:13px}
+.checkout-persistent .checkout-requisites .chain-edge{color:var(--reference-edge);font-weight:600}
+.checkout-persistent .checkout-compact-row{min-width:0;gap:6px}
+.checkout-persistent .checkout-comment-heading{gap:10px}
+.checkout-persistent .checkout-requisites .checkout-comment-required{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;line-height:1.5;color:var(--warning-foreground);background:color-mix(in srgb,var(--warning-foreground) 9%,transparent);border:1px solid color-mix(in srgb,var(--warning-foreground) 32%,transparent);padding:3px 7px;border-radius:5px}
+.checkout-persistent .checkout-price{container-type:inline-size}
+.checkout-persistent .checkout-amount{display:grid;grid-template-columns:32px minmax(0,1fr) 32px;align-items:center;gap:8px;width:100%}
+.checkout-persistent .checkout-amount>strong{display:flex;justify-content:center;align-items:baseline;text-align:center;gap:8px;flex:none;min-width:0}
+.checkout-persistent .checkout-amount-number{white-space:nowrap;overflow-wrap:normal}
+.checkout-persistent .checkout-amount>.checkout-coin{justify-self:center}
+.checkout-persistent .checkout-amount>.pricing-precise-amount{grid-column:1/-1;grid-row:1;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:clamp(17px,6.4cqw,26px);letter-spacing:-.4px}
+.checkout-persistent .checkout-amount>.pricing-precise-amount .checkout-amount-number{max-width:100%;line-height:1.35}
+.checkout-persistent .checkout-amount>.pricing-precise-amount .checkout-amount-symbol{font-size:14px;line-height:28px}
+.checkout-persistent .checkout-amount:has(.pricing-precise-amount)>.checkout-coin{grid-column:1;grid-row:1;align-self:end}
+.checkout-persistent .checkout-amount:has(.pricing-precise-amount)>.checkout-copy{grid-column:3;grid-row:1;align-self:end;z-index:1}
+.checkout-persistent .access-request{margin-top:12px}
+.checkout-persistent .checkout-report-checkout-links{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:18px}
+.checkout-persistent .checkout-report-checkout-links [data-support-link]{font-size:13px;color:var(--foreground);text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:4px}
+.checkout-persistent .checkout-report-checkout-links [data-return-link]{min-width:190px;justify-content:center}
+@media(max-width:1100px){.payment-details-rate-grid{grid-template-columns:minmax(0,1.15fr) minmax(280px,1fr)}.payment-details-rate-pair{grid-template-columns:1fr}}
+@media(max-width:760px){.payment-details-rate-grid{grid-template-columns:1fr;gap:16px}.payment-details-rate-sidebar{display:contents}.payment-details-rate-grid>.pricing-rate-editor{order:2}.payment-details-rate-pair{order:1;grid-template-columns:repeat(2,minmax(0,1fr));padding:18px}.payment-details-rate-sidebar>.pricing-rate-preview{order:3}.pricing-connection-grid>.pricing-webhook-card{padding:0;gap:0}.pricing-connection-grid>.pricing-webhook-card>header{padding:18px}.payment-details-webhook-body,.pricing-webhook-card>.integration-settings-form{padding:18px}.pricing-webhook-card>[data-edit-callback]{margin:0 18px 18px}.payment-details-webhook-facts>div{gap:12px}.payment-details-funnel-method{max-width:170px!important;gap:8px!important}}
+@media(max-width:370px){.payment-details-rate-pair{grid-template-columns:1fr}.network-policy-network-card .payment-details-key-check{font-size:11px;padding-inline:7px}.network-policy-network-card>.nr-header{gap:7px}.network-policy-network-card>.nr-header img{width:28px;height:28px}.network-policy-network-card .nr-header h2{font-size:14px}.checkout-persistent .payment-details-checkout-address .chain-reference{font-size:12px}.payment-details-chain-reference{gap:4px}.payment-details-chain-view{width:24px;height:28px}.checkout-persistent .checkout-amount>strong:not(.pricing-precise-amount){font-size:27px;gap:6px}}

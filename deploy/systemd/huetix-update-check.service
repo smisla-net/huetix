@@ -1,0 +1,11 @@
+[Unit]
+Description=Huetix local signed release notice check
+
+[Service]
+Type=oneshot
+UMask=0077
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_UNIX
+EnvironmentFile=%h/.config/huetix-check/pin.env
+ExecStart=%h/.local/bin/huetix-update-check record %h/.local/share/huetix-trusted %h/.local/share/huetix-inbox ${PROFILE_SHA256}
+TimeoutStartSec=45

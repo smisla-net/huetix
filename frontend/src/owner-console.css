@@ -1,0 +1,39 @@
+.hx-owner-command {
+  display: grid;
+  gap: 8px;
+  color: var(--muted-foreground);
+  font-size: .875rem;
+  min-width: 0;
+}
+.hx-owner-command code {
+  padding: .65rem .75rem;
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  border-radius: .5rem;
+  background: var(--muted);
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.hx-owner-console-facts {
+  display: grid;
+  gap: .45rem;
+  margin: 0;
+}
+.hx-owner-console-facts > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .75rem;
+  padding-block: .45rem;
+  border-bottom: 1px solid var(--border);
+}
+.hx-owner-console-facts dt {color: var(--muted-foreground)}
+.hx-owner-console-facts dd {
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+.hx-owner-note {display: flex; align-items: center; gap: .5rem}
+.hx-setup-help > summary {list-style: none; cursor: pointer}
+.hx-setup-help > summary::-webkit-details-marker {display:none}
+.hx-setup-help > summary:is(:hover,:focus-visible) {text-decoration:underline}
+.hx-setup-help[open] .hx-owner-command {padding-block-start:.75rem}

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Huetix · Payment</title>
+    <link rel="stylesheet" href="{{.CSS}}">
+    <script type="module" src="{{.Script}}"></script>
+</head>
+<body data-checkout-profile="gateway" data-checkout-trade-binding="exact-v2" data-checkout-ui="compatible-v1">
+<main id="payment" data-saved="{{.Terms}}" data-state="unverified">
+    <h1 id="title">Payment</h1>
+    {{if .Demo}}
+    <p id="demo" role="alert">This is a real transfer to the demo owner. No goods or services are provided. You do not need to pay to explore the interface. / Это реальный перевод владельцу демо. Товар или услуга не предоставляются. Для знакомства с интерфейсом платить не обязательно. / 这是向演示所有者的真实转账。不会提供商品或服务。体验界面无需付款。</p>
+    <p>{{.DemoRecipient}}</p>
+    {{end}}
+    <p id="status" role="status">Checking invoice…</p>
+    <noscript>If you already sent a transfer, do not send it again. JavaScript is required to recheck this invoice.</noscript>
+    <p id="invoice"></p>
+    <p id="receipt" hidden><a id="receipt-link" rel="noreferrer"></a></p>
+    <button id="retry" type="button">Check status</button>
+    <section id="send" hidden>
+        <p id="instructions"></p>
+        <dl>
+            <dt id="network-label">Network</dt><dd id="network"></dd>
+            <dt id="amount-label">Amount</dt><dd><span id="amount"></span> <button id="copy-amount" type="button">Copy amount</button></dd>
+            <dt id="address-label">Recipient</dt><dd><code id="address"></code> <button id="copy-address" type="button">Copy address</button><small id="sender-note" hidden></small></dd>
+        </dl>
+        <p id="memo-line" hidden><strong id="memo-label">Required memo</strong> <code id="memo"></code> <button id="copy-memo" type="button">Copy memo</button></p>
+        <p id="bnb-warning" role="note" hidden><strong id="bnb-warning-text"></strong></p>
+        <div id="qr" aria-hidden="true"></div>
+        <p id="qr-label"></p>
+        <button id="sent" type="button">I already sent it</button>
+    </section>
+    <p id="copied" role="status"></p>
+    {{if .Demo}}
+    <button id="demoHelpTrigger" type="button" hidden aria-haspopup="dialog" aria-controls="demoHelp" data-demo-checkout-help>
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg>
+        <span id="demoHelpLabel"></span>
+    </button>
+    <dialog id="demoHelp" aria-labelledby="demoHelpTitle" aria-describedby="demoHelpNotice">
+        <h2 id="demoHelpTitle"></h2>
+        <p id="demoHelpNotice"></p>
+        <ol class="demo-help-transcript">
+            <li><strong id="demoHelpBuyer"></strong><p id="demoHelpQuestion"></p></li>
+            <li><strong id="demoHelpStaff"></strong><p id="demoHelpAnswer"></p></li>
+        </ol>
+        <button id="demoHelpClose" type="button"></button>
+    </dialog>
+    {{else}}
+    <div id="simpleCheckoutChatEntry" hidden>
+        <button type="button" id="checkoutChatTrigger" aria-haspopup="dialog" aria-controls="checkoutChatDialog"></button>
+    </div>
+    <dialog id="checkoutChatDialog" aria-labelledby="checkoutChatTitle">
+        <h2 id="checkoutChatTitle"></h2>
+        <p id="checkoutChatConsent"></p>
+        <p id="checkoutChatStatus" role="status" aria-atomic="true"></p>
+        <button type="button" id="checkoutChatStart"></button>
+        <ol id="checkoutChatMessages" role="log" aria-live="polite" aria-labelledby="checkoutChatTitle" hidden></ol>
+        <form id="checkoutChatForm" hidden>
+            <label for="checkoutChatText" id="checkoutChatLabel"></label>
+            <textarea id="checkoutChatText" rows="3" maxlength="2000" required autocomplete="off"></textarea>
+            <button type="submit" id="checkoutChatSend"></button>
+        </form>
+        <button type="button" id="checkoutChatClose"></button>
+    </dialog>
+    {{end}}
+    <details class="huetix-license">
+        <summary>
+            <span lang="ru">О программе и лицензии</span>
+            <span lang="en">About and license</span>
+            <span lang="zh">关于与许可证</span>
+        </summary>
+        <p lang="ru">Исходный проект © BEpusdt, v03413 и участники. Изменения © 2026–2027, участники Huetix. Вы можете распространять программу по GNU GPLv3. Гарантии отсутствуют в пределах, допускаемых законом. Полный текст лицензии находится в файле LICENSE комплекта исходников.</p>
+        <p lang="en">Original project © BEpusdt, v03413 and contributors. Changes © 2026–2027 Huetix contributors. You may redistribute this software under GNU GPLv3. There is no warranty to the extent permitted by law. See LICENSE in the source package for the full terms.</p>
+        <p lang="zh">原项目 © BEpusdt、v03413 及其他贡献者。修改部分 © 2026–2027 Huetix 贡献者。您可以按照 GNU GPLv3 的条款再分发本软件。在法律允许的范围内，本软件不提供任何担保。许可证全文见源码包中的 LICENSE 文件。</p>
+    </details>
+    {{if .PublicSourceSHA}}
+    <footer class="checkout-source-links">
+        <a href="https://github.com/smisla-net/huetix/tree/{{.PublicSourceSHA}}" target="_blank" rel="noopener noreferrer">
+            <span lang="en">Source code</span>
+            <span lang="ru">Исходный код</span>
+            <span lang="zh">源代码</span>
+        </a>
+        <a href="https://github.com/smisla-net/huetix/blob/{{.PublicSourceSHA}}/LICENSE" target="_blank" rel="noopener noreferrer">
+            <span lang="en">GPLv3 license</span>
+            <span lang="ru">Лицензия GPLv3</span>
+            <span lang="zh">GPLv3 许可证</span>
+        </a>
+    </footer>
+    {{end}}
+</main>
+</body>
+</html>

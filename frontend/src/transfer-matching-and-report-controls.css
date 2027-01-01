@@ -1,0 +1,58 @@
+.op-dialog.hx-report-popup{width:min(100%,510px);max-height:calc(100dvh - 32px);grid-template-columns:minmax(0,1fr);font-size:14px;align-content:start;gap:14px;overscroll-behavior:contain}
+.hx-transfer-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:12px}
+.hx-transfer-row>*{min-width:0}
+.hx-transfer-match button:first-child{display:flex;align-items:center;width:100%;justify-content:space-between;text-align:left;gap:8px;cursor:pointer;font-weight:500;font-size:14px;overflow-wrap:anywhere}
+.hx-transfer-match button small{display:block;color:var(--muted-foreground);font-size:12px}
+.hx-transfer-match>button:first-child:hover{color:var(--primary);text-decoration:underline}
+.hx-transfer-summary,.hx-report-note{background:var(--muted);border-radius:10px;font:inherit;padding:12px;white-space:pre-wrap;word-break:break-word;user-select:text;line-height:1.7}
+.hx-evidence{display:grid;gap:10px}
+.hx-evidence .op-row{gap:15px}
+@media(max-width:460px){.op-dialog.hx-report-popup{padding:16px;gap:12px}.hx-transfer-row{grid-template-columns:1fr;gap:10px}}
+.hx-order-extra{display:flex;align-items:center;gap:3px;margin-left:auto}
+.hx-order-extra [data-edit-order]{color:var(--foreground)}
+.orders-heading-actions:has(.hx-audit-open){flex-wrap:wrap}
+@media(max-width:620px){.orders-heading .orders-heading-actions:has(.hx-audit-open){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}.orders-heading .orders-heading-actions:has(.hx-audit-open)>*{min-width:0;width:100%;grid-column:auto}}
+.hx-transfer-comparison{display:grid;gap:15px;line-height:1.5;font-variant-numeric:tabular-nums}
+.hx-transfer-comparison section+section{border-top:1px solid var(--border);padding-top:12px}
+.hx-transfer-comparison section div{display:grid;grid-template-columns:1.4fr 1fr .8fr;gap:6px;align-items:center;margin-top:6px;font-size:13px}
+.hx-transfer-comparison section div span:last-child{text-align:right;color:var(--muted-foreground)}
+.hx-transfer-comparison b{font-weight:550;text-align:right}
+.hx-transfer-states>div{display:grid;grid-template-columns:repeat(4,1fr) 1.25fr 1.45fr;align-items:center;gap:8px;text-align:right;padding:10px 0;font-size:14px;font-variant-numeric:tabular-nums}
+.hx-transfer-states>div+div{border-top:1px solid var(--border)}
+.hx-transfer-states [aria-hidden],.hx-transfer-footer span{color:var(--muted-foreground);font-size:13px}
+.hx-transfer-states strong{text-align:left}
+.hx-transfer-states [data-alert=true]{color:var(--warning-foreground)}
+.hx-transfer-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.hx-pivot{cursor:pointer;font-weight:550}
+.hx-pivot:hover{text-decoration:underline}
+.hx-row-filters>.op-row{min-height:40px}
+.op-cardhead:has(.hx-transfer-actions){flex-wrap:wrap}
+.hx-transfer-actions{gap:6px}
+@media(max-width:940px){
+ .hx-transfer-states [aria-hidden]{display:none}
+ .hx-transfer-states>div:not([aria-hidden]){grid-template-columns:1fr}
+ .hx-transfer-states span{display:flex;justify-content:space-between;gap:6px}
+ .hx-transfer-states span:before{content:attr(data-title);color:var(--muted-foreground)}
+}
+@media(max-width:540px){
+ .hx-transfer-comparison section div{grid-template-columns:1fr auto}
+ .hx-transfer-comparison section div>span:first-child{grid-column:1/-1}
+ .hx-transfer-comparison b{text-align:left}
+}
+.hx-transfer-heading{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+[data-coverage]{vertical-align:middle;margin-inline-start:4px;color:var(--muted-foreground)}
+@media(max-width:640px){.page-heading:has(.hx-transfer-heading){flex-wrap:wrap;gap:10px}.hx-transfer-heading{width:100%;justify-content:space-between}.hx-transfer-heading>*{min-width:0}}
+.hx-analytics-navigation>.op-field{display:none}
+.hx-report-popup .op-field>input{height:40px}
+@media(max-width:660px){
+ .hx-analytics-navigation>.op-tabs{display:none}
+ .hx-analytics-navigation>.op-field{display:grid}
+ .hx-analytics-navigation>.op-field>span{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+ .hx-analytics-navigation>.op-field button{height:44px;width:100%}
+ .hx-report-popup .op-field>input{height:44px}
+ .hx-report-popup.op-dialog{max-height:calc(100dvh - 48px)}
+}
+@media(max-width:365px){.mobile-nav button:has([data-inbox-count]){padding-inline:1px}}
+@media(max-width:799px){
+ .orders-heading .orders-heading-actions:has(.hx-audit-open)>button[data-create-link]{grid-column:auto;align-self:stretch}
+}

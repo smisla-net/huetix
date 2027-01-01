@@ -1,0 +1,29 @@
+# Standalone, optional observer. Keep it outside the application/DB network.
+# Provide a verified image by digest. The gateway sees these same directories RO.
+services:
+  release-watch:
+    image: ${HUETIX_WATCH_IMAGE:?set a verified stock repository@sha256 digest}
+    pull_policy: never
+    user: "10001:10001"
+    entrypoint: ["/usr/local/bin/huetix-update-check"]
+    command:
+      - watch
+      - /trusted
+      - /inbox
+      - ${HUETIX_PROFILE_SHA256:?set the independently verified profile hash}
+      - ${HUETIX_RELEASE_URL:?set the public HTTPS stable.json endpoint}
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    mem_limit: 96m
+    pids_limit: 32
+    volumes:
+      - type: bind
+        source: ${HUETIX_RELEASE_DIR:?absolute path to the release directory}/trusted
+        target: /trusted
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${HUETIX_RELEASE_DIR:?absolute path to the release directory}/inbox
+        target: /inbox
+        bind: {create_host_path: false}

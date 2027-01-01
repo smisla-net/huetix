@@ -1,0 +1,111 @@
+/* Align setup, login and recovery controls. */
+.login-page .login-controls { margin-inline-start:auto }
+.login-page.access-setup .login-header:empty { height:0 }
+.login-page.access-setup .login-brand { margin-bottom:0 }
+.login-page.access-setup .login-center { padding-block:24px }
+.login-page .login-password-row .login-reveal { top:50%; transform:translateY(-50%) }
+.login-page .login-card :is(.access-field,.owner-factor) [data-slot=input-control] { min-height:42px; align-items:center }
+.login-page .login-card :is(.access-field,.owner-factor) input { height:40px; line-height:40px }
+.login-page .login-card input[name=setup-code] {
+  font-family:var(--font-mono,monospace);
+  font-size:14px;
+  letter-spacing:0;
+}
+.login-page .login-card :is(.login-form,.owner-factor)>button { min-height:42px }
+.login-card .owner-factor { gap:10px; min-width:0 }
+.login-card .owner-factor label { font-weight:500; font-size:13px }
+.login-card .owner-factor [role=alert] { color:var(--destructive-foreground); font-size:13px }
+.login-card .owner-factor button[type=submit] { margin-top:8px }
+.login-card .owner-factor button { white-space:normal; height:auto; line-height:1.3 }
+.login-page .access-recovery { margin-block-start:-8px }
+.pricing-recovery-dialog[data-slot] .sheet-head { padding:22px 52px 0 22px }
+.pricing-recovery-dialog .op-recovery { padding:14px 22px 22px; gap:10px }
+.pricing-recovery-dialog .op-recovery .op-actions { margin-top:8px }
+.pricing-recovery-dialog .op-recovery .op-field>span { color:var(--foreground); font-weight:500 }
+@media(max-width:799px) {
+  .login-page .login-card :is(.login-form,.owner-factor)>button,
+  .login-page .login-card :is(.access-field,.owner-factor) [data-slot=input-control] { min-height:44px }
+  .login-page.access-setup .login-center { gap:14px }
+  .login-page .login-card input[name=setup-code] { font-size:clamp(12px, 3.65vw, 15px); padding-inline:8px }
+  .pricing-recovery-dialog .op-recovery { padding:14px 20px 20px }
+  .pricing-recovery-dialog[data-slot] .sheet-head { padding:20px 48px 0 20px }
+  .pricing-recovery-dialog .op-recovery .op-actions { display:grid; grid-template-columns:minmax(0,1fr); gap:8px }
+  .pricing-recovery-dialog .op-recovery .op-actions button { min-height:44px; width:100% }
+}
+@media(max-width:359px) {
+  .login-page .login-card .owner-factor button { padding-inline:6px; font-size:14px }
+  .login-page .login-center { gap:12px; padding-block:12px }
+  .login-page .login-header { height:50px }
+  .login-page .login-card { gap:16px }
+  .login-page .login-card .login-form { gap:12px }
+}
+
+/* Keep long quantities out of the invoice and project columns. */
+.orders-screen .order-index-card .order-amount {
+  gap:3px 5px;
+  flex-wrap:wrap;
+  white-space:normal;
+  max-width:100%;
+}
+.order-index-card .index-quantity { min-width:0; overflow-wrap:anywhere }
+.order-index-card .index-denomination { white-space:nowrap }
+.orders-screen .full-orders-table .order-invoice { overflow-wrap:anywhere; white-space:normal }
+.orders-screen .order-index-card .order-toolbar .order-search>svg { z-index:1 }
+@media(min-width:1100px) {
+  .orders-screen .orders-heading-actions [data-slot=button] { min-height:38px }
+  .orders-screen .full-orders-table .col-amount { width:19% }
+  .orders-screen .full-orders-table .col-project { width:14% }
+  .orders-screen .full-orders-table .order-amount[data-precise] .index-quantity { font-size:11px; letter-spacing:-.3px }
+}
+@media(max-width:1099px) {
+  .orders-screen .compact-order-top:has([data-precise]) { flex-wrap:wrap; gap:5px 10px }
+  .orders-screen .compact-order-top:has([data-precise]) .compact-project-name { flex:1 0 96px }
+  .orders-screen .compact-order-top .order-amount[data-precise] { font-size:15px; letter-spacing:-.3px; margin-inline-start:auto }
+  .orders-screen .compact-order-top .order-amount { justify-content:flex-start }
+}
+
+/* Browse the same bounded set at either end of a page. */
+.payment-ui-review .review-results h2 { scroll-margin-top:100px }
+.payment-ui-review .review-results .transfer-pages { padding:12px 0 0; font-size:13px }
+.payment-ui-review .review-results .transfer-pages[data-review-pages=top] { padding:0; border:0 }
+.payment-ui-review .review-form .payment-offer-review-mode { align-self:center }
+.payment-ui-review .review-form .payment-offer-review-mode button { min-height:38px }
+@media(max-width:799px) {
+  .payment-ui-review .review-results .transfer-pages button { min-width:42px; min-height:42px }
+}
+@media(max-width:359px) {
+  .payment-ui-review .review-results .transfer-pages>div { gap:6px }
+}
+
+/* A short summary with the exact list available on request. */
+.manual-result-facts .link-methods summary {
+  display:flex; align-items:center; gap:5px; justify-content:flex-end;
+  cursor:pointer; font-weight:500; min-height:30px;
+}
+.link-methods summary::-webkit-details-marker { display:none }
+.link-methods[open] summary svg { transform:rotate(180deg) }
+.manual-result-facts .link-methods ul { display:grid; gap:9px; margin-top:8px }
+.manual-result-facts .link-methods li { display:flex; align-items:center; gap:6px }
+.manual-result-facts .link-methods li img { border-radius:50% }
+.manual-result-facts .link-methods li span { margin-inline-start:auto; padding-left:12px; color:var(--muted-foreground) }
+.manual-screen .manual-link-copy button { min-height:40px }
+.manual-screen .manual-link-copy input:not(:focus) { text-overflow:ellipsis }
+.manual-screen .manual-link-copy { align-items:stretch }
+.manual-screen .manual-copy-feedback:empty { display:none }
+@media(max-width:799px) {
+  .manual-screen .manual-link-copy button { min-height:44px }
+  .manual-result-facts .link-methods summary { min-height:38px }
+  .manual-result-facts .link-methods[open] ul { margin-block:8px 14px }
+}
+.manual-result-facts>div:has(.link-methods[open]) {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  align-items:baseline;
+}
+.manual-result-facts>div:has(.link-methods[open]) > * { grid-area:1/1 }
+.manual-result-facts>div:has(.link-methods[open]) dt { pointer-events:none; max-width:40% }
+.manual-result-facts:has(.link-methods[open]) .link-methods { width:100% }
+.manual-result-facts .link-methods[open] summary { padding-inline-start:40% }
+@media(min-width:800px) {
+  .manual-screen .link-methods ul { grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:32px; margin-block:12px }
+}

@@ -1,0 +1,62 @@
+/* Programmatic heading focus stays available to assistive technology without a decorative rectangle.
+   Do not suppress focus on any interactive control or keyboard skip link. */
+:is(h1,h2,h3,h4,h5,h6)[tabindex="-1"]:focus{outline:none!important;box-shadow:none!important}
+.project-configuration-webhook-locked{display:none}
+.project-configuration-tg-readonly{padding:12px;display:grid;gap:8px;border:1px solid var(--border);border-radius:8px;background:var(--muted)}
+.project-configuration-tg-readonly>p{font-size:13px;line-height:1.45;margin:0}
+.project-configuration-tg-readonly>button{justify-self:start}
+@media(max-width:799px){
+ /* Give setup submit its own breathing room. */
+ .access-setup .login-form>button[type="submit"]{margin-top:10px}
+ /* Two balanced secondary controls, primary action on its own full row. */
+ .orders-heading .orders-heading-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:8px;align-items:stretch}
+ .orders-heading .orders-heading-actions>button{width:100%;min-width:0;max-width:none;min-height:42px;height:auto;padding:8px;white-space:normal;overflow-wrap:normal;font-size:12px;line-height:1.3;text-align:center;justify-content:center}
+ .orders-heading .orders-heading-actions>button>svg{flex:none;width:14px}
+ .orders-heading .orders-heading-actions>.period-trigger>span{white-space:normal;overflow-wrap:normal}
+ .orders-heading .orders-heading-actions>[data-create-link]{grid-column:1/-1}
+ /* Status text gets the full row instead of two cramped columns. */
+ .order-detail-order .payment-payment-facts{grid-template-columns:minmax(0,1fr);gap:8px}
+ .order-detail-order .payment-payment-facts>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:center;gap:10px;min-height:0;padding:11px 12px}
+ .order-detail-order .payment-payment-facts strong{font-size:13px;justify-self:end;justify-content:flex-end;text-align:right;gap:5px;overflow-wrap:normal}
+ .order-detail-order .payment-payment-facts strong>span{overflow-wrap:normal;word-break:normal}
+ .order-detail-order .payment-payment-facts strong>svg{width:14px;height:14px;flex:none}
+ /* Project issue switches are kept separate from source/old invoice status. */
+ .project-configuration-method-toggle{display:flex;justify-content:flex-end;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;max-width:100%}
+ .project-configuration-switch-row{display:flex;align-items:center;min-height:34px}
+ .project-configuration-method-toggle .nr-switch{position:relative;min-width:42px;width:42px;height:24px;min-height:24px;flex:none;display:flex;align-items:center;padding:3px;border:1px solid var(--border);border-radius:999px;background:var(--muted);cursor:pointer}
+ .project-configuration-method-toggle .nr-switch>span{position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--muted-foreground);transform:none}
+ .project-configuration-method-toggle .nr-switch[aria-checked=true]{background:var(--success-foreground)}
+ .project-configuration-method-toggle .nr-switch[aria-checked=true]>span{left:21px;background:var(--background)}
+ .project-configuration-method-toggle .nr-switch:disabled{opacity:.48;cursor:not-allowed}
+ .project-configuration-method-toggle .nr-switch:focus-visible{outline:2px solid var(--ring);outline-offset:3px}
+ .project-configuration-usdc-consent{flex-basis:100%;font-size:12px;white-space:normal}
+ /* The endpoint scrolls inside its own field; status and revoke form one line. */
+ .payment-details-webhook-destination>code{display:block;white-space:nowrap;overflow-x:auto;overflow-y:hidden;overflow-wrap:normal;word-break:normal;max-width:100%;min-width:0;padding-bottom:4px;scrollbar-width:thin}
+ .pricing-key-card.integration-settings-key>header{display:grid;grid-template-columns:20px minmax(0,1fr) auto;align-items:center;gap:8px}
+ .pricing-key-card.integration-settings-key .project-security-key-title{grid-column:2/-1;grid-row:1}
+ .pricing-key-card.integration-settings-key .integration-settings-key-status{grid-column:2;grid-row:2;align-self:center}
+ .pricing-key-card.integration-settings-key [data-revoke-key]{grid-column:3;grid-row:2;justify-self:end;align-self:center}
+ .pricing-webhook-card[data-project-configuration-locked=true]>[data-edit-callback]{display:none}
+ .pricing-webhook-card[data-project-configuration-locked=true]>.project-configuration-webhook-locked{display:block;padding:14px 18px;font-size:13px;line-height:1.45;color:var(--muted-foreground)}
+ /* Compact header and body, keep conflict warning and reload. */
+ [data-access-rate="project"] .pricing-rate-editor>header{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:7px;padding:12px 14px;align-items:center}
+ [data-access-rate="project"] .pricing-rate-icon{width:28px;height:28px}
+ [data-access-rate="project"] .pricing-rate-editor h3{font-size:14px;line-height:1.25}
+ [data-access-rate="project"] .pricing-rate-state{margin:0;max-width:108px;white-space:normal;font-size:11px;line-height:1.25;padding:3px 6px;text-align:center}
+ [data-access-rate="project"] .pricing-rate-body{padding:14px;gap:16px}
+ [data-access-rate="project"] .pricing-rate-editor>footer{padding:10px 14px}
+ /* Discoverable server-side network configuration, not a fake API editor. */
+ .project-configuration-source-config{width:100%;justify-content:space-between;min-height:38px}
+ .project-configuration-source-info{display:grid;gap:14px;padding:4px 0 0}
+ .project-configuration-source-info dl{display:grid;gap:10px;margin:0}
+ .project-configuration-source-info dl>div{display:flex;justify-content:space-between;gap:12px}
+ .project-configuration-source-info dd{margin:0;text-align:right;font-weight:550}
+ .project-configuration-source-info p{line-height:1.5;font-size:13px}
+}
+@media(max-width:359px){
+ .orders-heading .orders-heading-actions>button{font-size:11px;padding:7px 5px;gap:5px}
+ .order-detail-order .payment-payment-facts>div{grid-template-columns:1fr;gap:5px}
+ .order-detail-order .payment-payment-facts strong{justify-self:start;text-align:left;justify-content:flex-start}
+ [data-access-rate="project"] .pricing-rate-editor>header{gap:5px;padding:10px}
+ [data-access-rate="project"] .pricing-rate-state{max-width:90px;font-size:10px}
+}

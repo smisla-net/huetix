@@ -1,0 +1,35 @@
+{
+  "shared": {
+    "project": "prj_a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+    "trade": "SynthCallback00001",
+    "external": "Récépissé &订单=一<2>",
+    "key_ref": "project-callback",
+    "key_version": "7",
+    "destination": "https://shop-a.example/paid",
+    "secret": "fixture-only-callback-key-A-Zero-2026"
+  },
+  "cases": [
+    {
+      "id": "bsc-bnb-quantum",
+      "profile": "epusdt-bsc-bnb-v1",
+      "inputs": {
+        "method": "bsc.bnb",
+        "saved_price": "12.30",
+        "saved_actual": "0.01234567",
+        "raw": "12345670000000000",
+        "recipient": "0x3131313131313131313131313131313131313131",
+        "txid": "0x5454545454545454545454545454545454545454545454545454545454545454",
+        "secret": "fixture-only-callback-key-A-Zero-2026",
+        "locked_usd": "12.3"
+      },
+      "delivery": {
+        "destination": "https://shop-a.example/paid",
+        "key_version": "7",
+        "project": "prj_a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "trade": "SynthCallback00001",
+        "key_ref": "project-callback"
+      },
+      "wire": "{\"actual_amount\":\"0.01234567\",\"actual_amount_raw\":\"12345670000000000\",\"amount\":12.3,\"block_transaction_id\":\"0x5454545454545454545454545454545454545454545454545454545454545454\",\"chain_id\":56,\"crypto\":\"BNB\",\"decimals\":18,\"event_id\":\"bsc.bnb:56:0x5454545454545454545454545454545454545454545454545454545454545454\",\"network\":\"bsc\",\"order_id\":\"Récépissé \\u0026订单=一\\u003c2\\u003e\",\"signature\":\"22bea4bd701a6c4d2f1938e3eb639c26\",\"status\":2,\"token\":\"0x3131313131313131313131313131313131313131\",\"trade_id\":\"SynthCallback00001\",\"trade_type\":\"bsc.bnb\"}"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+The 30 original circular SVGs are from [HatScripts/circle-flags](https://github.com/HatScripts/circle-flags/tree/0f94d537e974943ed747e05f9f2c97b4320f85b4/flags), revision 0f94d537e974943ed747e05f9f2c97b4320f85b4. The MIT license is included in this directory. Files ship with the offline design, with no requests to a third party.

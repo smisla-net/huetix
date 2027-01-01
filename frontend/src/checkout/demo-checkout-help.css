@@ -1,0 +1,30 @@
+.checkout-page .checkout-field-note{
+ color:var(--muted-foreground);
+ font-size:12px;
+ line-height:1.4;
+}
+.checkout-page .checkout-qr-caption{
+ text-align:center;
+ margin-block:6px 12px;
+}
+.demo-checkout-help .inbox-thread-name [data-slot=dialog-title]{
+ font-size:14px;
+ line-height:1.4;
+}
+.demo-checkout-help .inbox-thread-name [data-slot=dialog-description],
+.demo-checkout-speaker{
+ color:var(--muted-foreground);
+ font-size:12px;
+ line-height:1.4;
+}
+/* A two-message example does not need the live transcript's fixed height. */
+.support-chat-popup.demo-checkout-help .support-conversation:has(.support-transcript){
+ height:auto;
+}
+.support-chat-popup.demo-checkout-help .support-conversation .demo-checkout-transcript{
+ padding-block:18px calc(20px + env(safe-area-inset-bottom));
+ min-height:0;
+}
+.demo-checkout-transcript .demo-checkout-speaker{
+ margin-top:4px;
+}

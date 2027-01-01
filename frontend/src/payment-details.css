@@ -1,0 +1,48 @@
+.detail-group,.detail-group-panel,.detail-group-fields,.detail-group-rows{display:grid;min-width:0;gap:10px;font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+.detail-group,.detail-group-panel{border-top:1px solid var(--border);padding-block:14px 4px}
+.detail-group-panel{border:1px solid var(--border);border-radius:var(--radius-lg);padding:14px}
+.detail-group p,.detail-group-panel p,.detail-group-fields p,.detail-group small,.detail-group-panel small,.detail-group dt,.detail-group-panel dt{margin:0;color:var(--hx-secondary);font-size:12px;line-height:1.5}
+.detail-group :is(h3,h4),.detail-group-panel :is(h3,h4){font-size:14px;line-height:1.4;font-weight:600;margin:0}
+.detail-group .detail-group-heading,.detail-group-panel .detail-group-heading,.detail-group-heading{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:space-between;align-items:center}
+.detail-group-rows{margin:0;gap:7px}
+.detail-group-rows>div{display:flex;align-items:baseline;justify-content:space-between;gap:2px 14px;flex-wrap:wrap}
+.detail-group-rows dd{font-weight:500;margin:0 0 0 auto;font-variant-numeric:tabular-nums;text-align:end;min-width:0;max-width:100%}
+.detail-group-fields{grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))}
+.rates-edit .detail-group-fields{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+.rates-edit .payment-details-rate-sidebar:has([data-latest-auto])>.pricing-rate-preview{flex:0 0 auto}
+@media(max-width:365px){.rates-edit .detail-group-fields{grid-template-columns:1fr}}
+.detail-group-fields label{display:grid;gap:5px;min-width:0;font-weight:500;font-size:12px}
+.detail-group-fields input{min-width:0;width:100%;font-variant-numeric:tabular-nums}
+.detail-group [role=alert],.detail-group-panel [role=alert],.detail-group [data-warning=true],.detail-group-panel [data-warning=true]{color:var(--warning-foreground)}
+.detail-group :is(button,[data-slot=button]),.detail-group-panel [data-slot=button]{white-space:normal;height:auto;min-width:0;max-width:100%;line-height:1.3;min-height:32px}
+.detail-group-heading [data-slot=button]{flex-shrink:0}
+.detail-group details summary,.detail-group-panel summary{cursor:pointer;font-weight:500}
+.detail-group details[open]>summary,.detail-group-panel[open]>summary{margin-bottom:12px}
+.detail-group-history{display:grid;gap:0;min-width:0;overflow:auto;max-height:min(49dvh,480px)}
+.detail-group-history article{display:grid;gap:5px;padding:10px 0;border-bottom:1px solid var(--border)}
+.detail-group-history code{white-space:normal;overflow-wrap:anywhere;font-size:12px}
+.detail-group-history [data-active=true]{color:var(--success-foreground)}
+.detail-group-result{display:grid;gap:8px;background:var(--muted);padding:12px;border-radius:var(--radius-md)}
+.detail-group-result strong{font-variant-numeric:tabular-nums}
+.detail-group .detail-group-result>p,.detail-group-panel .detail-group-result>p{color:var(--foreground)}
+.detail-group .detail-group-stack{display:grid;gap:3px}
+.detail-group-access{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px}
+.detail-group-access span{display:flex;gap:4px;align-items:center}
+.detail-group-access svg{flex:none}
+.detail-group-error{color:var(--destructive-foreground);font-size:13px}
+@media(max-width:420px){
+ .detail-group-panel{padding:10px}
+ .detail-group-fields{grid-template-columns:1fr}
+ .detail-group-rows dd{margin-left:0;text-align:start}
+ .detail-group-rows>div{display:grid;gap:2px}
+}
+
+.detail-group-history:focus-visible{outline:1px solid var(--border);outline-offset:4px;border-radius:4px}
+.detail-group-history article code{font-size:11px;letter-spacing:-.15px}
+.detail-group-address-body{display:grid;gap:14px;min-width:0;overflow-wrap:anywhere;font-size:13px}
+.detail-group-address-body .detail-group-history{max-height:min(44dvh,440px)}
+.detail-group-address-body [data-active=true],.detail-group-address-body [data-format-result=true]{color:var(--success-foreground)}
+.detail-group-address-body [data-active=false]{color:var(--muted-foreground)}
+.detail-group-address-body [data-format-result=false]{color:var(--warning-foreground)}
+.legacy-order-enrollment :is([data-show-format],[data-recipient-history]){width:100%;min-height:38px}
+@media(max-width:799px){.legacy-order-enrollment :is([data-show-format],[data-recipient-history]){min-height:44px}}

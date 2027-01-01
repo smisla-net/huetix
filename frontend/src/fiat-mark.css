@@ -1,0 +1,8 @@
+.choice-select-options>button>img.overview-fiat-mark{
+ display:block;
+ width:24px;height:24px;min-width:24px;flex:none;
+ border-radius:50%;border:0;
+ background:none;
+ outline:1px solid color-mix(in srgb,var(--foreground) 10%,transparent);
+ outline-offset:-1px;
+}

@@ -1,0 +1,85 @@
+{
+  "shared": {
+    "project": "prj_a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+    "trade": "SynthCallback00001",
+    "external": "Récépissé &订单=一<2>",
+    "key_ref": "project-callback",
+    "key_version": "7",
+    "destination": "https://shop-a.example/paid",
+    "secret": "fixture-only-callback-key-A-Zero-2026"
+  },
+  "cases": [
+    {
+      "id": "huetix-paid-v2-RUB",
+      "profile": "huetix-paid-v2",
+      "inputs": {
+        "method": "usdt.bep20",
+        "fiat": "RUB",
+        "fiat_price": "1200.00",
+        "minor": "120000",
+        "scale": 2,
+        "recipient": "0x3131313131313131313131313131313131313131",
+        "saved_actual": "12.30",
+        "raw": "12300000000000000000",
+        "txid": "0x6666666666666666666666666666666666666666666666666666666666666666",
+        "ordinal": 0
+      },
+      "delivery": {
+        "destination": "https://shop-a.example/paid",
+        "key_version": "7",
+        "project": "prj_a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "trade": "SynthCallback00001",
+        "key_ref": "project-callback-fixed-fiat-v2"
+      },
+      "wire": "{\"profile\":\"huetix-paid-v2\",\"payload\":\"eyJldmVudF9pZCI6IjcwNzNjNzEzZTcyNjMwNTE4OGI4NjcwNGUzODk1ZTVhNzVjYTMyODQ2MmQyZjJlOTlmM2MwNmIzZjY1YTcwNWUiLCJwcm9qZWN0X2lkIjoicHJqX2ExYTFhMWExYTFhMWExYTFhMWExYTFhMWExYTFhMWExIiwidHJhZGVfaWQiOiJTeW50aENhbGxiYWNrMDAwMDEiLCJleHRlcm5hbF9vcmRlcl9pZCI6IlLDqWPDqXBpc3PDqSBcdTAwMjborqLljZU95LiAXHUwMDNjMlx1MDAzZSIsImZpYXQiOiJSVUIiLCJvcmlnaW5hbF9hbW91bnQiOiIxMjAwLjAwIiwib3JpZ2luYWxfbWlub3IiOiIxMjAwMDAiLCJvcmlnaW5hbF9zY2FsZSI6MiwidHJhZGVfdHlwZSI6InVzZHQuYmVwMjAiLCJjaGFpbl9pZCI6NTYsInRva2VuX2NvbnRyYWN0IjoiMHg1NWQzOTgzMjZmOTkwNTlmZjc3NTQ4NTI0Njk5OTAyN2IzMTk3OTU1IiwiYXNzZXQiOiJVU0RUIiwiYXNzZXRfZGVjaW1hbHMiOjE4LCJyZWNpcGllbnQiOiIweDMxMzEzMTMxMzEzMTMxMzEzMTMxMzEzMTMxMzEzMTMxMzEzMTMxMzEiLCJhY3R1YWxfYW1vdW50IjoiMTIuMzAiLCJhY3R1YWxfYW1vdW50X3JhdyI6IjEyMzAwMDAwMDAwMDAwMDAwMDAwIiwidHhfaGFzaCI6IjB4NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NiIsInJlY2VpcHRfbG9nX29yZGluYWwiOjAsImtleV92ZXJzaW9uIjoiNyJ9\",\"signature\":\"a974ab51a56686044d10804ae1bc84fcaf7d624604c56deadbd511a075574608\"}"
+    },
+    {
+      "id": "huetix-paid-v3-JPY",
+      "profile": "huetix-paid-v3",
+      "inputs": {
+        "method": "usdt.bep20",
+        "fiat": "JPY",
+        "fiat_price": "320",
+        "minor": "320",
+        "scale": 0,
+        "recipient": "0x3131313131313131313131313131313131313131",
+        "saved_actual": "12.30",
+        "raw": "12300000000000000000",
+        "txid": "0x6767676767676767676767676767676767676767676767676767676767676767",
+        "ordinal": 0
+      },
+      "delivery": {
+        "destination": "https://shop-a.example/paid",
+        "key_version": "7",
+        "project": "prj_a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "trade": "SynthCallback00001",
+        "key_ref": "project-callback-manual-fiat-v3"
+      },
+      "wire": "{\"profile\":\"huetix-paid-v3\",\"payload\":\"eyJldmVudF9pZCI6ImJhY2YxOGNmMzhiYzk5ZDlmNWJhNzdmZGI1Mjk3MmQzZjRhZWIxMjFlNTk1NjI0MjM5YjBhZDg1OGI1N2IzZDIiLCJwcm9qZWN0X2lkIjoicHJqX2ExYTFhMWExYTFhMWExYTFhMWExYTFhMWExYTFhMWExIiwidHJhZGVfaWQiOiJTeW50aENhbGxiYWNrMDAwMDEiLCJleHRlcm5hbF9vcmRlcl9pZCI6IlLDqWPDqXBpc3PDqSBcdTAwMjborqLljZU95LiAXHUwMDNjMlx1MDAzZSIsImZpYXQiOiJKUFkiLCJvcmlnaW5hbF9hbW91bnQiOiIzMjAiLCJvcmlnaW5hbF9taW5vciI6IjMyMCIsIm9yaWdpbmFsX3NjYWxlIjowLCJ0cmFkZV90eXBlIjoidXNkdC5iZXAyMCIsImNoYWluX2lkIjo1NiwidG9rZW5fY29udHJhY3QiOiIweDU1ZDM5ODMyNmY5OTA1OWZmNzc1NDg1MjQ2OTk5MDI3YjMxOTc5NTUiLCJhc3NldCI6IlVTRFQiLCJhc3NldF9kZWNpbWFscyI6MTgsInJlY2lwaWVudCI6IjB4MzEzMTMxMzEzMTMxMzEzMTMxMzEzMTMxMzEzMTMxMzEzMTMxMzEzMSIsImFjdHVhbF9hbW91bnQiOiIxMi4zMCIsImFjdHVhbF9hbW91bnRfcmF3IjoiMTIzMDAwMDAwMDAwMDAwMDAwMDAiLCJ0eF9oYXNoIjoiMHg2NzY3Njc2NzY3Njc2NzY3Njc2NzY3Njc2NzY3Njc2NzY3Njc2NzY3Njc2NzY3Njc2NzY3Njc2NzY3Njc2NzY3IiwicmVjZWlwdF9sb2dfb3JkaW5hbCI6MCwia2V5X3ZlcnNpb24iOiI3In0\",\"signature\":\"d3ee2fce83e8c06c0fedbd68c2df78e61d5a29b7dc57e0a56806419d8eccf350\"}"
+    },
+    {
+      "id": "huetix-paid-v3-KWD",
+      "profile": "huetix-paid-v3",
+      "inputs": {
+        "method": "usdt.bep20",
+        "fiat": "KWD",
+        "fiat_price": "12.300",
+        "minor": "12300",
+        "scale": 3,
+        "recipient": "0x3131313131313131313131313131313131313131",
+        "saved_actual": "12.30",
+        "raw": "12300000000000000000",
+        "txid": "0x6868686868686868686868686868686868686868686868686868686868686868",
+        "ordinal": 0
+      },
+      "delivery": {
+        "destination": "https://shop-a.example/paid",
+        "key_version": "7",
+        "project": "prj_a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "trade": "SynthCallback00001",
+        "key_ref": "project-callback-manual-fiat-v3"
+      },
+      "wire": "{\"profile\":\"huetix-paid-v3\",\"payload\":\"eyJldmVudF9pZCI6IjgzMWIwM2M3ZmQzODA4NWYyOWFhZTA0YTY2OThkNDYzYmNhNTU5MGU0ZjU5NWRlYTZiYjUyNzY0ZTYzY2M0NTkiLCJwcm9qZWN0X2lkIjoicHJqX2ExYTFhMWExYTFhMWExYTFhMWExYTFhMWExYTFhMWExIiwidHJhZGVfaWQiOiJTeW50aENhbGxiYWNrMDAwMDEiLCJleHRlcm5hbF9vcmRlcl9pZCI6IlLDqWPDqXBpc3PDqSBcdTAwMjborqLljZU95LiAXHUwMDNjMlx1MDAzZSIsImZpYXQiOiJLV0QiLCJvcmlnaW5hbF9hbW91bnQiOiIxMi4zMDAiLCJvcmlnaW5hbF9taW5vciI6IjEyMzAwIiwib3JpZ2luYWxfc2NhbGUiOjMsInRyYWRlX3R5cGUiOiJ1c2R0LmJlcDIwIiwiY2hhaW5faWQiOjU2LCJ0b2tlbl9jb250cmFjdCI6IjB4NTVkMzk4MzI2Zjk5MDU5ZmY3NzU0ODUyNDY5OTkwMjdiMzE5Nzk1NSIsImFzc2V0IjoiVVNEVCIsImFzc2V0X2RlY2ltYWxzIjoxOCwicmVjaXBpZW50IjoiMHgzMTMxMzEzMTMxMzEzMTMxMzEzMTMxMzEzMTMxMzEzMTMxMzEzMTMxIiwiYWN0dWFsX2Ftb3VudCI6IjEyLjMwIiwiYWN0dWFsX2Ftb3VudF9yYXciOiIxMjMwMDAwMDAwMDAwMDAwMDAwMCIsInR4X2hhc2giOiIweDY4Njg2ODY4Njg2ODY4Njg2ODY4Njg2ODY4Njg2ODY4Njg2ODY4Njg2ODY4Njg2ODY4Njg2ODY4Njg2ODY4NjgiLCJyZWNlaXB0X2xvZ19vcmRpbmFsIjowLCJrZXlfdmVyc2lvbiI6IjcifQ\",\"signature\":\"82ce453470804b130c904becd75f1395249184a560f0d806ec455d0020b86571\"}"
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+.rates-workspace{min-width:0;display:grid;gap:14px}.rates-heading,.rates-page,.rates-selection{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.rates-heading h2{font-size:17px;font-weight:650;margin:0}.rates-card{min-width:0;display:grid;gap:12px;padding:14px}.rates-tabs{display:flex;flex-wrap:wrap;gap:5px}.rates-filters{display:grid;grid-template-columns:minmax(160px,2fr) minmax(112px,1fr) minmax(150px,1fr);align-items:end;gap:10px}.rates-search{position:relative;min-width:0}.rates-search svg{position:absolute;top:50%;transform:translateY(-50%);left:10px;color:var(--muted-foreground);pointer-events:none}.rates-search input{padding-left:32px}.rates-selection{justify-content:flex-start}.rates-grid{display:grid;min-width:0}.rates-row{display:grid;grid-template-columns:30px minmax(130px,1.3fr) minmax(125px,1fr) minmax(100px,1fr) 30px;align-items:center;gap:8px;border-top:1px solid var(--border);min-height:54px;font-size:13px;padding:7px 2px}.rates-row input,.rates-check input{width:17px;height:17px;accent-color:var(--foreground);vertical-align:middle}.rates-row>span{min-width:0;overflow-wrap:anywhere}.rates-table-head{color:var(--muted-foreground);min-height:34px;font-size:12px}.rates-pair{display:flex;align-items:center;min-width:0;gap:8px}.rates-pair small,.rates-rule small{display:block;font-size:12px;color:var(--muted-foreground)}.rates-price{text-align:right;font-variant-numeric:tabular-nums}.rates-table-head span:nth-child(4){text-align:right}.rates-page>div{display:flex;gap:8px}.rates-page{color:var(--muted-foreground);border-top:1px solid var(--border);padding-top:12px;font-size:13px}.rates-empty{padding:14px 0;text-align:center}.rates-edit{max-width:min(920px,calc(100vw - 28px));max-height:min(92dvh,860px);overflow:auto}.rates-edit .pricing-rate-grid{margin-top:14px}.rates-batch{display:grid;gap:12px;max-height:90dvh;overflow:auto}.rates-batch label,.rates-dates{display:grid;gap:7px}.rates-dates{grid-template-columns:repeat(2,minmax(0,1fr))}.rates-batch .rates-check{display:flex;align-items:center;gap:8px}.rates-batch ul{max-height:110px;overflow:auto;margin-top:6px}.rates-batch li{padding:4px 0;border-bottom:1px solid var(--border)}
+@media(max-width:640px){.rates-card{padding:10px}.rates-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.rates-search{grid-column:1/-1}.rates-row{grid-template-columns:22px minmax(0,1fr) minmax(70px,.7fr) 27px;gap:5px}.rates-row .rates-pair{grid-column:2;grid-row:1}.rates-row .rates-rule{grid-column:2;grid-row:2;margin-left:28px}.rates-row .rates-price{grid-column:3;grid-row:1/3}.rates-row button{grid-column:4;grid-row:1/3}.rates-table-head{display:none}.rates-rule small{display:none}.rates-row button{min-height:38px}.rates-edit .pricing-rate-grid,.rates-dates{grid-template-columns:1fr}.rates-pair small{font-size:11px}.rates-row{padding-block:10px}}
+.rates-filters>.choice-select{min-width:0;max-width:100%}.rates-filters .choice-select-trigger{min-width:0;max-width:100%}.rates-filters .choice-select-trigger>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rates-edit [data-slot=input]{min-width:0}
+@media(max-width:430px){.rates-edit{width:calc(100vw - 28px);padding:12px}.rates-edit .payment-details-rate-grid{grid-template-columns:minmax(0,1fr)}.rates-edit .pricing-rate-body,.rates-edit .pricing-rate-preview{padding-inline:12px}.rates-edit .pricing-adjust-field,.rates-edit .pricing-rate-dates{min-width:0}.rates-edit .pricing-rate-modes{min-width:0;grid-template-columns:repeat(2,minmax(0,1fr))}.rates-edit .pricing-rate-state{white-space:normal}.rates-edit .pricing-rate-grid *{max-width:100%}}
+@media(max-width:1099px){.installation-pane .rates-heading{display:none}}
+@media(max-width:520px){.rates-tabs>button{font-size:12.5px;padding-inline:9px;min-height:34px}.rates-row .rates-rule strong{font-weight:500}}
+
+/* Matching heights for Huetix input wrappers and single-line trigger buttons. */
+.rates-card { padding:20px; gap:16px }
+.rates-search { display:grid; gap:8px }
+.rates-query { position:relative; display:flex; min-width:0 }
+.rates-query svg { z-index:1 }
+.rates-filters { --filter-height:40px; grid-template-columns:minmax(0,1.6fr) repeat(2,minmax(0,1fr)); gap:12px }
+.rates-filters .choice-select { grid-template-columns:minmax(0,1fr) }
+.rates-filters :is(.choice-select-trigger,[data-slot=input-control]) { height:var(--filter-height); min-height:var(--filter-height); padding-block:0 }
+.rates-filters input { height:100% }
+.rates-filters .choice-select-trigger>span:not(.overview-fiat-mark) { display:block }
+.rates-edit, .rates-batch { padding:22px; max-height:calc(100dvh - 40px); overscroll-behavior:contain; scrollbar-gutter:auto }
+.rates-edit { width:min(960px,calc(100vw - 32px)); max-width:100% }
+:is(.rates-edit,.rates-batch) > [data-slot=dialog-title] { padding-right:26px; line-height:1.32; font-size:18px; font-weight:600 }
+.rates-edit .pricing-rate-grid { margin-top:20px; gap:16px; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) }
+.rates-edit .pricing-rate-body { gap:18px }
+.rates-edit .pricing-rate-preview { padding:20px; gap:16px }
+.rates-edit .pricing-rate-preview label [data-slot=input-control] { min-width:0 }
+.rates-edit .pricing-rate-preview .pricing-rate-result { container-type:inline-size; gap:6px }
+.rates-edit .pricing-rate-result strong { font-size:clamp(15px,7.8cqi,24px); font-variant-numeric:tabular-nums }
+.rates-edit .pricing-rate-result strong:has(span) { font-size:clamp(15px,7.6cqi,22px) }
+.rates-edit .pricing-rate-result strong span { font-size:14px; color:var(--muted-foreground); display:block; margin-top:4px }
+.rates-edit .pricing-rate-state { white-space:normal }
+.rates-edit .pricing-rate-icon { flex:none }
+.rates-edit .pricing-rate-dates, .rates-edit .pricing-rate-sources { min-width:0 }
+.rates-edit .pricing-rate-dates label, .rates-edit [data-slot=input-control], .rates-batch [data-slot=input-control], .rates-dates label { min-width:0; max-width:100% }
+.rates-edit .pricing-rate-modes button { line-height:1.3; overflow-wrap:anywhere }
+.rates-batch { gap:16px; grid-template-columns:minmax(0,1fr) }
+.rates-batch .choice-select-trigger { min-height:40px; padding-block:0 }
+.rates-batch [data-slot=input] { height:38px }
+.rates-batch label,.rates-batch details { font-size:14px }
+.rates-batch summary { cursor:pointer }
+.rates-batch .rates-selection { flex-direction:row-reverse; border-top:1px solid var(--border); padding-top:16px }
+.rates-batch .rates-selection button { min-height:40px }
+@media(max-width:820px) {
+ .rates-edit .pricing-rate-grid { grid-template-columns:minmax(0,1fr) }
+ .rates-edit .payment-details-rate-sidebar { display:contents }
+ .rates-edit .pricing-rate-preview { order:3 }
+ .rates-edit .pricing-rate-dates { grid-template-columns:minmax(0,1fr) }
+}
+@media(max-width:640px) {
+ .rates-card { padding:14px; gap:14px }
+ .rates-filters { --filter-height:44px; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px }
+ .rates-search .pricing-field-label { display:none }
+ .rates-filters .choice-select-trigger { padding-inline:10px; font-size:14px; gap:6px }
+ .rates-tabs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px }
+ .rates-tabs>button { min-height:38px; font-size:13px; padding-inline:3px }
+ .rates-tabs:not(:has(button:nth-child(4))) { grid-template-columns:auto 1.2fr 1fr }
+ .rates-selection button { min-height:38px; flex:auto }
+ .rates-edit, .rates-batch { padding:14px; scrollbar-gutter:auto }
+ .rates-edit .pricing-rate-grid { margin-top:14px; gap:12px }
+ .rates-edit .pricing-rate-preview,.rates-edit .pricing-rate-body,.rates-edit .pricing-rate-editor>header,.rates-edit .pricing-rate-editor>footer { padding:14px }
+ .rates-edit .pricing-rate-state { font-size:11px; margin:0 }
+ .rates-edit .pricing-rate-editor>header { gap:8px }
+ .rates-edit .pricing-rate-editor h3 { font-size:14px }
+ .rates-edit .pricing-rate-modes button { font-size:12px; padding:6px 4px }
+ .rates-edit .pricing-rate-editor>footer button { width:100%; min-height:40px }
+ .rates-edit .pricing-rate-body { gap:14px }
+ .rates-dates { grid-template-columns:minmax(0,1fr) }
+}
+@media(max-width:375px) {
+ .rates-card { padding:10px }
+ .rates-tabs>button { font-size:12px }
+ .rates-filters .choice-select-trigger { padding-inline:7px; font-size:13px }
+}
+
+/* Quote and calculation stay paired. The final action applies to the entire pair. */
+.rates-edit .pricing-rate-grid { align-items:stretch }
+.rates-edit .pricing-rate-editor>header { padding:16px 20px }
+.rates-edit .pricing-rate-body { padding:20px; gap:16px }
+.rates-edit .pricing-live-quote { grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:6px 12px; padding:14px 16px }
+.rates-edit .pricing-live-quote :is(span,strong,time) { grid-column:1 }
+.rates-edit .pricing-live-quote>button { grid-area:1/2/4/3; align-self:center; height:36px; width:36px }
+.rates-edit .pricing-rate-preview { flex:1; align-content:start }
+.rates-edit .pricing-rate-modes button { font-size:13px }
+.rates-edit .rate-editor-actions { display:flex; grid-column:1/-1; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap; order:4; min-width:0 }
+.rate-editor-actions .payment-offer-rule-meta { margin:0; max-width:100%; min-width:0 }
+.rate-editor-actions .payment-offer-rule-meta[open] { flex:1 0 100% }
+.rate-editor-actions summary { cursor:pointer; padding-block:6px; font-size:13px }
+.rate-editor-actions>button { margin-left:auto; height:40px; min-width:120px }
+.rates-edit .pricing-amount,.rates-edit .pricing-live-quote strong { overflow-wrap:anywhere }
+.rates-edit .pricing-adjust-field>.choice-select>.choice-select-trigger { min-height:40px; padding-block:0 }
+.rates-edit .pricing-adjust-field>label { display:grid; gap:8px; min-width:0 }
+.rates-edit .pricing-adjust-field input { height:38px; font-size:16px }
+.rates-edit .pricing-rate-sources { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; padding-top:16px }
+.rates-edit .pricing-source-rank { display:none }
+.rates-edit .pricing-rate-sources :is(h4,p) { grid-column:1/-1 }
+.rates-edit .pricing-rate-sources select { width:100%; min-width:0 }
+.rates-edit .pricing-rate-dates input { height:38px; padding-inline:8px }
+.rates-edit .pricing-rate-dates label { gap:6px }
+.payment-offer-rate-compare .payment-offer-compare-row>.choice-select .choice-select-trigger { height:60px; min-height:60px; padding-block:6px }
+.payment-offer-rate-compare .payment-offer-compare-row>.choice-select small { text-overflow:ellipsis; white-space:nowrap; overflow:hidden }
+.payment-offer-rate-compare .payment-offer-compare-row>button { width:36px; height:36px; margin-bottom:12px }
+.payment-offer-rate-compare .payment-offer-compare-summary>strong { display:flex; align-items:center; gap:8px }
+.payment-offer-rate-compare .payment-offer-compare-summary { font-size:14px }
+.payment-offer-rate-compare .payment-offer-compare-summary time { line-height:1.5 }
+@media(min-width:821px) {
+ .rates-edit .pricing-rate-preview h3 { padding:0 20px 0; margin:-20px -20px 0; min-height:65px; border-bottom:1px solid var(--border); display:flex; align-items:center }
+ .rates-edit .pricing-rate-preview { gap:18px }
+ .rates-edit[data-scope=installation] .pricing-rate-modes { grid-template-columns:repeat(3,minmax(0,1fr)) }
+ .rates-edit .pricing-adjust-field { grid-template-columns:minmax(0,1.6fr) minmax(80px,1fr); align-items:end }
+ .rates-edit .pricing-adjust-field>span { grid-column:1/-1 }
+ .rates-edit .pricing-rate-dates { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+@media(max-width:820px) {
+ .rates-edit .pricing-rate-editor>header, .rates-edit .pricing-rate-body { padding:14px }
+ .rates-edit .pricing-rate-body { gap:12px }
+ .rates-edit .pricing-rate-preview { gap:12px }
+ .rates-edit .pricing-rate-modes button { font-size:12px }
+ .rates-edit .pricing-rate-preview>label>div { min-width:0 }
+ .rates-edit .pricing-rate-preview>label { min-width:0 }
+ .rates-edit .pricing-rate-preview input { height:40px; font-size:18px }
+ .rates-edit .pricing-live-quote>strong { font-size:16px }
+ .rates-edit .pricing-live-quote { padding:12px }
+}
+@media(max-width:520px) {
+ .rates-edit .rate-editor-actions { gap:8px }
+ .rate-editor-actions>button { width:100% }
+ .rates-edit .pricing-rate-sources { grid-template-columns:minmax(0,1fr) }
+ .rates-edit .pricing-rate-editor>header .pricing-rate-icon { display:none }
+ .rates-edit .pricing-rate-editor>header { justify-content:space-between }
+ .rates-edit .pricing-rate-state { max-width:45% }
+ .rates-heading [data-compare-rates] { font-size:13px; min-height:38px }
+ .payment-offer-rate-compare .nr-actions>button { flex:auto; min-height:40px }
+}
+
+.rates-edit .rate-network-short { display:none }
+@media(max-width:380px) {
+ .rates-edit .rate-network-short { display:inline }
+ .rates-edit .rate-network-name { display:none }
+ .rates-edit .pricing-inherited-rule { gap:4px }
+}
+
+@media(max-width:800px){
+ .rates-edit .payment-details-rate-grid:is([data-policy-review=FX06],[data-policy-review=FX07])>.pricing-rate-editor{order:-1}
+}
+.detail-group [data-slot=input-control],.detail-group-panel [data-slot=input-control]{width:100%;min-width:0}
+.rates-edit .pricing-rate-result strong{overflow-wrap:anywhere}

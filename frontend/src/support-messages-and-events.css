@@ -1,0 +1,106 @@
+.operations-meter,.operations-search,.operations-pager,.operations-event-switch{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
+.operations-meter,.operations-search,.operations-linked,.operations-pager,.operations-hint{font-size:12px;color:var(--muted-foreground);line-height:1.5;font-variant-numeric:tabular-nums}
+.operations-linked,.operations-search{padding:10px 14px}
+.operations-meter [data-too-long=true]{color:var(--destructive-foreground)}
+.operations-event-switch{justify-content:start;gap:4px}
+.operations-event-switch button{white-space:normal;text-align:start;height:auto;min-height:36px}
+.operations-delivery{display:grid;gap:10px}
+.operations-delivery dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 20px;font-size:13px}
+.operations-delivery dl>div{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.operations-delivery dl>div[data-count="0"]{color:var(--muted-foreground)}
+.operations-delivery dl[data-all=false]>div[data-count="0"]{display:none}
+.operations-event-total{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px}
+.operations-delivery dd{font-weight:600}
+.operations-workspace-delivery {
+ display:grid;gap:12px;margin-top:4px;padding-top:14px;border-top:1px solid var(--border);
+ min-width:0;overflow-wrap:anywhere;
+}
+.operations-workspace-delivery h3 { font-size:14px;font-weight:650 }
+.operations-channel-list { display:grid;gap:8px;margin:0;padding:0;list-style:none }
+.operations-channel-list li {
+ display:grid;gap:8px;padding:12px;border:1px solid var(--border);border-radius:var(--radius-lg);
+}
+.operations-channel-list h4 { font-size:13px;font-weight:650 }
+.operations-channel-list dl {
+ grid-template-columns:repeat(auto-fit,minmax(min(100%,7rem),1fr));gap:8px 12px;
+}
+.operations-channel-list dl>div { display:grid;gap:3px;min-width:0 }
+.operations-channel-list dt { color:var(--muted-foreground);font-size:12px }
+.operations-channel-list dd { font-variant-numeric:tabular-nums }
+.operations-flow{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;overflow-wrap:anywhere;font-size:13px}
+.operations-flow code,.operations-flow button{white-space:normal;overflow-wrap:anywhere}
+.operations-flow .support-actions>button{height:auto;min-height:38px}
+.operations-flow [data-slot=select-trigger]{width:100%;max-width:100%}
+.operations-flow .op-field{min-width:0}
+.operations-flow .op-field [data-slot=select-value]{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.operations-flow>p{line-height:1.55}
+.operations-group{border-top:1px solid var(--border);padding-top:12px}
+.operations-flow .support-field-grid>label{align-self:end}
+@media(max-width:580px){
+ .operations-delivery dl{grid-template-columns:minmax(0,1fr)}
+ .operations-channel-list dl>div {grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:8px}
+ .operations-channel-list dd {text-align:end}
+ .operations-flow .support-field-grid{grid-template-columns:minmax(0,1fr)}
+ .operations-event-switch button{min-height:42px}
+}
+.support-tool-card[data-telegram-receiver] .support-actions,.support-tool-card.operations-flow .support-actions{display:flex;flex-wrap:wrap;gap:8px}
+.support-tool-card[data-telegram-receiver] .support-actions>button,.support-tool-card.operations-flow .support-actions>button{width:auto;max-width:100%;white-space:normal}
+.support-tool-card.operations-flow .support-actions>code{overflow-wrap:anywhere;max-width:100%}
+.support-tool-card.operations-flow .support-actions>label{min-width:0;flex:1 1 180px}
+.support-tool-card.operations-flow .support-actions:has(label){align-items:end}
+.support-tool-card.operations-flow .support-actions:has(label)>button{min-height:40px}
+.operations-flow .support-command-result>button{max-width:100%;height:auto}
+.operations-pager>button{min-height:38px}
+.operations-pager{gap:6px}
+.operations-fields .support-setting-row{margin-block:-5px}
+.operations-meter>span:last-child{margin-inline-start:auto}
+.operations-notice{font-size:13px;line-height:1.45;color:var(--muted-foreground)}
+@media(max-width:580px){
+ .support-form-popup.project-tg-popup .operations-flow .support-actions{display:flex;flex-wrap:wrap}
+ .support-form-popup.project-tg-popup .operations-flow .support-actions>button{flex:1 0 auto;max-width:100%}
+ .operations-flow .support-actions>button:only-child,.support-tool-card[data-telegram-receiver] .support-actions>button{flex:auto}
+}
+.maintenance-options,.maintenance-counts,.maintenance-filter,.maintenance-copy,.maintenance-bot-heading,.maintenance-alert>strong,.maintenance-alert>[role=status]{display:flex;align-items:center;gap:8px}
+.maintenance-options{flex-wrap:wrap}
+.maintenance-support .support-setting-switch{display:flex;align-items:center;gap:12px;font-size:14px}
+.maintenance-support .support-setting-switch>button{margin-inline-start:auto;flex:none}
+.maintenance-support .support-setting-switch>svg{flex:none}
+.maintenance-options button{min-height:38px}
+.maintenance-filter{gap:3px;min-width:0}
+.maintenance-filter.wrap{flex-wrap:wrap}
+.maintenance-filter button{font-size:12px;padding:5px 8px;min-height:34px}
+.maintenance-chat .support-chat-identity{flex-wrap:wrap}
+.maintenance-chat .support-chat-identity .maintenance-filter{margin-inline-start:auto}
+.maintenance-chat .support-actions button{flex:1;max-width:100%}
+.maintenance-orders{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;max-height:min(320px,40dvh);overflow:auto;overscroll-behavior:contain}
+.maintenance-chat .maintenance-item{display:flex;text-align:start;justify-content:space-between;min-height:40px;height:auto;gap:8px;padding:8px 12px}
+.maintenance-chat .maintenance-item>span:first-child{flex:1}
+.maintenance-chat .maintenance-item>span:nth-child(2){font-variant-numeric:tabular-nums}
+.maintenance-chat .maintenance-item small,.maintenance-counts span{display:block;font-weight:400;color:var(--muted-foreground);font-size:12px}
+.maintenance-counts,.maintenance-copy{justify-content:space-between}
+.maintenance-counts{align-items:start;flex-wrap:wrap}
+.maintenance-counts strong{font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
+.tg-detail-events>.maintenance-alert{display:grid;gap:6px;padding:14px;background:var(--muted);border-radius:var(--radius-lg)}
+.tg-detail-events>.maintenance-alert [data-answered=true]{color:var(--hx-success,var(--foreground))}
+.tg-checkboxes{flex-wrap:wrap}
+@media(max-width:799px){
+ .support-section-tabs:has(button:nth-child(2):last-child){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .maintenance-options button{width:100%;min-height:42px;justify-content:start}
+ .maintenance-options button svg:last-child{margin-inline-start:auto}
+ .maintenance-filter button{min-height:38px}
+ .maintenance-menu button{padding-inline:5px}
+}
+@media(max-width:380px){
+ .maintenance-filter.wrap>button{flex:1 1 29%;padding-inline:3px}
+}
+.bot-summary .hx-webhook-origin{min-width:0;overflow-wrap:anywhere}
+.bot-editor .operations-flow>label{display:grid;min-width:0;gap:6px}
+.bot-editor .operations-flow .op-field>span:not([data-slot]){color:inherit;font:inherit}
+.bot-editor .operations-flow :is([data-slot=select-trigger],input){width:100%;min-width:0;font-size:14px;font-weight:400}
+/* Preserve the host as one piece when the second column is too narrow. */
+[data-telegram-receiver] .integration-settings-facts>div:has(.hx-webhook-origin){
+ display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px
+}
+[data-telegram-receiver] .integration-settings-facts dd.hx-webhook-origin{
+ flex:0 1 auto;max-width:100%;margin-inline-start:auto
+}

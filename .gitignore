@@ -1,0 +1,32 @@
+tmp
+.air.toml
+.DS_Store
+.env
+.idea
+conf.toml
+dist/
+static/secure
+*.log
+
+# Local databases, credentials and build outputs
+.env.*
+!.env.example
+*.sqlite
+*.sqlite3
+*.db
+*.db-wal
+*.db-shm
+*.pem
+*.key
+.aws/
+__pycache__/
+node_modules/
+/build/
+.venv/
+coverage.out
+*.test
+*.dump
+
+# Owner credential files, including interrupted writes
+huetix-owner.env
+.huetix-owner-[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]

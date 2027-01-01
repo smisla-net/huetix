@@ -1,0 +1,571 @@
+/* Owner Overview and the Audience and Security panes in installation settings. */
+.workspace-feature-icon {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: none;
+  color: var(--muted-foreground);
+  background: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.hx-overview.owner-overview-layout {
+  container-type: inline-size;
+}
+
+.hx-overview.owner-overview-layout .overview-top-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(17.5rem, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.hx-overview.owner-overview-layout .overview-top-grid > :is(.overview-receipts-panel, .overview-current-panel) {
+  align-self: stretch;
+  min-width: 0;
+  padding: clamp(14px, 2cqw, 22px);
+  gap: 14px;
+}
+
+.owner-overview-layout :is(.overview-receipts-panel, .overview-current-panel) > .section-heading {
+  min-height: 32px;
+  margin: 0;
+}
+
+.owner-overview-layout .section-heading > svg {
+  color: var(--muted-foreground);
+}
+
+.owner-overview-layout .overview-receipts-panel .receipt-summary {
+  flex-wrap: wrap;
+  gap: 12px 20px;
+}
+
+.owner-overview-layout .receipt-summary > div,
+.owner-overview-layout .overview-receipts-panel .receipt-total strong {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.owner-overview-layout .overview-receipts-panel .receipt-total {
+  flex-wrap: wrap;
+  white-space: normal;
+}
+
+.owner-overview-layout .overview-receipts-panel .receipt-summary .paid-stat {
+  flex: 0 1 auto;
+  margin: 0 0 0 auto;
+}
+
+.owner-overview-layout .overview-current-panel-body {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  align-content: start;
+}
+
+.owner-overview-layout .overview-current-idle {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.owner-overview-layout .overview-current-idle > div {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.owner-overview-layout .overview-current-idle strong,
+.owner-overview-layout .overview-panel-footer-label > h3 {
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.owner-overview-layout .overview-current-panel .current-waiting {
+  margin: 0;
+}
+
+.owner-overview-layout .overview-current-panel .current-number {
+  min-width: 0;
+  max-width: 45%;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.owner-overview-layout .overview-current-panel .current-recent-payment {
+  display: flex;
+  min-height: 0;
+}
+
+.owner-overview-layout .overview-current-panel .current-recent-payment > svg {
+  flex: none;
+}
+
+.owner-overview-layout .overview-panel-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: auto;
+  border-top: 1px solid var(--border);
+  padding-top: 11px;
+}
+
+.owner-overview-layout .overview-panel-footer-label {
+  display: flex;
+  flex: 1 1 9rem;
+  gap: 8px;
+  align-items: center;
+  min-width: 0;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.owner-overview-layout .overview-panel-footer-label svg {
+  flex: none;
+}
+
+.owner-overview-layout .overview-panel-footer-label h3:has([data-unread-count]) {
+  color: var(--foreground);
+}
+
+.owner-overview-layout .overview-panel-footer [data-slot="button"],
+.owner-overview-layout .overview-current-idle [data-slot="button"] {
+  max-width: 100%;
+  min-height: 32px;
+  height: auto;
+  white-space: normal;
+}
+
+@container (max-width: 40rem) {
+  .hx-overview.owner-overview-layout .overview-top-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container (width > 40rem) {
+  .overview-current-panel[data-current-activity] > .overview-current-panel-body {
+    flex: 1;
+    align-content: stretch;
+    grid-auto-rows: minmax(min-content, 1fr);
+    gap: 0;
+  }
+
+  .overview-current-panel[data-current-activity] .overview-current-panel-body > div,
+  .overview-current-panel[data-current-activity] .overview-current-panel-body > .current-recent-payment {
+    align-items: center;
+    padding-block: 8px;
+  }
+
+  .overview-current-panel[data-current-activity] > .overview-panel-footer {
+    margin-top: 0;
+  }
+}
+
+.owner-overview-layout .hx-overview-recent .mobile-order-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  align-items: start;
+}
+
+.owner-overview-layout .hx-overview-recent .mobile-order-main > :is(.mobile-order-name, .money) {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.owner-overview-layout .hx-overview-recent .mobile-order-main > .money {
+  text-align: end;
+}
+
+.owner-overview-layout .hx-overview-recent .mobile-order-meta {
+  flex-wrap: wrap;
+}
+
+.owner-settings-layout {
+  container-type: inline-size;
+  min-width: 0;
+}
+
+.owner-settings-layout .installation-card-head h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  overflow-wrap: anywhere;
+}
+
+.owner-settings-layout .installation-card-head h2 > svg {
+  flex: none;
+  color: var(--muted-foreground);
+}
+
+.owner-settings-layout .settings-body {
+  gap: 16px;
+  min-width: 0;
+}
+
+.owner-settings-layout .settings-help,
+.owner-settings-layout .staff-identity > p {
+  color: var(--muted-foreground);
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.owner-settings-layout .settings-option {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--muted);
+}
+
+.owner-settings-layout .settings-option > p {
+  margin-inline-start: 26px;
+}
+
+.owner-settings-layout .settings-check {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  width: fit-content;
+  max-width: 100%;
+  padding: 5px 0;
+  font-size: 13px;
+  line-height: 1.45;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+
+.owner-settings-layout .settings-check input {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
+  accent-color: var(--primary);
+}
+
+.owner-settings-layout .settings-check input:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+.owner-settings-layout .settings-fields,
+.owner-settings-layout .staff-form {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.owner-settings-layout .settings-fields > legend {
+  margin-bottom: 9px;
+  max-width: 100%;
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.owner-settings-layout .settings-fields > legend > svg {
+  display: inline-block;
+  vertical-align: -2px;
+  margin-inline-end: 7px;
+  color: var(--muted-foreground);
+}
+
+.owner-settings-layout .settings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: 12px;
+}
+
+.owner-settings-layout .settings-field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.owner-settings-layout :is([data-slot="input"], [data-slot="select-trigger"], .choice-select-trigger) {
+  min-width: 0;
+  width: 100%;
+  min-height: 40px;
+}
+
+.owner-settings-layout .choice-select-trigger {
+  justify-content: space-between;
+}
+
+.owner-settings-layout .choice-select-trigger > span {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.owner-settings-layout .settings-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.owner-settings-layout .settings-actions > button {
+  min-height: 36px;
+  height: auto;
+  white-space: normal;
+}
+
+.owner-settings-layout .settings-more {
+  align-self: flex-start;
+}
+
+.owner-settings-layout .staff-owner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  font-size: 14px;
+}
+
+.owner-settings-layout .staff-owner > strong {
+  flex: 1;
+  min-width: 0;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+
+.owner-settings-layout .staff-grants {
+  display: grid;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.owner-settings-layout .staff-grant {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  padding: 12px;
+}
+
+.owner-settings-layout .staff-grant + .staff-grant {
+  border-top: 1px solid var(--border);
+}
+
+.owner-settings-layout .staff-identity > strong {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.owner-settings-layout .staff-grant-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.owner-settings-layout .staff-form {
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+}
+
+.owner-settings-layout .staff-empty {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+
+.owner-settings-layout .staff-empty > svg {
+  flex: none;
+  margin-top: 1px;
+}
+
+.owner-settings-layout .staff-error > p {
+  flex: 1 1 16rem;
+  font-size: 13px;
+  color: var(--destructive-foreground);
+}
+
+.staff-revoke .sheet-head {
+  overflow-wrap: anywhere;
+}
+
+@container (min-width: 41rem) {
+  .owner-settings-layout .staff-grant {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px;
+  }
+}
+
+@container (max-width: 30rem) {
+  .owner-settings-layout .settings-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .owner-settings-layout .settings-actions > button {
+    flex: 1 1 auto;
+    min-height: 44px;
+  }
+}
+
+@media (pointer: coarse) {
+  .owner-settings-layout .settings-check {
+    min-height: 44px;
+    align-items: center;
+  }
+}
+
+.owner-overview-layout .workspace-receipt-chart .chart-tooltip {
+  max-width: calc(100% - 48px);
+  overflow-wrap: anywhere;
+}
+
+.chart-data .chart-table {
+  min-width: 0;
+  padding: 0 24px 24px;
+}
+
+.chart-data .chart-table table {
+  width: 100%;
+  table-layout: fixed;
+}
+
+.chart-data .chart-table :is(td, th) {
+  overflow-wrap: anywhere;
+}
+
+/* Security already labels the first card with the mobile page title.
+   Project access is a separate section and keeps its own heading. */
+.project-security-security > .owner-settings-layout[data-staff] > .installation-card-head {
+  display: block;
+}
+
+.audience-installation .audience-proxy {
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+/* Workspace summaries share the 16px section gap. */
+.hx-overview.owner-overview-layout .owner-wallets[data-wallets="all"] {
+  margin-bottom: 0;
+}
+
+.owner-overview-layout > .registry-summary {
+  margin-top: 0;
+}
+
+.owner-overview-layout .owner-wallets[data-wallets="all"]:has(> [data-slot="button"]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, max-content);
+  align-items: center;
+  column-gap: 12px;
+}
+
+.owner-overview-layout .owner-wallets[data-wallets="all"] > .owner-wallet-heading {
+  grid-column: 1 / -1;
+}
+
+.owner-overview-layout .owner-wallets[data-wallets="all"] > [data-slot="button"] {
+  justify-self: end;
+  min-height: 32px;
+  height: auto;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.hx-overview.owner-overview-layout .breakdown-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.owner-overview-layout .breakdown-grid > :is(.assets-card, .projects-card) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.hx-overview.owner-overview-layout .breakdown-grid[data-breakdown-empty] > [data-slot="card"] {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 10px;
+  padding: clamp(14px, 2cqw, 22px);
+}
+
+.owner-overview-layout .breakdown-grid[data-breakdown-empty] .section-heading {
+  min-height: 32px;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+
+.owner-overview-layout .breakdown-grid[data-breakdown-empty] .section-link {
+  margin: 0;
+  white-space: normal;
+}
+
+.owner-overview-layout .workspace-breakdown-empty {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--muted-foreground);
+  overflow-wrap: anywhere;
+}
+
+.workspace-receipt-breakdown-dialog > .asset-preview {
+  margin: 0;
+  padding: 0 24px 24px;
+}
+
+:is(.owner-overview-layout .breakdown-grid, .workspace-receipt-breakdown-dialog) .asset-preview-row {
+  flex-wrap: wrap;
+}
+
+:is(.owner-overview-layout .breakdown-grid, .workspace-receipt-breakdown-dialog) .asset-preview-name {
+  min-width: max-content;
+}
+
+:is(.owner-overview-layout .breakdown-grid, .workspace-receipt-breakdown-dialog) .asset-preview-amount {
+  margin-inline-start: auto;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.workspace-receipt-breakdown-dialog > .asset-preview > p {
+  font-size: 13px;
+  color: var(--muted-foreground);
+}
+
+@container (max-width: 38rem) {
+  .hx-overview.owner-overview-layout .breakdown-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container (max-width: 20rem) {
+  .owner-overview-layout .owner-wallets[data-wallets="all"]:has(> [data-slot="button"]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .owner-overview-layout .owner-wallets[data-wallets="all"] > [data-slot="button"] {
+    justify-self: start;
+  }
+}

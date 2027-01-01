@@ -1,0 +1,197 @@
+# New Huetix installation. Use the image digest and source commit from the same build.
+# Route owner and buyer HTTPS domains to gateway:8080. A separate demo installation uses a third host.
+services:
+  db:
+    image: postgres:18.7-bookworm@sha256:1757c628698dd1ca67ff7a5fc386bfd91040afc62a45484c346c788b0cbe5402
+    init: true
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: huetix
+      POSTGRES_INITDB_ARGS: "--auth-local=peer --auth-host=scram-sha-256 --encoding=UTF8"
+    secrets:
+      - source: db_admin
+        mode: 0400
+      - source: db_migration
+        mode: 0400
+      - source: db_runtime
+        mode: 0400
+    command:
+      - bash
+      - -ec
+      - |
+        unset POSTGRES_PASSWORD MIGRATE_PASSWORD RUNTIME_PASSWORD PGPASSWORD
+        # Only the first initialization needs the three database passwords.
+        if ! test -s "$${PGDATA:?}/PG_VERSION"; then
+          POSTGRES_PASSWORD=$$(cat /run/secrets/db_admin)
+          MIGRATE_PASSWORD=$$(cat /run/secrets/db_migration)
+          RUNTIME_PASSWORD=$$(cat /run/secrets/db_runtime)
+          test -n "$$POSTGRES_PASSWORD" && test -n "$$MIGRATE_PASSWORD" && test -n "$$RUNTIME_PASSWORD" || exit 1
+        fi
+        cd /var/lib/postgresql
+        if test ! -e 18/docker/PG_VERSION && test ! -e huetix.key && test ! -e /run/huetix-pg/ca.pem; then
+          install -d -o postgres -g postgres -m 0755 /run/huetix-pg
+          openssl req -newkey rsa:3072 -nodes -x509 -sha256 -days 825 -subj /CN=db \
+            -addext subjectAltName=DNS:db -keyout huetix.key -out huetix.crt
+          chown root:postgres huetix.key
+          chmod 0640 huetix.key
+          install -m 0444 huetix.crt /run/huetix-pg/ca.pem
+        fi
+        cmp huetix.crt /run/huetix-pg/ca.pem
+        test -f huetix.key
+        cat >huetix-hba.conf <<'HBA'
+        local all postgres peer
+        local replication postgres peer
+        hostssl huetix huetix_migrate,huetix_runtime all scram-sha-256
+        HBA
+        cat >/docker-entrypoint-initdb.d/10-huetix.sql <<'SQL'
+        \getenv migrator MIGRATE_PASSWORD
+        \getenv runtime RUNTIME_PASSWORD
+        BEGIN;
+        CREATE ROLE huetix_migrate LOGIN NOINHERIT PASSWORD :'migrator';
+        CREATE ROLE huetix_runtime LOGIN NOINHERIT PASSWORD :'runtime';
+        ALTER DATABASE huetix OWNER TO huetix_migrate;
+        REVOKE ALL ON DATABASE huetix FROM PUBLIC;
+        GRANT CONNECT ON DATABASE huetix TO huetix_runtime;
+        REVOKE CREATE ON SCHEMA public FROM PUBLIC;
+        COMMIT;
+        \copy (SELECT oid FROM pg_database WHERE datname = current_database()) TO '/run/huetix-pg/oid'
+        \! chmod 0444 /run/huetix-pg/oid
+        SQL
+        # Standalone copy of backup.sh, checked by embed-backup.py
+        echo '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' | base64 -d | gzip -d > /usr/local/bin/huetix-backup
+        # Let init reap the backup worker and its isolated restore process.
+        ( env -i PATH=/usr/local/bin:/usr/lib/postgresql/18/bin:/usr/bin:/bin PGDATA="$${PGDATA:?}" /bin/bash /usr/local/bin/huetix-backup & )
+        if test -n "$${POSTGRES_PASSWORD:-}"; then
+          export POSTGRES_PASSWORD MIGRATE_PASSWORD RUNTIME_PASSWORD
+          # The PostgreSQL entrypoint sources non-executable scripts before handing over.
+          printf '%s\n' 'unset POSTGRES_PASSWORD MIGRATE_PASSWORD RUNTIME_PASSWORD' > /docker-entrypoint-initdb.d/20-clean.sh
+          chmod 0444 /docker-entrypoint-initdb.d/20-clean.sh
+        fi
+        printf '%s\n' "$${BASHPID}" > /run/huetix-primary.pid
+        exec docker-entrypoint.sh postgres -c ssl=on -c ssl_cert_file=/var/lib/postgresql/huetix.crt \
+          -c ssl_key_file=/var/lib/postgresql/huetix.key -c hba_file=/var/lib/postgresql/huetix-hba.conf
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - database-ca:/run/huetix-pg
+      - backups:/var/lib/huetix-backups
+      - maintenance:/run/huetix-maintenance
+      - installation:/run/huetix-install:ro
+      - mode:/run/huetix-mode:ro
+      - networks:/run/huetix-networks:ro
+      - btcreservations:/run/huetix-bitcoin:ro
+      - ltcreservations:/run/huetix-litecoin:ro
+    healthcheck:
+      # The entrypoint also starts a temporary server before handing over.
+      test:
+        - CMD-SHELL
+        - >-
+          read -r expected < /run/huetix-primary.pid &&
+          read -r actual < "$${PGDATA}/postmaster.pid" &&
+          test "$$expected" = "$$actual" &&
+          read -r name < "/proc/$$expected/comm" && test "$$name" = postgres &&
+          test -s /run/huetix-pg/oid &&
+          exec env -i PATH=/usr/local/bin:/usr/lib/postgresql/18/bin:/usr/bin:/bin
+          gosu postgres pg_isready -q -t 2 -h /var/run/postgresql -p 5432 -U postgres -d postgres
+      interval: 5s
+      timeout: 3s
+      retries: 24
+
+  prepare:
+    image: ${HUETIX_IMAGE:?}
+    restart: "no"
+    entrypoint: ["/usr/local/bin/huetix-entrypoint", "prepare"]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      HUETIX_BUILD: ${HUETIX_BUILD:?}
+      HUETIX_DEPLOYMENT_MODE: networks
+      ADMIN_PASSWORD: ${HUETIX_OWNER_PASSWORD:?}
+      DB_ROLE_PASSWORD: ${HUETIX_DB_RUNTIME_PASSWORD:?}
+      HUETIX_M0_OWNER_USERNAME: ${HUETIX_OWNER_USERNAME:-admin}
+      HUETIX_M0_OWNER_ORIGIN: ${HUETIX_OWNER_ORIGIN:?}
+      HUETIX_M0_CHECKOUT_ORIGIN: ${HUETIX_CHECKOUT_ORIGIN:?}
+    volumes:
+      - database-ca:/run/huetix-pg:ro
+      - installation:/run/huetix-install:ro
+      - mode:/run/huetix-mode
+      - networks:/run/huetix-networks
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  migrate:
+    image: ${HUETIX_IMAGE:?}
+    restart: "no"
+    entrypoint: ["/usr/local/bin/huetix-entrypoint", "migrate"]
+    depends_on:
+      prepare:
+        condition: service_completed_successfully
+    environment:
+      HUETIX_BUILD: ${HUETIX_BUILD:?}
+      HUETIX_DEPLOYMENT_MODE: networks
+      DB_ROLE_PASSWORD: ${HUETIX_DB_MIGRATION_PASSWORD:?}
+    volumes:
+      - database-ca:/run/huetix-pg:ro
+      - installation:/run/huetix-install
+      - btcreservations:/run/huetix-bitcoin
+      - ltcreservations:/run/huetix-litecoin
+      - mode:/run/huetix-mode:ro
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  gateway:
+    image: ${HUETIX_IMAGE:?}
+    restart: unless-stopped
+    entrypoint: ["/usr/local/bin/huetix-entrypoint", "gateway"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    expose: ["8080"]
+    environment:
+      HUETIX_BUILD: ${HUETIX_BUILD:?}
+      HUETIX_DEPLOYMENT_MODE: networks
+      DB_ROLE_PASSWORD: ${HUETIX_DB_RUNTIME_PASSWORD:?}
+      LISTEN: ":8080"
+      HUETIX_M0_OWNER_USERNAME: ${HUETIX_OWNER_USERNAME:-admin}
+      HUETIX_M0_OWNER_ORIGIN: ${HUETIX_OWNER_ORIGIN:?}
+      HUETIX_M0_CHECKOUT_ORIGIN: ${HUETIX_CHECKOUT_ORIGIN:?}
+      HUETIX_DEMO_ORIGIN: ${HUETIX_DEMO_ORIGIN:-}
+      HUETIX_RELEASE_CHECK: ${HUETIX_RELEASE_CHECK:-on}
+      HUETIX_M0_PROXY_CIDRS: ${HUETIX_PROXY_CIDRS:?}
+    volumes:
+      - database-ca:/run/huetix-pg:ro
+      - installation:/run/huetix-install:ro
+      - mode:/run/huetix-mode:ro
+      - networks:/run/huetix-networks:ro
+      - maintenance:/run/huetix-maintenance
+      - btcreservations:/run/huetix-bitcoin
+      - ltcreservations:/run/huetix-litecoin
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD", "/usr/bin/env", "-i", "/usr/bin/curl", "-fsS", "--noproxy", "*", "--max-time", "2", "http://127.0.0.1:8080/readyz"]
+      interval: 10s
+      timeout: 3s
+      retries: 8
+
+secrets:
+  db_admin:
+    environment: HUETIX_DB_ADMIN_PASSWORD
+  db_migration:
+    environment: HUETIX_DB_MIGRATION_PASSWORD
+  db_runtime:
+    environment: HUETIX_DB_RUNTIME_PASSWORD
+
+volumes:
+  pgdata:
+  maintenance:
+  backups:
+  database-ca:
+  installation:
+  mode:
+  networks:
+  btcreservations:
+  ltcreservations:

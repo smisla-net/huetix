@@ -1,0 +1,35 @@
+{
+  "shared": {
+    "project": "prj_a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+    "trade": "SynthCallback00001",
+    "external": "Récépissé &订单=一<2>",
+    "key_ref": "project-callback",
+    "key_version": "7",
+    "destination": "https://shop-a.example/paid",
+    "secret": "fixture-only-callback-key-A-Zero-2026"
+  },
+  "cases": [
+    {
+      "id": "bsc-usdc-ordinal-zero",
+      "profile": "epusdt-bsc-usdc-v1",
+      "inputs": {
+        "method": "usdc.bep20",
+        "saved_price": "12.30",
+        "saved_actual": "1.2345678900",
+        "raw": "1234567890000000000",
+        "recipient": "0x3131313131313131313131313131313131313131",
+        "txid": "0x5353535353535353535353535353535353535353535353535353535353535353",
+        "secret": "fixture-only-callback-key-A-Zero-2026",
+        "ordinal": 0
+      },
+      "delivery": {
+        "destination": "https://shop-a.example/paid",
+        "key_version": "7",
+        "project": "prj_a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "trade": "SynthCallback00001",
+        "key_ref": "project-callback"
+      },
+      "wire": "{\"actual_amount\":\"1.23456789\",\"actual_amount_raw\":\"1234567890000000000\",\"amount\":12.3,\"block_transaction_id\":\"0x5353535353535353535353535353535353535353535353535353535353535353\",\"chain_id\":56,\"crypto\":\"USDC\",\"decimals\":18,\"event_id\":\"7114a4b5cc22f42d1086d9f7564852b8119c13a7fa630ff99e57d2b517baa9ff\",\"network\":\"bsc\",\"order_id\":\"Récépissé \\u0026订单=一\\u003c2\\u003e\",\"signature\":\"6b7408cdad8667981d4aac23c6dc24a8\",\"status\":2,\"token\":\"0x3131313131313131313131313131313131313131\",\"token_contract\":\"0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d\",\"trade_id\":\"SynthCallback00001\",\"trade_type\":\"usdc.bep20\"}"
+    }
+  ]
+}

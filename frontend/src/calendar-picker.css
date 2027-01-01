@@ -1,0 +1,67 @@
+.hx-date-trigger { font-variant-numeric:tabular-nums; min-width:0; max-width:100% }
+.hx-date-trigger.hx-date-control { display:flex; justify-content:flex-start; width:100%; height:40px; padding-inline:11px; gap:9px; font-size:14px; font-weight:450 }
+.hx-date-control svg { color:var(--muted-foreground) }
+.hx-date-control span { min-width:0; white-space:normal; line-height:1.3 }
+.hx-date-trigger[aria-expanded=true] { border-color:var(--ring) }
+.hx-date-popup[data-slot=popover-popup] { overflow:hidden; width:340px; max-width:calc(100vw - 24px); border-radius:var(--radius-xl) }
+.hx-date-popup [data-slot=popover-viewport] { --viewport-inline-padding:0px; padding:0; max-height:min(calc(100dvh - 32px),var(--available-height)); overflow-y:auto }
+.hx-date-panel { --date-inset:18px; font-variant-numeric:tabular-nums }
+.hx-date-head { display:flex; align-items:center; gap:9px; min-width:0; padding:17px var(--date-inset) 14px; outline:0 }
+.hx-date-head :is([data-slot=sheet-title],[data-slot=popover-title]) { font-size:16px; font-weight:600; line-height:1.35; margin:0 }
+.hx-date-head>span { font-size:13px; color:var(--muted-foreground); white-space:nowrap }
+.hx-date-scroll { display:flex; flex-direction:column; padding-inline:var(--date-inset); gap:12px }
+.hx-date-presets,.hx-date-fields,.hx-date-actions { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:10px }
+.hx-date-presets { gap:5px }
+.hx-date-presets button { min-width:0; padding-inline:3px; font-size:12px; min-height:32px }
+.hx-date-fields label { display:grid; min-width:0; gap:6px; font-size:13px; font-weight:500 }
+.hx-date-fields input { font-size:14px; font-variant-numeric:tabular-nums; height:36px; padding-inline:10px }
+.hx-date-panel .hx-day-grid { --cell-size:40px; margin-inline:auto }
+.hx-date-panel .hx-day-grid table { border-collapse:collapse }
+.hx-date-panel .hx-day-grid button:disabled { text-decoration:none; color:var(--muted-foreground); opacity:.70 }
+.hx-date-actions { padding:12px var(--date-inset) 16px; background:var(--popover); position:sticky; bottom:0; z-index:3 }
+.hx-date-actions button { height:38px }
+.hx-date-panel .hx-date-error { color:var(--destructive-foreground); font-size:13px; line-height:1.4; margin:0 }
+.hx-date-sheet[data-slot=sheet-popup] { max-height:calc(100dvh - 48px); padding:0; border-radius:18px 18px 0 0; overflow:hidden; max-width:460px; justify-self:center }
+.hx-date-sheet .hx-date-head { flex:none; padding-right:52px }
+.hx-date-sheet .hx-date-scroll { overflow-y:auto; min-height:0; overscroll-behavior:contain; padding-top:2px; padding-bottom:4px }
+.hx-date-sheet .hx-day-grid { --cell-size:clamp(32px,calc((100vw - 52px)/7),44px) }
+.hx-date-sheet .hx-date-actions { position:relative; flex:none; padding-bottom:max(16px,env(safe-area-inset-bottom)) }
+.hx-date-sheet .hx-date-actions button { height:44px }
+.hx-date-sheet .hx-date-presets button { min-height:38px }
+.hx-date-sheet .hx-date-fields input { height:40px; font-size:16px }
+@media(max-width:799px) {
+ .hx-date-trigger.hx-date-control { min-height:44px }
+ .op-field:has(.hx-date-control) { min-width:0 }
+}
+@media(max-width:360px),(max-height:620px) {
+ .hx-date-sheet[data-slot=sheet-popup] { --date-inset:14px }
+ .hx-date-sheet .hx-date-scroll { gap:8px }
+ .hx-date-sheet .hx-day-grid { --cell-size:34px }
+ .hx-date-sheet .hx-date-head { padding-block:14px 10px }
+ .hx-date-sheet .hx-date-fields input { padding-inline:6px }
+ .hx-date-sheet .hx-date-actions { padding-top:8px }
+}
+.hx-date-trigger.hx-period-field { display:flex; width:100%; min-height:40px; justify-content:flex-start; font-size:14px; font-weight:450 }
+.hx-period-field svg:last-child { margin-inline-start:auto }
+.hx-period-field>span { overflow-wrap:anywhere; white-space:normal; text-align:left }
+@media(max-width:799px) { .hx-date-trigger.hx-period-field { height:auto; min-height:44px; padding-block:8px } }
+
+.hx-funnel-filters { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; align-items:end }
+.hx-funnel-filters .op-field { min-width:0 }
+.hx-funnel-filters .op-field>button { height:40px; font-size:14px }
+@media(max-width:799px) {
+ .hx-funnel-filters { grid-template-columns:minmax(0,1fr) }
+ .hx-funnel-filters .op-field>button { height:44px }
+}
+
+.hx-date-fields:has(.hx-meridiem){grid-template-columns:minmax(0,1fr) minmax(0,.68fr) auto;align-items:end;gap:6px}
+.hx-date-fields .hx-meridiem{padding-inline:8px;height:36px}
+.hx-date-sheet .hx-date-fields .hx-meridiem{height:40px}
+
+.hx-date-head[data-transition=true]{flex-wrap:wrap;gap:3px 10px}
+.hx-date-fold{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.hx-date-fold>span{grid-column:1/-1;font-size:13px;font-weight:500}
+.hx-date-fold>button{font-size:13px;min-height:36px}
+.hx-date-fold [aria-pressed=true]{border-color:var(--ring)}
+.hx-date-sheet .hx-date-fold>button{min-height:40px}
+.hx-date-sheet .hx-date-fields .hx-meridiem{height:42px}

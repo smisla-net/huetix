@@ -1,0 +1,38 @@
+.owner-factor-card h2,
+.owner-factor-actions {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+}
+
+.owner-factor-actions {
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.owner-factor-body,
+.owner-factor-form {
+  display: grid;
+  gap: .9rem;
+}
+
+.owner-factor-secret {
+  display: block;
+  margin-top: .5rem;
+  padding: .6rem;
+  overflow-wrap: anywhere;
+  background: var(--muted);
+  border-radius: .45rem;
+  user-select: all;
+}
+
+.owner-factor-codes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: .35rem .8rem;
+  padding: .65rem;
+  margin: 0;
+  background: var(--muted);
+  border-radius: .45rem;
+  overflow-wrap: anywhere;
+}

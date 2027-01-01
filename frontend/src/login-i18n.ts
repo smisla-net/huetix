@@ -1,0 +1,6 @@
+import type {Lang} from './i18n';
+export const loginLabels:Record<Lang,{title:string;username:string;password:string;show:string;hide:string;submit:string;pending:string;check:string;checking:string;required:string;invalid:string;unavailable:string;expired:string;limited:string}>={
+ ru:{title:'Вход',username:'Логин',password:'Пароль',show:'Показать пароль',hide:'Скрыть пароль',submit:'Войти',pending:'Вход…',check:'Проверить вход',checking:'Проверяем вход…',required:'Заполните поле',invalid:'Неверный логин или пароль',unavailable:'Вход пока не подтверждён. Нажмите «Проверить вход».',expired:'Сессия истекла. Войдите снова.',limited:'Слишком много попыток. Повторите позже.'},
+ en:{title:'Sign in',username:'Username',password:'Password',show:'Show password',hide:'Hide password',submit:'Sign in',pending:'Signing in…',check:'Check sign-in',checking:'Checking sign-in…',required:'Required',invalid:'Incorrect username or password',unavailable:'Sign-in is still unconfirmed. Select “Check sign-in”.',expired:'Session expired. Sign in again.',limited:'Too many attempts. Try again later.'},
+ 'zh-Hans':{title:'登录',username:'用户名',password:'密码',show:'显示密码',hide:'隐藏密码',submit:'登录',pending:'正在登录…',check:'检查登录状态',checking:'正在检查登录状态…',required:'请填写此项',invalid:'用户名或密码错误',unavailable:'登录尚未确认，请点击“检查登录状态”。',expired:'会话已过期，请重新登录。',limited:'尝试次数过多，请稍后再试。'}
+};

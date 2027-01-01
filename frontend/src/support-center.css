@@ -1,0 +1,121 @@
+.inbox-inbox{min-width:0;grid-template-columns:minmax(0,1fr)}
+.inbox-inbox .inbox-inbox-head,.inbox-project-switch,.inbox-ticket-store,.inbox-ticket-bottom,.inbox-order,.inbox-closed,.inbox-inbox-tabs{
+ display:flex;align-items:center;gap:10px;
+}
+.inbox-inbox .inbox-inbox-head{min-width:0;flex-wrap:wrap;justify-content:space-between;margin:0}
+.inbox-project-filter{width:min(100%,290px);min-width:0}
+.inbox-project-filter .project-picker-trigger{width:100%}
+.inbox-project-switch{min-height:38px;cursor:pointer}
+.inbox-project-switch>span{font-size:13px;color:var(--foreground);font-weight:500}
+.inbox-inbox-tabs{gap:4px;flex-wrap:wrap}
+.inbox-inbox-tabs [data-ticket-filter]{gap:7px;min-height:36px;color:var(--muted-foreground)}
+.inbox-inbox-tabs [data-ticket-filter]:hover,.inbox-inbox-tabs [aria-pressed=true]{background:var(--muted);color:var(--foreground)}
+.inbox-inbox-tabs [data-ticket-filter] span,.inbox-unread-count[data-unread-count]{
+ display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:19px;
+ padding-inline:5px;border-radius:999px;font-size:11px;font-variant-numeric:tabular-nums;
+ background:color-mix(in srgb,var(--foreground) 8%,transparent);color:var(--foreground);
+}
+.inbox-unread-count[data-unread-count],.inbox-inbox-tabs [data-ticket-filter=unread][data-counted=true] span{
+ background:color-mix(in srgb,var(--success-foreground) 13%,transparent);color:var(--success-foreground);
+}
+.inbox-inbox .support-ticket{grid-template-columns:minmax(0,1fr)}
+.inbox-ticket-store{gap:6px;font-size:12px;color:var(--muted-foreground);line-height:1.5}
+.inbox-ticket-store svg{flex:none}
+.inbox-ticket-store span,.inbox-thread-name>span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.inbox-ticket-bottom{gap:4px 8px;justify-content:space-between;flex-wrap:wrap}
+.inbox-ticket-bottom time{color:var(--muted-foreground);font-size:11px;font-variant-numeric:tabular-nums}
+.inbox-unread-dot{display:inline-block;background:var(--success-foreground);width:7px;height:7px;border-radius:50%;margin-inline-end:7px;vertical-align:2px}
+.inbox-inbox .support-ticket[data-unread=true] .support-preview{color:var(--foreground)}
+.inbox-thread-name{min-width:0;flex:1}
+.inbox-order{gap:4px;cursor:pointer;max-width:100%;color:var(--foreground);border-radius:5px}
+.inbox-order svg{color:var(--muted-foreground);flex:none}
+.inbox-order:hover strong{text-decoration:underline;text-underline-offset:3px}
+.support-thread-head .inbox-close-ticket span:not(.support-thread-icon){color:inherit;font-size:inherit}
+.inbox-closed{justify-content:center;flex-wrap:wrap;font-size:13px;font-weight:500;padding:14px;background:var(--muted)}
+.inbox-closed button{margin-inline-start:auto}
+@media(min-width:800px){
+ .inbox-inbox .support-inbox-grid{grid-template-columns:minmax(min(320px,44%),.85fr) minmax(0,1.55fr)}
+ .inbox-inbox[data-global-inbox] .support-inbox-grid{height:clamp(410px,calc(100dvh - 275px),720px)}
+ .inbox-inbox .support-ticket{padding-inline:16px}
+}
+@media(max-width:799px){
+ .inbox-inbox .support-thread-head>.inbox-close-ticket{width:auto;min-width:42px;height:40px}
+ .inbox-inbox .support-thread-head{gap:6px;padding-inline:7px 12px}
+ .inbox-inbox[data-global-inbox] .support-ticket-list{max-height:clamp(285px,calc(100dvh - 372px),720px)}
+ .support-inbox-popup .inbox-inbox-tabs{padding-inline:12px}
+ .support-inbox-popup .inbox-inbox .support-thread-head{padding-inline-end:52px}
+ .inbox-closed{gap:6px;padding:12px 10px}
+ .inbox-closed button{min-height:38px}
+}
+@media(max-width:580px){
+ .inbox-inbox .inbox-inbox-head{gap:10px}
+ .inbox-inbox .inbox-project-filter{width:100%}
+ .inbox-inbox-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+ .inbox-inbox-tabs [data-ticket-filter]{justify-content:space-between;min-height:40px;padding-inline:9px;gap:4px;font-size:14px}
+ .inbox-inbox .inbox-project-switch{justify-content:space-between;width:100%}
+ .inbox-closed button{margin-inline:auto}
+ .support-inbox-popup .support-thread-head .inbox-close-ticket span:not(.support-thread-icon){display:none}
+}
+@media(max-width:369px){
+ .inbox-inbox-tabs [data-ticket-filter]{font-size:12px;padding-inline:6px}
+ .support-thread-head .inbox-close-ticket span:not(.support-thread-icon){display:none}
+}
+
+.support-inbox .support-ticket .support-preview>svg{display:inline-block;vertical-align:-2px;margin-inline-end:5px}
+.inbox-attachment-draft{font-weight:500;color:var(--warning-foreground)}
+.inbox-attachment-jump{position:relative;flex:none;height:0;z-index:1}
+.inbox-attachment-jump button{position:absolute;inset-inline-end:14px;bottom:8px;border-radius:50%;box-shadow:0 2px 8px rgb(0 0 0 / .12)}
+.inbox-attachment-jump button span{position:absolute;top:-5px;right:-3px;padding:1px 5px;font-size:11px;border-radius:20px;background:var(--foreground);color:var(--background)}
+.support-transcript [data-search-hit] .support-bubble{outline:2px solid color-mix(in srgb,var(--success-foreground) 75%,transparent);outline-offset:2px}
+.inbox-thread-name .inbox-order{line-height:1.45}
+.inbox-thread-name .inbox-order strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+[data-open-unread] .inbox-unread-dot{margin:0;flex:none}
+.support-inbox-popup .inbox-inbox .support-thread-head{padding-inline-end:14px}
+.support-tool-card.inbox-attachment-support-control{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px 20px}
+.inbox-attachment-support-control>header,.inbox-attachment-support-control>[role=status]{grid-column:1/-1}
+.inbox-attachment-support-control [data-open-project-inbox]{height:38px}
+.inbox-attachment-support-control .support-setting-switch{justify-content:flex-start}
+.inbox-attachment-support-control .support-setting-switch button{order:-1}
+.support-tool-card[data-support-bridge] .support-field-grid>.op-field:only-child{grid-column:1/-1}
+@media(max-width:799px){
+ .support-inbox-popup .inbox-inbox .support-thread-head{padding-inline-end:54px}
+ .support-inbox-popup .inbox-inbox .support-inbox-grid{border-inline:none;border-bottom:none;border-radius:0}
+ .support-tool-card.inbox-attachment-support-control{grid-template-columns:minmax(0,1fr)}
+ .inbox-attachment-support-control .support-setting-switch{justify-content:space-between}
+ .inbox-attachment-support-control .support-setting-switch button{order:0}
+ .inbox-attachment-support-control [data-open-project-inbox]{height:44px}
+ .inbox-attachment-jump button{width:40px;height:40px}
+}
+@media(max-width:360px){
+ .support-inbox-popup .support-thread-head .inbox-order strong{font-size:13px}
+ .support-inbox-popup .inbox-inbox .support-thread-head{gap:3px}
+}
+.inbox-attachment-support-control .support-setting-switch>button:last-child{margin-inline-start:0}
+.support-conversation .inbox-attachment-file-name{min-width:0;display:inline-flex;align-items:baseline}
+.support-conversation .inbox-attachment-file-name>span:first-child{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.support-conversation .inbox-attachment-file-name>span+span{flex:none}
+.support-conversation .inbox-attachment-thumb{width:28px;height:28px;border-radius:5px;object-fit:cover;flex:none}
+.support-conversation .support-channel-drafts li:has(.inbox-attachment-thumb){padding-inline-start:5px}
+.support-conversation .support-compose [role=alert]{font-size:13px;color:var(--destructive-foreground);line-height:1.4}
+@media(max-width:580px){
+ .support-inbox-popup .inbox-inbox .support-thread-head>.inbox-close-ticket{padding-inline:8px;min-width:40px}
+ .inbox-inbox .support-inbox-grid:not(.with-ticket) .support-ticket-list{max-height:max(264px,calc(100dvh - 373px))}
+ .support-inbox-popup .inbox-inbox .support-inbox-grid:not(.with-ticket) .support-ticket-list{max-height:max(280px,calc(100dvh - 245px))}
+}
+@media(max-width:799px){
+ /* Scroll focused tickets clear of the fixed mobile navigation. */
+ .main-content .inbox-inbox .support-ticket{scroll-margin-block-end:calc(70px + env(safe-area-inset-bottom))}
+}
+@media(max-width:799px){
+ /* Use the space between the app header and bottom navigation. The project
+    view also has a store toolbar. Attachments take space from the log. */
+ .main-content .inbox-inbox .with-ticket .support-conversation{
+  height:max(288px,calc(100dvh - 290px - env(safe-area-inset-bottom)));
+  overflow-y:auto;
+ }
+ .main-content .inbox-inbox[data-global-inbox] .with-ticket .support-conversation{
+  height:max(288px,calc(100dvh - 220px - env(safe-area-inset-bottom)));
+ }
+ .main-content .inbox-inbox .with-ticket .support-transcript{height:auto;flex:1}
+ .main-content .inbox-inbox .with-ticket .support-compose{flex:none}
+}
