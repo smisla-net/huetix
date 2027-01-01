@@ -8,6 +8,11 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/smisla-net/huetix/releases"><img src="https://img.shields.io/github/v/release/smisla-net/huetix?include_prereleases&amp;style=flat&amp;label=%D0%B1%D0%B5%D1%82%D0%B0&amp;labelColor=242423&amp;color=c52f12" alt="Выпуски на GitHub"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F-GPL--3.0-c52f12?style=flat&amp;labelColor=242423" alt="Лицензия GPL-3.0"></a>
+</p>
+
+<p align="center">
   <strong><a href="https://demo.huetix.smisla.net/">💳&nbsp;Демо</a></strong> &nbsp;·&nbsp; <a href="https://docs.huetix.smisla.net/ru/">📚&nbsp;Документация</a>
 </p>
 
