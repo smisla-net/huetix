@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://smisla.net/huetix/"><img src="docs/media/huetix.svg" width="100%" alt="Huetix 0.0.1 · Бета"></a>
+  <a href="https://github.com/smisla-net/huetix/releases/tag/v0.0.1"><img src="docs/media/huetix.svg" width="100%" alt="Huetix 0.0.1 · Бета"></a>
 </p>
 
 <p align="center">
@@ -60,10 +60,10 @@
 
 ## Запуск на своём сервере
 
-**Один образ Docker** содержит кабинет, страницу оплаты и документацию. В [Compose](deploy/compose.yaml) уже настроена PostgreSQL. Для установки нужны Linux amd64, два домена с HTTPS и готовый образ из реестра.
+Для установки нужны Linux amd64, Docker Engine с хранилищем образов containerd, Compose v2, Bash, OpenSSL, HTTPS-прокси и два домена. В [выпуске 0.0.1](https://github.com/smisla-net/huetix/releases/tag/v0.0.1) выберите **Huetix-0.0.1.zip**. Внутри есть готовый образ, исходники и три SDK. Архив **Source code** содержит только исходники.
 
-1. [Запустите Huetix](deploy/README.md) и войдите в кабинет на своём домене по пути `/login`.
-2. Откройте **Настройки → Сети**, подключите источник и [создайте проект](docs/operator/README.md).
+1. Сверьте контрольную сумму ZIP, распакуйте архив и откройте **START.md**. Образ Huetix загрузится с диска. Для PostgreSQL понадобится доступ к Docker Hub. Если используете свой реестр, следуйте [инструкции для реестра](deploy/README.md).
+2. Войдите в кабинет по пути `/login`. В **Настройки → Сети** [выберите и проверьте RPC](docs/operator/rpc.md), затем [создайте проект](docs/operator/README.md).
 3. Включите способ оплаты и выставьте первый счёт. Сверьте адрес, сеть и сумму. Перед приёмом денег проверьте зачисление и [восстановление из копии](docs/operator/backup.md).
 
 <details>

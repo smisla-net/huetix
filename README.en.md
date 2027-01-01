@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://smisla.net/huetix/"><img src="docs/media/huetix.en.svg" width="100%" alt="Huetix 0.0.1 · Beta"></a>
+  <a href="https://github.com/smisla-net/huetix/releases/tag/v0.0.1"><img src="docs/media/huetix.en.svg" width="100%" alt="Huetix 0.0.1 · Beta"></a>
 </p>
 
 <p align="center">
@@ -60,10 +60,10 @@ Open Bitcoin or Litecoin in **Settings → Networks** and check **Last processed
 
 ## Run on your own server
 
-**One Docker image** includes the dashboard, checkout, and documentation. The [Compose file](deploy/compose.yaml) already configures PostgreSQL. To install Huetix, you need Linux amd64, two domains with HTTPS, and a prebuilt image from a registry.
+You need Linux amd64, Docker Engine with the containerd image store, Compose v2, Bash, OpenSSL, an HTTPS reverse proxy and two domains. Choose **Huetix-0.0.1.zip** on the [0.0.1 release page](https://github.com/smisla-net/huetix/releases/tag/v0.0.1). It includes the prebuilt image, sources and three SDKs. **Source code** archives contain sources only.
 
-1. [Start Huetix](deploy/README.md) and sign in to the dashboard at `/login` on your domain.
-2. Open **Settings → Networks**, connect a data source, and [create a project](docs/operator/README.md).
+1. Verify the ZIP checksum, extract it and open **START.md**. Docker loads Huetix from disk. PostgreSQL requires access to Docker Hub. For your own registry, follow the [registry instructions](deploy/README.md).
+2. Sign in at `/login`. Open **Settings → Networks**, [choose and test your RPC](docs/operator/rpc.en.md) and [create a project](docs/operator/README.md).
 3. Enable a payment method and issue your first invoice. Check the address, network, and amount. Before accepting funds, test payment settlement and [restoring from a backup](docs/operator/backup.md).
 
 <details>

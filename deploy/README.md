@@ -1,5 +1,11 @@
 # Установка Huetix
 
+**[Huetix-0.0.1.zip](https://github.com/smisla-net/huetix/releases/tag/v0.0.1)** · Linux amd64
+
+- **Русский.** Для установки из ZIP откройте `START.md` в корне распакованного архива. В нём есть точный digest и команды загрузки локального образа. Понадобится Docker Engine с хранилищем containerd. PostgreSQL загружается отдельно из Docker Hub. Ниже описана установка из реестра.
+- **English.** To install from the ZIP, open `START.md` at the archive root for the exact digest and local image loading commands. Use Docker Engine with the containerd image store. PostgreSQL is pulled separately from Docker Hub. The instructions below cover registry installations.
+- **简体中文。** 从 ZIP 安装时，请打开解压目录根部的 `START.md`，获取准确的镜像摘要和本地加载命令。请使用启用了 containerd 镜像存储的 Docker Engine。PostgreSQL 另从 Docker Hub 下载。下文介绍从镜像仓库安装的方法。
+
 **Русский.** Для публичной сборки нового проекта возьмите файлы установки из [smisla-net/huetix](https://github.com/smisla-net/huetix) по точному SHA сборки. Сверьте его с меткой образа `org.opencontainers.image.revision` и отдельно проверьте digest образа. Если SHA прежней или закрытой сборки отсутствует, используйте её проверенный архив. Для отката сохраните исходные Compose, SDK, конфигурацию и образ по digest. Подстановка `main` или другой сборки с той же версией небезопасна. [Инструкция по сборке](../BUILDING.md) подходит и для собственного реестра.
 
 **English.** For a public build of the new project, use the installation files from [smisla-net/huetix](https://github.com/smisla-net/huetix) at the exact build SHA. Match it to the image label `org.opencontainers.image.revision` and verify the image digest separately. If an earlier or private build SHA is absent, use its verified archive. Keep the original Compose file, SDKs, configuration and image by digest for rollback. Never substitute `main` or another build with the same version. Follow the [build instructions](../BUILDING.md) to use your own registry.
@@ -76,7 +82,13 @@ bash init.sh 'registry.example.org/shop/huetix@sha256:…' \
 
 ## 2. Подключить источники
 
-Справка доступна на домене админки по адресу `/docs/`. Войдите на `https://admin.example.org/login` с именем владельца и паролем `HUETIX_OWNER_PASSWORD`. Даже если проектов ещё нет, откройте **Настройки → Сети**. Выберите сеть и укажите источник. Для BTC и LTC можно оставить автоматический режим. Сохраните, затем нажмите **Проверить**. Настройка общая для всех проектов и монет сети. Для добавления и замены источников перезапускать контейнеры не нужно.
+[Выбор RPC и замеры](../docs/operator/rpc.md) · [Choosing an RPC and test results](../docs/operator/rpc.en.md) · [RPC 选择与实测](../docs/operator/rpc.zh-CN.md)
+
+Справка доступна на домене админки по адресу `/docs/`. Войдите на `https://admin.example.org/login` с именем владельца и паролем `HUETIX_OWNER_PASSWORD`. Даже если проектов ещё нет, откройте **Настройки → Сети**. Выберите сеть и укажите источник. Для BTC и LTC можно оставить автоматический режим. Для BSC нажмите **Сохранить и проверить**. Для повторной проверки сохранённого URL нажмите **Проверить подключение**. Настройка общая для всех проектов и монет сети. Для добавления и замены источников перезапускать контейнеры не нужно.
+
+**English.** Under **Settings → Networks → BNB Smart Chain**, enter the RPC URL and select **Save and check**. Use **Check connection** for a saved URL.
+
+**简体中文。** 在**设置 → 网络 → BNB Smart Chain** 中输入 RPC URL，点击**保存并检查**。再次测试已保存的地址时，点击**检查连接**。
 
 | Сеть и способы оплаты | Поле в Huetix | Что указать |
 | --- | --- | --- |

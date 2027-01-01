@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://smisla.net/huetix/"><img src="docs/media/huetix.zh-CN.svg" width="100%" alt="Huetix 0.0.1 · 测试版"></a>
+  <a href="https://github.com/smisla-net/huetix/releases/tag/v0.0.1"><img src="docs/media/huetix.zh-CN.svg" width="100%" alt="Huetix 0.0.1 · 测试版"></a>
 </p>
 
 <p align="center">
@@ -60,10 +60,10 @@
 
 ## 在自己的服务器上运行
 
-**一个 Docker 镜像**包含控制台、付款页面和文档。[Compose 配置](deploy/compose.yaml)已包含 PostgreSQL。安装需要 Linux amd64、两个支持 HTTPS 的域名，以及镜像仓库中的预构建镜像。
+安装需要 Linux amd64、使用 containerd 镜像存储的 Docker Engine、Compose v2、Bash、OpenSSL、HTTPS 反向代理和两个域名。在 [0.0.1 发布页](https://github.com/smisla-net/huetix/releases/tag/v0.0.1)选择 **Huetix-0.0.1.zip**。其中包含预构建镜像、源代码和三种 SDK。**Source code** 压缩包仅含源代码。
 
-1. [启动 Huetix](deploy/README.md)，然后访问自己域名下的 `/login`，登录控制台。
-2. 打开 **设置 → 网络**，连接数据源并[创建项目](docs/operator/README.md)。
+1. 核对 ZIP 校验和，解压后打开 **START.md**。Docker 从本地文件加载 Huetix。获取 PostgreSQL 需要访问 Docker Hub。使用自有仓库时，请参阅[镜像仓库安装说明](deploy/README.md)。
+2. 访问 `/login` 登录控制台。打开**设置 → 网络**，[选择并测试 RPC](docs/operator/rpc.zh-CN.md)，然后[创建项目](docs/operator/README.md)。
 3. 启用一种付款方式，创建第一张账单。核对地址、网络和金额。正式收款前，请验证到账流程和[备份恢复](docs/operator/backup.md)。
 
 <details>
